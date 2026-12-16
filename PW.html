@@ -1,0 +1,3203 @@
+<!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gfast Argentina — Tecnología de calidad al alcance de todos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Leaflet + MapLibre GL para OpenFreeMap -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+
+    <script>
+        tailwind.config = {
+        theme: {
+            extend: {
+            fontFamily: {
+                sans: ['Lato', 'sans-serif'],
+            },
+            colors: {
+                gfastBlue: '#0B2D6B',
+                gfastGray: '#4B5563',
+                gfastLight: '#D1D5DB',
+                gfastWhite: '#FFFFFF',
+                gfastBtn: '#1D4ED8',
+                gfastBtnHover: '#2563EB',
+            },
+            animation: {
+                marquee: 'marquee 32s linear infinite',
+            },
+            keyframes: {
+                marquee: {
+                '0%': { transform: 'translateX(0%)' },
+                '100%': { transform: 'translateX(-50%)' },
+                },
+            },
+            },
+        },
+        };
+    </script>
+
+    <!-- Bases de datos separadas -->
+    <script src="Productos.js"></script>
+    <script src="Retailers.js"></script>
+
+    <style>
+        body {
+        font-family: 'Lato', sans-serif;
+        overflow-x: hidden;
+        }
+        .marquee-wrapper:hover .animate-marquee {
+        animation-play-state: paused;
+        }
+        html {
+        scroll-behavior: smooth;
+        }
+        .custom-gfast-pin {
+        background: transparent !important;
+        border: none !important;
+        }
+        details > summary::-webkit-details-marker {
+        display: none;
+        }
+        .gfast-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 1rem;
+        border: 1px solid #D1D5DB;
+        background-color: #FFFFFF;
+        }
+        .gfast-table-wrap table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
+        }
+        .gfast-table-wrap thead {
+        background-color: #EFF6FF;
+        color: #0B2D6B;
+        border-bottom: 1px solid #D1D5DB;
+        }
+        .gfast-table-wrap th {
+        padding: 0.75rem 1rem;
+        font-weight: 800;
+        white-space: nowrap;
+        }
+        .gfast-table-wrap td {
+        padding: 0.75rem 1rem;
+        border-top: 1px solid #E5E7EB;
+        color: #4B5563;
+        vertical-align: middle;
+        }
+        .gfast-table-wrap tbody tr:hover {
+        background-color: #EFF6FF80;
+        }
+    </style>
+    </head>
+    <body class="bg-[#FFFFFF] text-[#4B5563] antialiased selection:bg-[#0B2D6B] selection:text-[#FFFFFF]">
+
+    <!-- =========================================================
+        [SECCIÓN GLOBAL 01] BARRA DE NAVEGACIÓN SUPERIOR (HEADER)
+    ========================================================== -->
+    <header class="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#D1D5DB]">
+        <div class="w-full px-4 sm:px-8 lg:px-14 h-20 flex items-center justify-between gap-4">
+
+        <!-- Logo Oficial Gfast -->
+        <button
+            onclick="navigateTo('inicio')"
+            aria-label="Ir al inicio - Gfast Argentina"
+            class="inline-flex items-center justify-center px-1 py-1 bg-transparent hover:bg-[#EFF6FF]/70 rounded-xl transition-all duration-200 focus:outline-none shrink-0 group"
+        >
+            <img
+            src="Imagenes/Inicio/Logo Gfast vacio.png"
+            alt="Logo Gfast Argentina"
+            onerror="this.onerror=null; this.src='Imagenes/Inicio/Logo Gfast vacio.jpg';"
+            style="filter: brightness(0) saturate(100%) invert(14%) sepia(69%) saturate(2494%) hue-rotate(207deg) brightness(93%) contrast(99%);"
+            class="h-9 sm:h-11 w-auto object-contain block group-hover:scale-[1.03] transition-transform duration-200"
+            />
+        </button>
+
+        <!-- Menú de Navegación Desktop -->
+        <nav class="hidden xl:flex items-center gap-1 mr-auto ml-8">
+            <button onclick="navigateTo('inicio')" id="nav-inicio" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#0B2D6B] bg-[#EFF6FF] transition-colors">
+            Inicio
+            </button>
+
+            <button onclick="navigateTo('donde-comprar')" id="nav-donde-comprar" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#F3F4F6] transition-colors">
+            Puntos de venta
+            </button>
+
+            <!-- Menú Desplegable de Categorías de Producto -->
+            <div class="relative group">
+            <button id="nav-productos" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] flex items-center gap-1.5 transition-colors">
+                <span>Productos</span>
+                <svg class="w-4 h-4 text-[#4B5563]/70 group-hover:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div class="absolute left-0 top-full pt-2.5 w-72 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+                <div class="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl shadow-[0_16px_38px_-10px_rgba(11,45,107,0.14)] overflow-hidden">
+                <div class="px-4 py-2.5 bg-[#F8FAFC] border-b border-[#E5E7EB] flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0B2D6B]">
+                    Catálogo Gfast
+                    </span>
+                </div>
+                <div class="p-2 space-y-1">
+                    <button onclick="navigateTo('notebooks')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF6FF] text-sm font-semibold text-[#4B5563] hover:text-[#0B2D6B] flex items-center gap-3 transition-colors">
+                    <span class="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="4" y="5" width="16" height="11" rx="1.5" />
+                        <path stroke-linecap="round" d="M2 19h20" />
+                        </svg>
+                    </span>
+                    <span>Notebooks</span>
+                    </button>
+                    <button onclick="navigateTo('desktops')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF6FF] text-sm font-semibold text-[#4B5563] hover:text-[#0B2D6B] flex items-center gap-3 transition-colors">
+                    <span class="w-8 h-8 rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="6" y="4" width="12" height="7" rx="1.5" />
+                        <rect x="6" y="13" width="12" height="7" rx="1.5" />
+                        </svg>
+                    </span>
+                    <span>Desktops</span>
+                    </button>
+                    <button onclick="navigateTo('tablet')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF6FF] text-sm font-semibold text-[#4B5563] hover:text-[#0B2D6B] flex items-center gap-3 transition-colors">
+                    <span class="w-8 h-8 rounded-lg bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="7" y="3" width="10" height="18" rx="2" />
+                        <path stroke-linecap="round" d="M11.5 18h1" />
+                        </svg>
+                    </span>
+                    <span>Tablets</span>
+                    </button>
+                    <button onclick="navigateTo('monitores')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF6FF] text-sm font-semibold text-[#4B5563] hover:text-[#0B2D6B] flex items-center gap-3 transition-colors">
+                    <span class="w-8 h-8 rounded-lg bg-[#F1F5F9] text-[#0B2D6B] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="12" rx="2" />
+                        <path stroke-linecap="round" d="M12 16v4M8 20h8" />
+                        </svg>
+                    </span>
+                    <span>Monitores</span>
+                    </button>
+                </div>
+                </div>
+            </div>
+            </div>
+
+            <button onclick="navigateTo('noticias')" id="nav-noticias" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#F3F4F6] transition-colors">
+            Noticias
+            </button>
+
+            <button onclick="navigateTo('comunidad')" id="nav-comunidad" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#F3F4F6] transition-colors">
+            Comunidad
+            </button>
+
+            <button onclick="navigateTo('posventa')" id="nav-posventa" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#F3F4F6] transition-colors">
+            Postventa
+            </button>
+        </nav>
+
+        <!-- Barra de Búsqueda Rápida por Modelo / SKU -->
+        <div class="relative flex-1 max-w-sm sm:max-w-md lg:max-w-lg">
+            <div class="relative flex items-center">
+            <svg class="w-4 h-4 text-[#0B2D6B] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+                id="globalSearchInput"
+                type="text"
+                oninput="handleGlobalSearch(this.value)"
+                onfocus="handleGlobalSearch(this.value)"
+                placeholder="Buscar modelo"
+                class="w-full bg-[#F8FAFC] hover:bg-[#EFF6FF]/50 text-[#0B2D6B] placeholder-[#4B5563]/70 text-xs sm:text-sm font-medium rounded-xl pl-10 pr-8 py-2.5 border border-[#D1D5DB] focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-4 focus:ring-[#EFF6FF] outline-none transition-all duration-200"
+            />
+            <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 w-5 h-5 rounded-md hover:bg-[#EFF6FF] text-[#4B5563] hover:text-[#0B2D6B] text-xs font-bold flex items-center justify-center transition-colors">✕</button>
+            </div>
+            <div id="searchResultsDropdown" class="hidden absolute left-0 right-0 top-full mt-2 bg-[#FFFFFF] border border-[#D1D5DB]/90 rounded-2xl shadow-[0_20px_45px_-12px_rgba(11,45,107,0.18)] overflow-hidden z-50 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <!-- Botón Menú Hamburguesa -->
+        <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-[#F8FAFC] text-[#0B2D6B] border border-[#D1D5DB]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+        </div>
+
+        <!-- Panel Desplegable Móvil -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-[#FFFFFF] border-t border-[#D1D5DB] px-6 py-4 space-y-2">
+        <button onclick="navigateTo('inicio'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-[#0B2D6B] bg-[#EFF6FF]">Inicio</button>
+        <button onclick="navigateTo('donde-comprar'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-[#4B5563] hover:bg-[#F3F4F6]">Puntos de venta</button>
+        <div class="pt-1 pb-1">
+            <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-[#4B5563]/70">Productos</span>
+            <div class="grid grid-cols-2 gap-1.5 mt-1.5">
+            <button onclick="navigateTo('notebooks'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-xs font-bold text-[#4B5563] hover:bg-[#EFF6FF]">Notebooks</button>
+            <button onclick="navigateTo('tablet'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-xs font-bold text-[#4B5563] hover:bg-[#EFF6FF]">Tablet</button>
+            <button onclick="navigateTo('monitores'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-xs font-bold text-[#4B5563] hover:bg-[#EFF6FF]">Monitores</button>
+            <button onclick="navigateTo('desktops'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-xs font-bold text-[#4B5563] hover:bg-[#EFF6FF]">Desktops Slim</button>
+            </div>
+        </div>
+        <button onclick="navigateTo('noticias'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-[#4B5563] hover:bg-[#F3F4F6]">Noticias</button>
+        <button onclick="navigateTo('comunidad'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-[#4B5563] hover:bg-[#F3F4F6]">Comunidad</button>
+        <button onclick="navigateTo('posventa'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-[#0B2D6B] hover:bg-[#F3F4F6]">Postventa</button>
+        </div>
+    </header>
+
+    <!-- =========================================================
+        [SECCIÓN GLOBAL 02] CONTENEDOR PRINCIPAL DINÁMICO (SPA)
+    ========================================================== -->
+    <main id="appContainer" class="w-full min-h-[75vh]"></main>
+
+    <!-- =========================================================
+        [SECCIÓN GLOBAL 03] PIE DE PÁGINA INSTITUCIONAL (FOOTER)
+    ========================================================== -->
+    <footer class="w-full bg-[#E5E7EB] text-[#4B5563] border-t border-[#D1D5DB]">
+        <div class="w-full px-6 sm:px-10 lg:px-16 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[#D1D5DB]">
+            <div class="space-y-4">
+            <button
+                onclick="navigateTo('inicio')"
+                aria-label="Ir al inicio - Gfast Argentina"
+                class="inline-flex items-center focus:outline-none group"
+            >
+                <img
+                src="Imagenes/Inicio/Logo Gfast vacio.png"
+                alt="Logo Gfast Argentina"
+                onerror="this.onerror=null; this.src='Imagenes/Inicio/Logo Gfast vacio.jpg';"
+                class="h-8 sm:h-9 w-auto object-contain block group-hover:scale-[1.02] transition-transform duration-200"
+                />
+            </button>
+
+            <p class="text-xs text-[#4B5563] leading-relaxed">
+                Tecnología de calidad al alcance de todos. Respaldada en Argentina por <strong class="text-[#0B2D6B]">Ceven S.A.</strong>.
+            </p>
+
+            <div class="flex flex-col gap-2 pt-1">
+                <a
+                href="https://www.instagram.com/gfast_ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FFFFFF]/80 hover:bg-[#EFF6FF] border border-[#D1D5DB] hover:border-[#1D4ED8]/40 text-xs font-bold text-[#0B2D6B] transition-all group"
+                >
+                <span class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>@gfast_ar</span>
+                </span>
+                <span class="text-xs font-bold text-[#1D4ED8]">Instagram</span>
+                </a>
+
+                <a
+                href="https://www.instagram.com/cevenargentina/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FFFFFF]/80 hover:bg-[#EFF6FF] border border-[#D1D5DB] hover:border-[#1D4ED8]/40 text-xs font-bold text-[#0B2D6B] transition-all group"
+                >
+                <span class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>@cevenargentina</span>
+                </span>
+                <span class="text-xs font-bold text-[#1D4ED8]">Instagram</span>
+                </a>
+            </div>
+            </div>
+
+            <div>
+            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#0B2D6B] mb-3.5">Productos</h4>
+            <ul class="space-y-2 text-xs font-bold">
+                <li><button onclick="navigateTo('notebooks')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Notebooks</button></li>
+                <li><button onclick="navigateTo('desktops')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Desktops</button></li>
+                <li><button onclick="navigateTo('tablet')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Tablets</button></li>
+                <li><button onclick="navigateTo('monitores')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Monitores</button></li>
+            </ul>
+            </div>
+
+            <div>
+            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#0B2D6B] mb-3.5">Soporte & Canales</h4>
+            <ul class="space-y-2 text-xs font-bold">
+                <li><button onclick="navigateTo('donde-comprar')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Puntos de venta</button></li>
+                <li><button onclick="navigateTo('noticias')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Noticias</button></li>
+                <li><button onclick="navigateTo('comunidad')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Comunidad</button></li>
+                <li><button onclick="navigateTo('posventa')" class="text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] px-2 py-1 -ml-2 rounded-lg transition-colors">Postventa</button></li>
+            </ul>
+            </div>
+
+            <div>
+            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#0B2D6B] mb-3.5">Contacto</h4>
+            <div class="rounded-2xl bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#EFF6FF] border border-[#D1D5DB] p-4 shadow-xs space-y-3">
+                <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#1D4ED8] mt-1.5 shrink-0"></span>
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">Sede Única</p>
+                    <p class="text-xs font-extrabold text-[#0B2D6B]">Parque Patricios, CABA</p>
+                </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2 pt-1">
+                <a
+                    href="tel:01140101600"
+                    class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E5E7EB] hover:border-[#1D4ED8]/40 transition-colors"
+                >
+                    <span class="text-[11px] font-semibold text-[#4B5563]">Teléfono</span>
+                    <span class="text-xs font-extrabold text-[#0B2D6B]">(011) 4010-1600</span>
+                </a>
+
+                <a
+                    href="https://wa.me/5491166494327"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between px-3 py-2 rounded-xl bg-gradient-to-r from-[#EFF6FF] to-[#E0F2FE] hover:from-[#DBEAFE] hover:to-[#BAE6FD] border border-[#1D4ED8]/25 transition-all"
+                >
+                    <span class="text-[11px] font-bold text-[#1D4ED8]">WhatsApp</span>
+                    <span class="text-xs font-black text-[#0B2D6B]">+54 9 11 6649-4327</span>
+                </a>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4B5563]">
+            <span>© 2026 Gfast® — Ceven S.A. Todos los derechos reservados.</span>
+            <span>Especificaciones sujetas a disponibilidad por SKU.</span>
+        </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a
+        href="https://wa.me/5491166494327?text=Hola%20Gfast!%20Quisiera%20hacer%20una%20consulta."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        class="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-[#0B2D6B] hover:bg-[#1D4ED8] text-[#FFFFFF] shadow-2xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95 border-4 border-[#FFFFFF]"
+    >
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+    </a>
+
+    <!-- Modal Ficha Técnica -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 bg-[#0B2D6B]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeProductModal(event)">
+        <div id="productModalCard" class="bg-[#FFFFFF] border border-[#D1D5DB] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toastNotification" class="hidden fixed bottom-6 left-6 z-50 bg-[#0B2D6B] text-[#FFFFFF] px-5 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold border border-[#FFFFFF]/20"></div>
+
+    <script>
+        const FALLBACK_TABLETS = [
+        {
+            id: 'tablet-t104',
+            sku: 'T-104',
+            category: 'tablet',
+            categoryLabel: 'Tablets',
+            name: 'Tablet Gfast T-104 10.1"',
+            badge: 'Android™ 13',
+            screen: '10.1" IPS HD (1280 x 800)',
+            processor: 'Quad-Core 2.0 GHz',
+            ram: '4 GB',
+            storage: '64 GB expandible vía MicroSD',
+            os: 'Android™ 13',
+            images: [
+            'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80',
+            'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=900&q=80'
+            ],
+            specs: {
+            'Pantalla': '10.1" IPS HD (1280 x 800 px)',
+            'Procesador': 'Quad-Core 2.0 GHz',
+            'Memoria RAM': '4 GB',
+            'Almacenamiento': '64 GB (ampliable con MicroSD)',
+            'Sistema Operativo': 'Android™ 13',
+            'Conectividad': 'Wi-Fi Dual Band + Bluetooth + USB-C'
+            }
+        },
+        {
+            id: 'tablet-t104kc',
+            sku: 'T-104 KC',
+            category: 'tablet',
+            categoryLabel: 'Tablets',
+            name: 'Tablet Gfast T-104 KC Kids 10.1"',
+            badge: 'Funda Protectora',
+            screen: '10.1" IPS HD con funda antigolpes',
+            processor: 'Quad-Core 2.0 GHz',
+            ram: '4 GB',
+            storage: '64 GB expandible vía MicroSD',
+            os: 'Android™ 13',
+            images: [
+            'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=900&q=80',
+            'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80'
+            ],
+            specs: {
+            'Pantalla': '10.1" IPS HD (1280 x 800 px)',
+            'Procesador': 'Quad-Core 2.0 GHz',
+            'Memoria RAM': '4 GB',
+            'Almacenamiento': '64 GB (ampliable con MicroSD)',
+            'Accesorios': 'Funda siliconada reforzada con soporte',
+            'Sistema Operativo': 'Android™ 13'
+            }
+        },
+        {
+            id: 'tablet-t106',
+            sku: 'T-106',
+            category: 'tablet',
+            categoryLabel: 'Tablets',
+            name: 'Tablet Gfast T-106 10.1" Full HD',
+            badge: 'Alto Rendimiento',
+            screen: '10.1" IPS Full HD (1920 x 1200)',
+            processor: 'Octa-Core',
+            ram: '4 GB',
+            storage: '128 GB expandible vía MicroSD',
+            os: 'Android™ 13',
+            images: [
+            'https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=900&q=80',
+            'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80'
+            ],
+            specs: {
+            'Pantalla': '10.1" IPS Full HD (1920 x 1200 px)',
+            'Procesador': 'Octa-Core',
+            'Memoria RAM': '4 GB',
+            'Almacenamiento': '128 GB (ampliable con MicroSD)',
+            'Sistema Operativo': 'Android™ 13',
+            'Conectividad': 'Wi-Fi Dual Band + Bluetooth + USB-C'
+            }
+        }
+        ];
+
+        const RAW_PRODUCTS_DATA = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? [...PRODUCTS] : [];
+        const existingSkus = new Set(RAW_PRODUCTS_DATA.map(p => (p.sku || '').toUpperCase()));
+        FALLBACK_TABLETS.forEach(tb => {
+        if (!existingSkus.has(tb.sku.toUpperCase())) {
+            RAW_PRODUCTS_DATA.push(tb);
+        }
+        });
+
+        const PRODUCTS_DATA = RAW_PRODUCTS_DATA;
+        const RETAILERS_DATA = (typeof RETAILERS !== 'undefined' && Array.isArray(RETAILERS)) ? RETAILERS : [];
+
+        const YOUTUBE_VIDEOS = {
+        notebooks: {
+            badge: 'Video Oficial • Notebooks Gfast',
+            title: 'Notebooks pensadas para tu rutina',
+            description: 'Conocé la agilidad de nuestras notebooks en estudio, oficina y movilidad diaria.',
+            youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            poster: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80'
+        },
+        tablet: {
+            badge: 'Video Oficial • Tablet Gfast',
+            title: 'Tablets Gfast en acción',
+            description: 'Fluidez diaria con Android™ 13, pantalla IPS y batería de larga duración.',
+            youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            poster: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80'
+        },
+        monitores: {
+            badge: 'Video Oficial • Monitores Gfast',
+            title: 'Monitores T-240 y T-220 Full HD',
+            description: 'Nitidez, bordes finos y comodidad visual para trabajar o estudiar.',
+            youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            poster: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80'
+        },
+        desktops: {
+            badge: 'Video Oficial • Desktops Slim',
+            title: 'Desktops Slim: potencia compacta',
+            description: 'Equipos compactos con respuesta ágil para escritorios, comercios y oficinas.',
+            youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            poster: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80'
+        },
+        postventa_rma: {
+            badge: 'Fábrica & Laboratorio RMA',
+            title: 'Cómo trabajamos en fábrica, testeo y RMA',
+            description: 'Conocé nuestro proceso técnico, control de calidad y gestión de garantía en Parque Patricios.',
+            youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            poster: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80'
+        }
+        };
+
+        function getYouTubeEmbedUrl(urlOrId) {
+        const raw = (urlOrId || '').trim();
+        if (!raw) return '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) {
+            return `https://www.youtube-nocookie.com/embed/${raw}?rel=0`;
+        }
+        const match = raw.match(/(?:v=|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (match && match[1]) {
+            return `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0`;
+        }
+        return '';
+        }
+
+        function renderYouTubeEmbedBlock(key, compact = false) {
+        const vid = YOUTUBE_VIDEOS[key];
+        if (!vid) return '';
+        const embedSrc = getYouTubeEmbedUrl(vid.youtubeUrl);
+
+        if (compact) {
+            return `
+            <div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video shadow-sm">
+                ${embedSrc
+                ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`
+                }
+            </div>
+            `;
+        }
+
+        return `
+            <section class="w-full bg-[#FFFFFF] py-10">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8FAFC] border border-[#E5E7EB]/80 rounded-3xl p-6 sm:p-8 shadow-xs">
+                <div class="lg:col-span-5 space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider">
+                    ${vid.badge}
+                    </span>
+                    <h3 class="text-2xl font-black text-[#0B2D6B] leading-tight">
+                    ${vid.title}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                    ${vid.description}
+                    </p>
+                </div>
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video shadow-sm">
+                    ${embedSrc
+                        ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                        : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`
+                    }
+                    </div>
+                </div>
+                </div>
+            </div>
+            </section>
+        `;
+        }
+
+        const POSVENTA_CATEGORIES = {
+        notebooks: {
+            label: 'Notebooks',
+            btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]',
+            warrantyDuration: 'Fábrica y Garantía Oficial • Notebooks',
+            warrantyBullets: [
+            'Cobertura integral sobre motherboard, pantalla, teclado, memoria RAM, almacenamiento SSD y cargador original.',
+            'Diagnóstico y reparación RMA en laboratorio propio en Parque Patricios (CABA).',
+            'Logística de retiro y entrega en todo el territorio argentino.'
+            ]
+        },
+        tablet: {
+            label: 'Tablet',
+            btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]',
+            warrantyDuration: 'Fábrica y Garantía Oficial • Tablets',
+            warrantyBullets: [
+            'Cobertura sobre panel táctil IPS, batería de polímero de litio, puerto USB-C y placa principal.',
+            'Soporte de actualización de firmware Android™ 13 y restauración de sistema.',
+            'Atención técnica especializada en toda la República Argentina.'
+            ]
+        },
+        monitores: {
+            label: 'Monitores',
+            btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]',
+            warrantyDuration: 'Fábrica y Garantía Oficial • Monitores',
+            warrantyBullets: [
+            'Cobertura sobre panel LED/IPS, placa controladora, puertos HDMI/VGA y fuente externa.',
+            'Verificación de uniformidad de retroiluminación y tasa de refresco.',
+            'Gestión rápida presentando factura de compra y número de serie trasero.'
+            ]
+        },
+        desktops: {
+            label: 'Desktops Slim',
+            btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]',
+            warrantyDuration: 'Fábrica y Garantía Oficial • Desktops Slim',
+            warrantyBullets: [
+            'Cobertura sobre procesador, memoria RAM, almacenamiento SSD, fuente Slim y gabinete.',
+            'Soporte técnico dedicado para hogares, pymes y puestos corporativos.',
+            'Posibilidad de ampliación de RAM y SSD manteniendo el respaldo oficial.'
+            ]
+        }
+        };
+
+        const POSVENTA_FAQS = [
+        {
+            question: '¿Dónde encuentro el código SKU de mi equipo Gfast?',
+            answer: 'El código SKU identifica el modelo exacto de tu equipo (por ejemplo: NHEC4GS114W1, NHER338GS215W1 o D1841ICE00W101). Podés encontrarlo en la etiqueta blanca ubicada en un lateral de la caja original, en la factura o comprobante de compra, y en la etiqueta técnica adherida en la base de tu Notebook/Desktop o en el dorso de tu Monitor/Tablet.'
+        },
+        {
+            question: '¿De dónde saco el Número de Serie (S/N)?',
+            answer: 'El Número de Serie (identificado como "S/N" o "Serial Number" junto a un código de barras) figura en la etiqueta blanca de la caja y en la oblea de identificación del propio equipo (debajo de las Notebooks, en la parte trasera de Monitores y Desktops, o en el dorso de la Tablet). Es un dato obligatorio para gestionar tu consulta en Postventa.'
+        },
+        {
+            question: '¿Qué es el Número de Caso y cuándo debo ingresarlo?',
+            answer: 'El Número de Caso es el código de seguimiento que te asigna nuestro equipo técnico cuando ya iniciaste un reclamo o ingreso a laboratorio RMA previamente. Si es tu primera consulta, dejá ese campo en blanco; si ya venís hablando con soporte, ingresalo para retomar tu historial al instante.'
+        },
+        {
+            question: '¿Cómo gestiono una reparación o RMA si estoy en el interior del país?',
+            answer: 'Operamos de forma centralizada desde nuestro laboratorio técnico en Parque Patricios (CABA) con cobertura logística a todo el territorio argentino. Una vez que iniciás la consulta técnica con tu correo electrónico, SKU, Número de Serie y descripción del inconveniente, un asesor te indicará los pasos para el diagnóstico remoto o el retiro/envío coordinado del equipo.'
+        },
+        {
+            question: '¿Dónde descargo los drivers y manuales de mi producto?',
+            answer: 'En esta misma página de Postventa podés filtrar por categoría o escribir tu código SKU en el buscador superior para descargar directamente los paquetes de Drivers y Manuales de Usuario en formato PDF.'
+        }
+        ];
+
+        const BLOG_POSTS = [
+        {
+            id: 'ramatel-homologacion-oficial',
+            featured: true,
+            category: 'NORMATIVA',
+            date: 'Diciembre 2026',
+            title: 'Certificación RAMATEL: consultá la homologación oficial por SKU',
+            summary: 'Verificá el número de homologación correspondiente a cada modelo y SKU de Gfast desde nuestro buscador oficial, con respaldo técnico de Ceven S.A.',
+            body: [
+            'La certificación RAMATEL acredita que los módulos inalámbricos y equipos homologados cumplen con las normativas técnicas vigentes en Argentina.',
+            'En la sección de Certificación RAMATEL podés buscar por SKU, modelo o código de registro para validar la información de manera rápida y clara.',
+            'Accedé directamente desde el botón de esta noticia para realizar la consulta.'
+            ],
+            image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+            actionLabel: 'Ir a Certificación RAMATEL',
+            actionHandler: "navigateTo('ramatel')"
+        },
+        {
+            id: 'notebooks-estudio-trabajo',
+            featured: false,
+            category: 'MARCAS',
+            date: 'Noviembre 2026',
+            title: 'Notebooks Gfast: agilidad diaria con SSD y Windows 11',
+            summary: 'Equipos pensados para estudio, trabajo y movilidad cotidiana, con respaldo técnico y soporte en todo el país.',
+            body: [
+            'Las notebooks Gfast acompañan jornadas de estudio y trabajo con arranque ágil mediante unidad SSD y configuraciones adaptadas a cada necesidad.',
+            'Conocé toda la línea de notebooks y sus fichas técnicas desde la sección de productos.'
+            ],
+            image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80',
+            actionLabel: 'Ver Notebooks',
+            actionHandler: "navigateTo('notebooks')"
+        },
+        {
+            id: 'tablets-gfast-movilidad',
+            featured: false,
+            category: 'LANZAMIENTOS',
+            date: 'Octubre 2026',
+            title: 'Línea de Tablets Gfast T-104, T-104 KC y T-106',
+            summary: 'Formatos cómodos con pantalla IPS y Android™ 13 para estudio, navegación y entretenimiento en movilidad.',
+            body: [
+            'Nuestra línea de tablets está pensada para resolver tareas diarias, clases y consumo de contenido con practicidad.',
+            'Explorá los modelos disponibles y consultá los canales oficiales de compra.'
+            ],
+            image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1000&q=80',
+            actionLabel: 'Ver Tablets',
+            actionHandler: "navigateTo('tablet')"
+        },
+        {
+            id: 'monitores-y-desktops-slim',
+            featured: false,
+            category: 'OFICINA',
+            date: 'Septiembre 2026',
+            title: 'Monitores T-240 y T-220 junto a Desktops Slim',
+            summary: 'Soluciones compactas y prolijas para puestos de trabajo, hogares y comercios.',
+            body: [
+            'La combinación de monitores Full HD frameless y equipos Desktop Slim optimiza el espacio de trabajo manteniendo buen rendimiento.',
+            'Revisá las especificaciones de cada modelo en la tienda.'
+            ],
+            image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1000&q=80',
+            actionLabel: 'Ver Monitores',
+            actionHandler: "navigateTo('monitores')"
+        }
+        ];
+
+        const CEVEN_HQ = {
+        name: 'Ceven S.A. / Gfast Argentina',
+        subtitle: 'Vení a conocernos!',
+        coords: [-34.6396941, -58.3957907],
+        zoom: 16,
+        mapsUrl: 'https://www.google.com/maps/place/Ceven+S.A./@-34.6396897,-58.3983656,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcc9d1f0100f3f:0x71dba33045ec10c9!8m2!3d-34.6396941!4d-58.3957907!16s%2Fg%2F1tgf4dgw?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D'
+        };
+
+        const HQ_STATS = [
+        { value: '1 Sede', label: 'Parque Patricios' },
+        { value: 'RMA', label: 'Lab Técnico' },
+        { value: '24 Prov.', label: 'Cobertura País' },
+        { value: 'SKU + S/N', label: 'Trazabilidad' }
+        ];
+
+        const RETAILER_LOGOS = [
+        { name: 'Frávega', logo: 'Imagenes/Retailers/fravega.png', url: 'https://www.fravega.com' },
+        { name: 'Cetrogar', logo: 'Imagenes/Retailers/cetrogar.png', url: 'https://www.cetrogar.com.ar' },
+        { name: 'On City', logo: 'Imagenes/Retailers/oncity.png', url: 'https://www.oncity.com' },
+        { name: 'Pardo', logo: 'Imagenes/Retailers/pardo.png', url: 'https://www.pardo.com.ar' },
+        { name: 'Coto', logo: 'Imagenes/Retailers/coto.png', url: 'https://www.cotodigital3.com.ar' },
+        { name: 'Tecnocompro', logo: 'Imagenes/Retailers/tecnocompro.png', url: 'https://www.tecnocompro.com' },
+        { name: 'Casa del Audio', logo: 'Imagenes/Retailers/casadelaudio.png', url: 'https://www.casadelaudio.com' }
+        ];
+
+        const ARGENTINA_PROVINCES = [
+        'Todas',
+        'CABA',
+        'Buenos Aires',
+        'Catamarca',
+        'Chaco',
+        'Chubut',
+        'Córdoba',
+        'Corrientes',
+        'Entre Ríos',
+        'Formosa',
+        'Jujuy',
+        'La Pampa',
+        'La Rioja',
+        'Mendoza',
+        'Misiones',
+        'Neuquén',
+        'Río Negro',
+        'Salta',
+        'San Juan',
+        'San Luis',
+        'Santa Cruz',
+        'Santa Fe',
+        'Santiago del Estero',
+        'Tierra del Fuego',
+        'Tucumán'
+        ];
+
+        const CLIENTES_CSV_STORAGE_KEY = 'gfast_clientes_csv_registros_v1';
+
+        let currentView = 'inicio';
+        let currentSlide = 0;
+        let currentNewsSlide = 0;
+        let slideInterval = null;
+        let productImageIndex = {};
+        let posventaCategory = 'notebooks';
+        let posventaSkdFilter = '';
+        let ramatelSearchQuery = '';
+        let selectedRetailerIndex = 0;
+        let selectedRetailerProvince = 'Todas';
+        let retailerLocationQuery = '';
+        let retailerLeafletMap = null;
+        let hqLeafletMap = null;
+        let blogCategoryFilter = 'TODAS';
+        let blogSearchQuery = '';
+        let activeBlogPostId = null;
+
+        const HERO_SLIDES = [
+        {
+            tag: 'NUEVA GENERACIÓN GFAST',
+            title: 'Tecnología que te impulsa en cada proyecto.',
+            subtitle: 'Notebooks livianas con procesadores AMD Ryzen™ e Intel® Core™, pantallas Full HD y arranque SSD.',
+            ctaText: 'Explorar Notebooks',
+            ctaAction: "navigateTo('notebooks')",
+            secondaryText: 'Puntos de venta',
+            secondaryAction: "navigateTo('donde-comprar')",
+            image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80'
+        },
+        {
+            tag: 'COMUNIDAD & NOVEDADES',
+            title: 'Sumate a la Comunidad Gfast y enterate de todo.',
+            subtitle: 'Completá tus datos para conocer novedades y enterarte de lanzamientos de la marca.',
+            ctaText: 'Ir a Comunidad',
+            ctaAction: "navigateTo('comunidad')",
+            secondaryText: 'Ver Noticias',
+            secondaryAction: "navigateTo('noticias')",
+            image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80'
+        },
+        {
+            tag: 'MOVILIDAD Y ESTUDIO',
+            title: 'Tablets Gfast con Android™ 13 y pantalla IPS.',
+            subtitle: 'Modelos T-104, T-104 KC y T-106 pensados para estudio, lectura y uso diario.',
+            ctaText: 'Conocer Tablets',
+            ctaAction: "navigateTo('tablet')",
+            secondaryText: 'Ver Monitores',
+            secondaryAction: "navigateTo('monitores')",
+            image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1800&q=80'
+        }
+        ];
+
+        const NEWS_SLIDES = [
+        {
+            tag: 'NOVEDAD • CERTIFICACIÓN RAMATEL',
+            title: 'Consultá la homologación oficial RAMATEL por SKU',
+            ctaText: 'Leer noticia',
+            action: "openBlogArticle('ramatel-homologacion-oficial')",
+            image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80'
+        },
+        {
+            tag: 'LANZAMIENTO • TABLETS',
+            title: 'Línea de Tablets Gfast T-104, T-104 KC y T-106',
+            ctaText: 'Ver Tablets',
+            action: "navigateTo('tablet')",
+            image: 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=1600&q=80'
+        },
+        {
+            tag: 'LÍNEA MÓVIL • NOTEBOOKS',
+            title: 'Notebooks pensadas para estudio y trabajo',
+            ctaText: 'Ver Notebooks',
+            action: "navigateTo('notebooks')",
+            image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1600&q=80'
+        }
+        ];
+
+        function createBlankPdfBlob(titleLines = []) {
+        const escapedLines = titleLines.map(line =>
+            String(line).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+        );
+        let textOps = 'BT /F1 14 Tf 50 740 Td 18 TL ';
+        escapedLines.forEach((line, idx) => {
+            if (idx === 0) textOps += `(${line}) Tj `;
+            else textOps += `T* (${line}) Tj `;
+        });
+        textOps += 'ET';
+
+        const pdfContent = [
+            '%PDF-1.4',
+            '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+            '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+            '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj',
+            `4 0 obj << /Length ${textOps.length} >> stream\n${textOps}\nendstream endobj`,
+            '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
+            'xref',
+            '0 6',
+            '0000000000 65535 f ',
+            '0000000009 00000 n ',
+            '0000000058 00000 n ',
+            '0000000115 00000 n ',
+            '0000000241 00000 n ',
+            '0000000360 00000 n ',
+            'trailer << /Size 6 /Root 1 0 R >>',
+            'startxref',
+            '430',
+            '%%EOF'
+        ].join('\n');
+
+        return new Blob([pdfContent], { type: 'application/pdf' });
+        }
+
+        function downloadProductPdf(type, sku, productName, category) {
+        const isDriver = type === 'drivers';
+        const fileName = isDriver ? `${sku}_Drivers.pdf` : `${category}_${sku}_Manual.pdf`;
+        const folderPath = isDriver ? `Drivers/${sku}_Drivers.pdf` : `Manuales/${category}_${sku}_Manual.pdf`;
+
+        const blob = createBlankPdfBlob([
+            `Gfast Argentina - ${isDriver ? 'Paquete de Drivers' : 'Manual de Usuario'}`,
+            `Producto: ${productName}`,
+            `SKU: ${sku} | Linea: ${category.toUpperCase()}`,
+            `Archivo: ${folderPath}`
+        ]);
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        showToast(`Descargando ${fileName}...`);
+        }
+
+        function renderRetailersMarquee() {
+        return `
+            <div class="marquee-wrapper w-full overflow-hidden bg-[#F8FAFC] py-5 rounded-3xl border border-[#E5E7EB]/80">
+            <div class="flex w-max animate-marquee gap-5 px-4">
+                ${[...RETAILER_LOGOS, ...RETAILER_LOGOS].map((store) => `
+                <a
+                    href="${store.url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Comprar en ${store.name}"
+                    class="w-52 h-20 shrink-0 bg-[#FFFFFF] hover:bg-[#EFF6FF]/50 rounded-2xl px-4 flex items-center justify-center shadow-xs transition-all"
+                >
+                    <img
+                    src="${store.logo}"
+                    alt="${store.name}"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+                    class="max-h-11 max-w-full object-contain select-none"
+                    />
+                    <span style="display:none;" class="text-sm font-black text-[#0B2D6B] select-none">${store.name}</span>
+                </a>
+                `).join('')}
+            </div>
+            </div>
+        `;
+        }
+
+        function navigateTo(view, highlightSkd = null) {
+        currentView = view;
+        if (slideInterval) {
+            clearInterval(slideInterval);
+            slideInterval = null;
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('text-[#0B2D6B]', 'bg-[#EFF6FF]', 'ring-2', 'ring-[#0B2D6B]');
+        });
+
+        if (view === 'inicio') {
+            document.getElementById('nav-inicio')?.classList.add('text-[#0B2D6B]', 'bg-[#EFF6FF]');
+        } else if (['notebooks', 'tablet', 'monitores', 'desktops'].includes(view)) {
+            document.getElementById('nav-productos')?.classList.add('text-[#0B2D6B]', 'bg-[#EFF6FF]');
+        } else if (view === 'posventa') {
+            document.getElementById('nav-posventa')?.classList.add('text-[#0B2D6B]', 'bg-[#EFF6FF]');
+        } else if (view === 'noticias') {
+            document.getElementById('nav-noticias')?.classList.add('text-[#0B2D6B]', 'bg-[#EFF6FF]');
+        } else if (view === 'comunidad') {
+            document.getElementById('nav-comunidad')?.classList.add('text-[#0B2D6B]', 'bg-[#EFF6FF]');
+        } else if (view === 'donde-comprar') {
+            document.getElementById('nav-donde-comprar')?.classList.add('text-[#0B2D6B]', 'bg-[#EFF6FF]');
+        }
+
+        const container = document.getElementById('appContainer');
+        if (view === 'inicio') {
+            container.innerHTML = renderInicioView();
+            startHeroCarousel();
+            setTimeout(() => initHqLeafletMap(), 60);
+        } else if (view === 'donde-comprar') {
+            container.innerHTML = renderDondeComprarView();
+            setTimeout(() => initRetailerLeafletMap(), 60);
+        } else if (view === 'notebooks') {
+            container.innerHTML = renderNotebooksView();
+        } else if (view === 'tablet') {
+            container.innerHTML = renderTabletView();
+        } else if (view === 'monitores') {
+            container.innerHTML = renderMonitoresView();
+        } else if (view === 'desktops') {
+            container.innerHTML = renderDesktopsView();
+        } else if (view === 'posventa') {
+            container.innerHTML = renderPosventaView();
+        } else if (view === 'noticias') {
+            container.innerHTML = renderNoticiasView();
+        } else if (view === 'comunidad') {
+            container.innerHTML = renderComunidadView();
+        } else if (view === 'ramatel') {
+            if (highlightSkd) {
+            ramatelSearchQuery = highlightSkd;
+            }
+            container.innerHTML = renderRamatelView();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (highlightSkd && view !== 'ramatel') {
+            const found = PRODUCTS_DATA.find(p => p.sku.toLowerCase() === highlightSkd.toLowerCase());
+            if (found) {
+            setTimeout(() => openProductModal(found.id), 350);
+            }
+        }
+        }
+
+        function toggleMobileMenu() {
+        document.getElementById('mobileMenu')?.classList.toggle('hidden');
+        }
+
+        function handleGlobalSearch(query) {
+        const dropdown = document.getElementById('searchResultsDropdown');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const q = (query || '').trim().toLowerCase();
+
+        if (!q) {
+            dropdown.classList.add('hidden');
+            clearBtn.classList.add('hidden');
+            return;
+        }
+
+        clearBtn.classList.remove('hidden');
+        const matches = PRODUCTS_DATA.filter(p =>
+            p.sku.toLowerCase().includes(q) ||
+            p.name.toLowerCase().includes(q) ||
+            p.categoryLabel.toLowerCase().includes(q) ||
+            (p.processor && p.processor.toLowerCase().includes(q)) ||
+            (p.ramatel && p.ramatel.code.toLowerCase().includes(q))
+        );
+
+        if (matches.length === 0) {
+            dropdown.innerHTML = `
+            <div class="p-4 text-xs text-[#4B5563] text-center">
+                No encontramos equipos con "<strong class="text-[#0B2D6B]">${query}</strong>". Probá con otro SKU o modelo.
+            </div>
+            `;
+        } else {
+            dropdown.innerHTML = matches.map(item => `
+            <button
+                onclick="selectSearchResult('${item.category}', '${item.sku}')"
+                class="w-full text-left px-4 py-3 hover:bg-[#EFF6FF] border-b border-[#D1D5DB]/60 last:border-b-0 flex items-center justify-between gap-3 transition-colors"
+            >
+                <div>
+                <div class="text-xs font-bold text-[#4B5563]">${item.name}</div>
+                <div class="text-[11px] text-[#0B2D6B] font-mono font-bold mt-0.5">SKU: ${item.sku} ${item.ramatel ? `• RAMATEL ${item.ramatel.code}` : ''}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#0B2D6B] text-[10px] font-bold shrink-0">
+                ${item.categoryLabel}
+                </span>
+            </button>
+            `).join('');
+        }
+        dropdown.classList.remove('hidden');
+        }
+
+        function selectSearchResult(category, sku) {
+        document.getElementById('searchResultsDropdown').classList.add('hidden');
+        navigateTo(category, sku);
+        }
+
+        function clearGlobalSearch() {
+        const input = document.getElementById('globalSearchInput');
+        input.value = '';
+        document.getElementById('searchResultsDropdown').classList.add('hidden');
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+        const input = document.getElementById('globalSearchInput');
+        const dropdown = document.getElementById('searchResultsDropdown');
+        if (input && dropdown && !input.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.classList.add('hidden');
+        }
+        });
+
+        function startHeroCarousel() {
+        currentSlide = 0;
+        currentNewsSlide = 0;
+        if (slideInterval) clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+            changeHeroSlide(1);
+            changeNewsSlide(1);
+        }, 4800);
+        }
+
+        function changeHeroSlide(dir) {
+        const next = (currentSlide + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
+        goToHeroSlide(next);
+        }
+
+        function goToHeroSlide(index) {
+        currentSlide = index;
+        HERO_SLIDES.forEach((_, idx) => {
+            const el = document.getElementById(`hero-slide-${idx}`);
+            const dot = document.getElementById(`hero-dot-${idx}`);
+            if (el) {
+            el.classList.toggle('opacity-100', idx === index);
+            el.classList.toggle('z-10', idx === index);
+            el.classList.toggle('opacity-0', idx !== index);
+            el.classList.toggle('pointer-events-none', idx !== index);
+            el.classList.toggle('z-0', idx !== index);
+            }
+            if (dot) {
+            dot.className = idx === index
+                ? 'w-8 h-2.5 rounded-full bg-[#0B2D6B] transition-all'
+                : 'w-2.5 h-2.5 rounded-full bg-[#4B5563]/45 hover:bg-[#0B2D6B]/70 transition-all';
+            }
+        });
+        }
+
+        function changeNewsSlide(dir) {
+        const next = (currentNewsSlide + dir + NEWS_SLIDES.length) % NEWS_SLIDES.length;
+        goToNewsSlide(next);
+        }
+
+        function goToNewsSlide(index) {
+        currentNewsSlide = index;
+        NEWS_SLIDES.forEach((_, idx) => {
+            const el = document.getElementById(`news-slide-${idx}`);
+            const dot = document.getElementById(`news-dot-${idx}`);
+            if (el) {
+            el.classList.toggle('opacity-100', idx === index);
+            el.classList.toggle('z-10', idx === index);
+            el.classList.toggle('opacity-0', idx !== index);
+            el.classList.toggle('pointer-events-none', idx !== index);
+            el.classList.toggle('z-0', idx !== index);
+            }
+            if (dot) {
+            dot.className = idx === index
+                ? 'w-7 h-2 rounded-full bg-[#0B2D6B] transition-all'
+                : 'w-2 h-2 rounded-full bg-[#4B5563]/40 hover:bg-[#0B2D6B]/70 transition-all';
+            }
+        });
+        }
+
+        function createGfastPinIcon() {
+        if (typeof L === 'undefined') return null;
+        return L.divIcon({
+            className: 'custom-gfast-pin',
+            html: `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:#0B2D6B;color:#FFFFFF;border:3px solid #FFFFFF;box-shadow:0 4px 12px rgba(11,45,107,0.45);font-weight:900;font-size:11px;">G</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+        });
+        }
+
+        function addOpenFreeMapLayer(map) {
+        if (typeof L.maplibreGL === 'function') {
+            L.maplibreGL({
+            style: 'https://tiles.openfreemap.org/styles/liberty',
+            attribution: '&copy; OpenFreeMap &copy; OpenStreetMap contributors'
+            }).addTo(map);
+        } else {
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            maxZoom: 18
+            }).addTo(map);
+        }
+        }
+
+        function initHqLeafletMap() {
+        const mapEl = document.getElementById('hqLeafletMap');
+        if (!mapEl || typeof L === 'undefined') return;
+        if (hqLeafletMap) {
+            hqLeafletMap.remove();
+            hqLeafletMap = null;
+        }
+
+        hqLeafletMap = L.map('hqLeafletMap', { scrollWheelZoom: false }).setView(CEVEN_HQ.coords, CEVEN_HQ.zoom);
+        addOpenFreeMapLayer(hqLeafletMap);
+
+        const icon = createGfastPinIcon();
+        const marker = L.marker(CEVEN_HQ.coords, { icon })
+            .addTo(hqLeafletMap)
+            .bindPopup(`<div style="font-family:Lato,sans-serif;font-size:12px;"><strong style="color:#0B2D6B;">${CEVEN_HQ.name}</strong><br/><span style="color:#1D4ED8;font-weight:700;">${CEVEN_HQ.subtitle}</span></div>`);
+        marker.openPopup();
+        }
+
+        // =========================================================
+        // VISTA 1: INICIO
+        // =========================================================
+        function renderInicioView() {
+        return `
+            <section class="relative w-full h-[500px] sm:h-[560px] bg-[#E5E7EB] overflow-hidden select-none">
+            ${HERO_SLIDES.map((slide, idx) => `
+                <div id="hero-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
+                <img
+                    src="${slide.image}"
+                    alt="${slide.title}"
+                    onerror="this.src='https://placehold.co/1800x700/E5E7EB/0B2D6B?text=Gfast+Argentina'"
+                    class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+                />
+                <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/75 via-[#FFFFFF]/35 to-transparent"></div>
+                <div class="relative z-10 h-full w-full px-6 sm:px-10 lg:px-16 flex items-center">
+                    <div class="max-w-xl space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">
+                        ${slide.tag}
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black text-[#0B2D6B] tracking-tight leading-[1.1] drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]">
+                        ${slide.title}
+                    </h1>
+                    <p class="text-sm sm:text-base font-semibold text-[#111827] leading-relaxed bg-[#FFFFFF]/70 backdrop-blur-xs rounded-2xl px-4 py-2.5 inline-block">
+                        ${slide.subtitle}
+                    </p>
+                    <div class="pt-1 flex flex-wrap items-center gap-3">
+                        <button onclick="${slide.ctaAction}" class="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] font-bold text-sm transition-all shadow-md">
+                        ${slide.ctaText}
+                        </button>
+                        <button onclick="${slide.secondaryAction}" class="px-5 py-3 rounded-xl bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] font-bold text-sm transition-colors shadow-xs">
+                        ${slide.secondaryText}
+                        </button>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            `).join('')}
+
+            <button onclick="changeHeroSlide(-1)" aria-label="Anterior" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center transition-colors shadow-md font-bold">
+                ‹
+            </button>
+            <button onclick="changeHeroSlide(1)" aria-label="Siguiente" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center transition-colors shadow-md font-bold">
+                ›
+            </button>
+
+            <div class="absolute bottom-5 left-6 sm:left-10 lg:left-16 z-20 flex items-center gap-2">
+                ${HERO_SLIDES.map((_, idx) => `
+                <button id="hero-dot-${idx}" onclick="goToHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="${idx === 0 ? 'w-8 h-2.5 bg-[#0B2D6B]' : 'w-2.5 h-2.5 bg-[#4B5563]/45'} rounded-full transition-all"></button>
+                `).join('')}
+            </div>
+            </section>
+
+            <section class="w-full bg-[#FFFFFF] py-3">
+            <div class="w-full px-4 sm:px-8 lg:px-16 overflow-x-auto">
+                <div class="flex items-center justify-between gap-2 min-w-max">
+                <span class="text-xs font-black uppercase tracking-[0.2em] text-[#4B5563] pr-4">
+                    Categorías
+                </span>
+
+                <button onclick="navigateTo('notebooks')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Notebooks</span>
+                </button>
+
+                <button onclick="navigateTo('tablet')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Tablet</span>
+                </button>
+
+                <button onclick="navigateTo('monitores')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm4 14h8"/></svg>
+                    </span>
+                    <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Monitores</span>
+                </button>
+
+                <button onclick="navigateTo('desktops')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+                    </span>
+                    <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Desktops Slim</span>
+                </button>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] py-10">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="bg-[#FFFFFF] border border-[#E5E7EB]/90 rounded-3xl p-8 sm:p-10 shadow-xs text-center space-y-5">
+                <div class="space-y-2 max-w-4xl mx-auto">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Movilidad & Oficina</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-[#4B5563] tracking-tight leading-tight">
+                    Diseño y rendimiento para <span class="text-[#0B2D6B]">cada momento de tu día.</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#4B5563] leading-relaxed pt-1">
+                    Viví una experiencia más ágil, cómoda y potente cuando tu rutina te lo exija. En tus momentos de estudio y trabajo realizá todas tus tareas con nuestras <strong class="text-[#0B2D6B]">Notebooks con procesador Intel y AMD</strong>, Windows 11, chasis cuidado, almacenamiento SSD ágil y pantallas de alta nitidez.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-1 text-left">
+                    <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/70">
+                    <div class="text-sm font-black text-[#0B2D6B]">SSD NVMe</div>
+                    <div class="text-xs text-[#4B5563]">Arranque ágil y respuesta fluida</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/70">
+                    <div class="text-sm font-black text-[#0B2D6B]">RAM Expandible</div>
+                    <div class="text-xs text-[#4B5563]">Multitarea sin pausas</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/70">
+                    <div class="text-sm font-black text-[#0B2D6B]">Full HD & Garantía</div>
+                    <div class="text-xs text-[#4B5563]">Respaldo oficial en Argentina</div>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="navigateTo('notebooks')" class="px-6 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                    Ver Notebooks
+                    </button>
+                    <button onclick="navigateTo('tablet')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">
+                    Ver Tablets
+                    </button>
+                    <button onclick="navigateTo('monitores')" class="px-5 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold transition-colors">
+                    Ver Monitores
+                    </button>
+                </div>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 lg:px-16 pb-10">
+            <div class="relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden shadow-md bg-[#E5E7EB]">
+                ${NEWS_SLIDES.map((ns, idx) => `
+                <div id="news-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
+                    <img
+                    src="${ns.image}"
+                    alt="${ns.title}"
+                    onerror="this.src='https://placehold.co/1600x500/E5E7EB/0B2D6B?text=Novedades+Gfast'"
+                    class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#FFFFFF]/45 to-transparent"></div>
+                    <div class="relative z-10 h-full px-8 sm:px-14 flex items-center">
+                    <div class="max-w-lg space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider">
+                        ${ns.tag}
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-[#0B2D6B] leading-tight">
+                        ${ns.title}
+                        </h2>
+                        <button onclick="${ns.action}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold shadow-sm transition-colors">
+                        ${ns.ctaText}
+                        </button>
+                    </div>
+                    </div>
+                </div>
+                `).join('')}
+
+                <button onclick="changeNewsSlide(-1)" aria-label="Novedad anterior" class="hidden sm:flex absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center font-bold shadow-xs">
+                ‹
+                </button>
+                <button onclick="changeNewsSlide(1)" aria-label="Siguiente novedad" class="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center font-bold shadow-xs">
+                ›
+                </button>
+
+                <div class="absolute bottom-4 left-8 sm:left-14 z-20 flex items-center gap-2">
+                ${NEWS_SLIDES.map((_, idx) => `
+                    <button id="news-dot-${idx}" onclick="goToNewsSlide(${idx})" aria-label="Novedad ${idx + 1}" class="${idx === 0 ? 'w-7 h-2 bg-[#0B2D6B]' : 'w-2 h-2 bg-[#4B5563]/40'} rounded-full transition-all"></button>
+                `).join('')}
+                </div>
+            </div>
+            </section>
+
+            <section id="donde-comprar-section" class="w-full bg-[#FFFFFF] py-10">
+            <div class="w-full px-6 sm:px-10 lg:px-16 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Canales Oficiales</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight mt-0.5">
+                    ¿Dónde podés conseguir tu Gfast?
+                </h2>
+                </div>
+                <button onclick="navigateTo('donde-comprar')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] text-xs font-bold transition-colors shrink-0">
+                Ver sucursales en el mapa
+                </button>
+            </div>
+
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                ${renderRetailersMarquee()}
+            </div>
+            </section>
+
+            <section class="w-full bg-gradient-to-b from-[#FFFFFF] to-[#F8FAFC] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="bg-[#FFFFFF] rounded-3xl p-6 sm:p-10 shadow-sm space-y-10 border border-[#E5E7EB]/70">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="rounded-3xl bg-[#F8FAFC] p-6 sm:p-7 flex flex-col justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">Servicio Técnico</span>
+                        <h3 class="text-xl font-black text-[#0B2D6B]">Posventa, Garantía y RMA</h3>
+                        <p class="text-xs text-[#4B5563]">Gestión técnica y cobertura oficial en todo el país.</p>
+                    </div>
+                    <div>
+                        <button onclick="navigateTo('posventa')" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                        Ir a Posventa
+                        </button>
+                    </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-[#EFF6FF]/70 p-6 sm:p-7 flex flex-col justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">Descargas Oficiales</span>
+                        <h3 class="text-xl font-black text-[#0B2D6B]">Drivers y Manuales por SKU</h3>
+                        <p class="text-xs text-[#4B5563]">Controladores y guías en español filtrados por modelo.</p>
+                    </div>
+                    <div>
+                        <button onclick="navigateTo('posventa')" class="px-5 py-2.5 rounded-xl bg-[#0B2D6B] hover:bg-[#1D4ED8] text-[#FFFFFF] text-xs font-bold transition-colors">
+                        Buscar Drivers
+                        </button>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2">
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">Sede Única</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight">
+                        Desde dónde operamos
+                        </h2>
+                        <div class="w-12 h-1 rounded-full bg-[#1D4ED8]"></div>
+                        <p class="text-sm text-[#4B5563] leading-relaxed">
+                        Toda la operación de <strong>Ceven S.A. / Gfast</strong> funciona en una única sede en Parque Patricios, CABA, centralizando ingeniería, soporte técnico y logística nacional.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        ${HQ_STATS.map(st => `
+                        <div class="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-3 text-center shadow-2xs">
+                            <div class="text-base sm:text-lg font-black text-[#1D4ED8] leading-tight">${st.value}</div>
+                            <div class="text-[11px] font-semibold text-[#4B5563] mt-0.5">${st.label}</div>
+                        </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/80 space-y-3.5 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-center font-black text-xs">G</span>
+                            <span class="font-black text-[#0B2D6B] text-sm">${CEVEN_HQ.name}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] font-bold text-[10px]">Parque Patricios</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 text-[10px] font-bold text-[#0B2D6B]">
+                        <span class="px-2.5 py-1 rounded-xl bg-[#FFFFFF]">Oficinas</span>
+                        <span class="px-2.5 py-1 rounded-xl bg-[#FFFFFF]">Ingeniería</span>
+                        <span class="px-2.5 py-1 rounded-xl bg-[#FFFFFF]">Lab RMA</span>
+                        <span class="px-2.5 py-1 rounded-xl bg-[#FFFFFF]">Logística</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <a href="tel:01140101600" class="px-3 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] text-[#0B2D6B] font-bold flex items-center justify-between transition-colors">
+                            <span class="text-[#4B5563] font-medium">Teléfono</span>
+                            <span>(011) 4010-1600</span>
+                        </a>
+                        <a href="https://wa.me/5491166494327" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] text-[#1D4ED8] font-bold flex items-center justify-between transition-colors">
+                            <span class="text-[#4B5563] font-medium">WhatsApp</span>
+                            <span>+54 9 11 6649-4327</span>
+                        </a>
+                        </div>
+
+                        <div class="pt-1 flex items-center justify-between">
+                        <span class="text-[11px] text-[#4B5563]">Lunes a viernes • Atención oficial</span>
+                        <a
+                            href="${CEVEN_HQ.mapsUrl}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="px-3.5 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-[#1D4ED8] text-[#0B2D6B] hover:text-[#FFFFFF] font-bold text-[11px] transition-colors"
+                        >
+                            Ver en Google Maps
+                        </a>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="lg:col-span-6 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-md border border-[#E5E7EB]/80">
+                    <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                        <span class="text-[10px] uppercase tracking-widest text-[#BFDBFE] font-bold">Parque Patricios • CABA</span>
+                        <h3 class="text-lg font-black">${CEVEN_HQ.name}</h3>
+                        </div>
+                        <a href="${CEVEN_HQ.mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                        Cómo llegar
+                        </a>
+                    </div>
+                    <div class="w-full flex-1 min-h-[340px] bg-[#EFF6FF] relative z-10">
+                        <div id="hqLeafletMap" class="w-full h-full min-h-[340px]"></div>
+                    </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#F8FAFC] pb-14 pt-2">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Comunidad</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight mt-0.5">
+                    Conocé nuestro equipo y seguinos
+                </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="group relative h-full min-h-[290px] sm:min-h-[320px] rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Oficinas Gfast" onerror="this.src='https://placehold.co/600x400/E5E7EB/0B2D6B?text=Oficinas'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5">
+                        <span class="text-[#FFFFFF] text-xs font-bold">Oficinas</span>
+                    </div>
+                    </div>
+                    <div class="group relative h-full min-h-[290px] sm:min-h-[320px] rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Equipo Gfast" onerror="this.src='https://placehold.co/600x400/E5E7EB/0B2D6B?text=Equipo'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5">
+                        <span class="text-[#FFFFFF] text-xs font-bold">Equipo de Producto</span>
+                    </div>
+                    </div>
+                    <div class="group relative h-full min-h-[290px] sm:min-h-[320px] rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs">
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Laboratorio Técnico" onerror="this.src='https://placehold.co/600x400/E5E7EB/0B2D6B?text=Laboratorio'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5">
+                        <span class="text-[#FFFFFF] text-xs font-bold">Laboratorio</span>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 min-h-[290px] sm:min-h-[320px] rounded-3xl bg-gradient-to-br from-[#0B2D6B] via-[#123D8C] to-[#1D4ED8] text-[#FFFFFF] p-6 flex flex-col justify-between shadow-md">
+                    <div class="space-y-2.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF]/15 text-[#FFFFFF] text-[10px] font-black uppercase tracking-wider">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>Seguinos en Instagram</span>
+                    </div>
+                    <h3 class="text-xl font-black leading-snug">
+                        Lanzamientos, setups y el día a día del equipo
+                    </h3>
+                    <p class="text-xs text-[#DBEAFE] leading-relaxed">
+                        Sumate a nuestra comunidad para ver novedades de Gfast y Ceven en Argentina.
+                    </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4">
+                    <a href="https://www.instagram.com/gfast_ar/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#FFFFFF] hover:bg-[#EFF6FF] text-[#0B2D6B] font-black text-xs transition-colors shadow-xs">
+                        <span class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-[#1D4ED8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>@gfast_ar</span>
+                        </span>
+                        <span>Seguir</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/cevenargentina/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#FFFFFF]/12 hover:bg-[#FFFFFF]/20 text-[#FFFFFF] font-bold text-xs transition-colors">
+                        <span class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-[#BFDBFE] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>@cevenargentina</span>
+                        </span>
+                        <span>Seguir</span>
+                    </a>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </section>
+        `;
+        }
+
+        // =========================================================
+        // VISTA ¿DÓNDE COMPRAR?
+        // =========================================================
+        function normalizeSearchText(str) {
+        return (str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function getFilteredPinsForStore(store) {
+        const provQ = normalizeSearchText(selectedRetailerProvince === 'Todas' ? '' : selectedRetailerProvince);
+        const cityQ = normalizeSearchText(retailerLocationQuery.trim());
+        const allPins = store.pins || [];
+
+        if (!provQ && !cityQ) return allPins;
+
+        const storeContext = normalizeSearchText(`${store.region || ''} ${store.branches || ''}`);
+
+        return allPins.filter(pin => {
+            const pinText = normalizeSearchText(`${pin.name || ''} ${pin.city || ''} ${pin.province || ''}`);
+            const matchesProv = !provQ || pinText.includes(provQ) || storeContext.includes(provQ);
+            const matchesCity = !cityQ || pinText.includes(cityQ) || storeContext.includes(cityQ);
+            return matchesProv && matchesCity;
+        });
+        }
+
+        function getFilteredRetailersList() {
+        const provQ = normalizeSearchText(selectedRetailerProvince === 'Todas' ? '' : selectedRetailerProvince);
+        const cityQ = normalizeSearchText(retailerLocationQuery.trim());
+
+        return RETAILERS_DATA.map((r, originalIdx) => {
+            const matchingPins = getFilteredPinsForStore(r);
+            return { ...r, originalIdx, matchingPins };
+        }).filter(r => {
+            if (!provQ && !cityQ) return true;
+            const storeText = normalizeSearchText(`${r.name} ${r.region || ''} ${r.branches || ''}`);
+            const matchesProv = !provQ || r.matchingPins.length > 0 || storeText.includes(provQ) || normalizeSearchText(r.region) === 'nacional';
+            const matchesCity = !cityQ || r.matchingPins.length > 0 || storeText.includes(cityQ);
+            return matchesProv && matchesCity;
+        });
+        }
+
+        function initRetailerLeafletMap() {
+        const mapEl = document.getElementById('retailerLeafletMap');
+        if (!mapEl || typeof L === 'undefined') return;
+        if (retailerLeafletMap) {
+            retailerLeafletMap.remove();
+            retailerLeafletMap = null;
+        }
+
+        const activeStore = RETAILERS_DATA[selectedRetailerIndex] || RETAILERS_DATA[0];
+        if (!activeStore) return;
+
+        retailerLeafletMap = L.map('retailerLeafletMap', { scrollWheelZoom: false }).setView(activeStore.center, activeStore.zoom);
+        addOpenFreeMapLayer(retailerLeafletMap);
+
+        const icon = createGfastPinIcon();
+        const filteredPins = getFilteredPinsForStore(activeStore);
+        const pinsToRender = filteredPins.length > 0 ? filteredPins : (activeStore.pins || []);
+
+        const bounds = [];
+        pinsToRender.forEach(pin => {
+            bounds.push(pin.coords);
+            L.marker(pin.coords, { icon })
+            .addTo(retailerLeafletMap)
+            .bindPopup(`<div style="font-family:Lato,sans-serif;font-size:12px;"><strong style="color:#0B2D6B;">${pin.name}</strong><br/><span style="color:#4B5563;">Punto oficial Gfast</span></div>`);
+        });
+
+        setTimeout(() => {
+            if (!retailerLeafletMap) return;
+            retailerLeafletMap.invalidateSize();
+            if (bounds.length > 1) {
+            retailerLeafletMap.fitBounds(bounds, { padding: [35, 35] });
+            } else if (bounds.length === 1) {
+            retailerLeafletMap.setView(bounds[0], 14);
+            }
+        }, 60);
+        }
+
+        function selectRetailerCard(idx) {
+        selectedRetailerIndex = idx;
+        const box = document.getElementById('retailerLocatorContainer');
+        if (box) {
+            box.innerHTML = renderRetailerLocator();
+            setTimeout(() => initRetailerLeafletMap(), 40);
+        }
+        }
+
+        function filterRetailerProvince(province) {
+        selectedRetailerProvince = province;
+        const matches = getFilteredRetailersList();
+        if (matches.length > 0 && !matches.some(m => m.originalIdx === selectedRetailerIndex)) {
+            selectedRetailerIndex = matches[0].originalIdx;
+        }
+        const box = document.getElementById('retailerLocatorContainer');
+        if (box) {
+            box.innerHTML = renderRetailerLocator();
+            setTimeout(() => initRetailerLeafletMap(), 40);
+        }
+        }
+
+        function filterRetailerCitySearch(val) {
+        retailerLocationQuery = val || '';
+        const matches = getFilteredRetailersList();
+        if (matches.length > 0 && !matches.some(m => m.originalIdx === selectedRetailerIndex)) {
+            selectedRetailerIndex = matches[0].originalIdx;
+        }
+        const box = document.getElementById('retailerLocatorContainer');
+        if (box) {
+            const inputEl = document.getElementById('retailerCityInput');
+            const cursorPos = inputEl ? inputEl.selectionStart : retailerLocationQuery.length;
+            box.innerHTML = renderRetailerLocator();
+            const newInput = document.getElementById('retailerCityInput');
+            if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(cursorPos, cursorPos);
+            }
+            setTimeout(() => initRetailerLeafletMap(), 40);
+        }
+        }
+
+        function clearRetailerLocationFilters() {
+        selectedRetailerProvince = 'Todas';
+        retailerLocationQuery = '';
+        selectedRetailerIndex = 0;
+        const box = document.getElementById('retailerLocatorContainer');
+        if (box) {
+            box.innerHTML = renderRetailerLocator();
+            setTimeout(() => initRetailerLeafletMap(), 40);
+        }
+        }
+
+        function renderRetailerLocator() {
+        const filteredRetailers = getFilteredRetailersList();
+        const activeStore = RETAILERS_DATA[selectedRetailerIndex] || filteredRetailers[0] || RETAILERS_DATA[0];
+        const activePins = activeStore ? getFilteredPinsForStore(activeStore) : [];
+        const hasFilters = selectedRetailerProvince !== 'Todas' || retailerLocationQuery.trim() !== '';
+
+        return `
+            <div class="bg-[#F8FAFC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-8">
+            <div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-5">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 max-w-2xl">
+                    <div class="relative sm:w-56 shrink-0">
+                    <select
+                        aria-label="Seleccionar provincia"
+                        onchange="filterRetailerProvince(this.value)"
+                        class="w-full appearance-none bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1D4ED8]/50 focus:border-[#1D4ED8] text-[#0B2D6B] text-xs font-bold rounded-xl pl-3.5 pr-9 py-2.5 outline-none transition-colors cursor-pointer"
+                    >
+                        ${ARGENTINA_PROVINCES.map(prov => `
+                        <option value="${prov}" ${selectedRetailerProvince === prov ? 'selected' : ''}>
+                            ${prov === 'Todas' ? 'Provincia: Todas' : prov}
+                        </option>
+                        `).join('')}
+                    </select>
+                    <svg class="w-4 h-4 text-[#0B2D6B] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                    </div>
+
+                    <div class="relative flex-1 flex items-center bg-[#FFFFFF] border border-[#E5E7EB] focus-within:border-[#1D4ED8] rounded-xl px-3.5 py-2 transition-colors">
+                    <svg class="w-4 h-4 text-[#0B2D6B] mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input
+                        id="retailerCityInput"
+                        type="text"
+                        value="${retailerLocationQuery.replace(/"/g, '&quot;')}"
+                        oninput="filterRetailerCitySearch(this.value)"
+                        placeholder="Buscar por ciudad, barrio o provincia..."
+                        class="w-full text-xs font-medium text-[#0B2D6B] placeholder-[#4B5563]/65 bg-transparent outline-none"
+                    />
+                    ${hasFilters ? `
+                        <button
+                        onclick="clearRetailerLocationFilters()"
+                        class="ml-2 text-[11px] font-bold text-[#1D4ED8] hover:underline shrink-0"
+                        >
+                        Limpiar
+                        </button>
+                    ` : ''}
+                    </div>
+                </div>
+
+                <span class="text-xs font-semibold text-[#4B5563]/80">
+                    ${activeStore ? `${activePins.length} puntos • ${activeStore.name}` : '0 resultados'}
+                </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-5 flex flex-col justify-between gap-2.5">
+                    ${filteredRetailers.length === 0 ? `
+                    <div class="p-6 rounded-2xl bg-[#FFFFFF] text-center space-y-2 my-auto">
+                        <p class="text-xs font-bold text-[#0B2D6B]">No encontramos puntos de venta para esa ubicación.</p>
+                        <button onclick="clearRetailerLocationFilters()" class="px-4 py-2 rounded-xl bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold">
+                        Ver todas las ubicaciones
+                        </button>
+                    </div>
+                    ` : filteredRetailers.map(store => {
+                    const isSelected = store.originalIdx === selectedRetailerIndex;
+                    return `
+                        <div
+                        onclick="selectRetailerCard(${store.originalIdx})"
+                        class="p-3.5 sm:p-4 rounded-2xl transition-all cursor-pointer flex items-center justify-between gap-3 ${isSelected ? 'bg-[#FFFFFF] ring-2 ring-[#0B2D6B] shadow-sm' : 'bg-[#FFFFFF]/80 hover:bg-[#FFFFFF]'}"
+                        >
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                            <span class="font-black text-sm text-[#0B2D6B] truncate">${store.name}</span>
+                            </div>
+                            <p class="text-[11px] text-[#4B5563]/80 mt-0.5 truncate">${store.branches}</p>
+                        </div>
+                        <a
+                            href="${store.url}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onclick="event.stopPropagation()"
+                            class="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-[11px] font-bold shrink-0 transition-colors"
+                        >
+                            Ver tienda
+                        </a>
+                        </div>
+                    `;
+                    }).join('')}
+                </div>
+
+                <div class="lg:col-span-7 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-xs min-h-[420px] lg:min-h-[540px] h-full">
+                    ${activeStore ? `
+                    <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-between gap-3 shrink-0">
+                        <div class="min-w-0">
+                        <span class="text-[10px] uppercase tracking-widest text-[#BFDBFE] font-bold">
+                            ${selectedRetailerProvince === 'Todas' ? 'Puntos de venta oficiales' : selectedRetailerProvince}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-black truncate">${activeStore.name} — ${activeStore.highlight}</h3>
+                        </div>
+                        <a href="${activeStore.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold shrink-0 transition-colors">
+                        Tienda online
+                        </a>
+                    </div>
+                    <div class="w-full flex-1 bg-[#EFF6FF] relative z-10 min-h-[340px]">
+                        <div id="retailerLeafletMap" class="w-full h-full"></div>
+                    </div>
+                    ` : ''}
+                </div>
+                </div>
+
+                <p class="mt-4 text-[11px] text-[#4B5563]/85 leading-relaxed px-1">
+                - Aviso de stock: la información de sucursales es orientativa y no implica garantía de disponibilidad inmediata en tienda. Si en el local no cuentan con el equipo al momento de tu compra, la disponibilidad queda sujeta a cada comercio; te recomendamos consultar antes de ir.
+                </p>
+            </div>
+
+            <div class="pt-2 space-y-3">
+                <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#0B2D6B]">Marcas y Retailers Oficiales</span>
+                </div>
+                ${renderRetailersMarquee()}
+            </div>
+            </div>
+        `;
+        }
+
+        function renderDondeComprarView() {
+        return `
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=80"
+                alt="Puntos de venta oficiales Gfast"
+                onerror="this.src='https://placehold.co/1800x600/EFF6FF/0B2D6B?text=Puntos+de+Venta+Gfast'"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/90 via-[#EFF6FF]/65 to-transparent"></div>
+
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 flex flex-wrap items-end justify-between gap-4">
+                <div class="max-w-2xl space-y-2">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">
+                    Canales Autorizados
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight">
+                    ¿Dónde comprar tu Gfast?
+                </h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">RETAILERS OFICIALES</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">ENVÍO NACIONAL</span>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#FFFFFF] pb-14 pt-8">
+            <div id="retailerLocatorContainer" class="w-full px-6 sm:px-10 lg:px-16">
+                ${renderRetailerLocator()}
+            </div>
+            </section>
+        `;
+        }
+
+        // =========================================================
+        // COMPONENTES REUTILIZABLES PARA PRODUCTOS Y POSVENTA
+        // =========================================================
+        function cycleProductImage(productId, direction) {
+        const product = PRODUCTS_DATA.find(p => p.id === productId);
+        if (!product) return;
+        const total = product.images.length;
+        const current = productImageIndex[productId] || 0;
+        const next = (current + direction + total) % total;
+        productImageIndex[productId] = next;
+
+        const imgEl = document.getElementById(`prod-img-${productId}`);
+        if (imgEl) imgEl.src = product.images[next];
+
+        for (let i = 0; i < total; i++) {
+            const dot = document.getElementById(`prod-dot-${productId}-${i}`);
+            if (dot) {
+            dot.className = i === next
+                ? 'w-4 h-1.5 rounded-full bg-[#0B2D6B] transition-all'
+                : 'w-1.5 h-1.5 rounded-full bg-[#D1D5DB] transition-all';
+            }
+        }
+        }
+
+        function renderProductCard(product, options = {}) {
+        const { hideProcessorText = false } = options;
+
+        return `
+            <article class="bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between border border-[#E5E7EB]/80">
+            <div>
+                <div class="relative aspect-[16/10] bg-[#F8FAFC] overflow-hidden group">
+                <img
+                    id="prod-img-${product.id}"
+                    src="${product.images[0]}"
+                    alt="${product.name}"
+                    onerror="this.src='https://placehold.co/800x500/EFF6FF/0B2D6B?text=${product.sku}'"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#0B2D6B] text-[#FFFFFF] font-mono text-[11px] font-bold">
+                    SKU: ${product.sku}
+                    </span>
+                    ${product.badge ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#FFFFFF]/95 text-[#0B2D6B]">${product.badge}</span>` : ''}
+                </div>
+
+                <button onclick="cycleProductImage('${product.id}', -1)" aria-label="Anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">‹</button>
+                <button onclick="cycleProductImage('${product.id}', 1)" aria-label="Siguiente" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">›</button>
+
+                <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#FFFFFF]/90 px-2.5 py-1 rounded-full">
+                    ${product.images.map((_, idx) => `
+                    <span id="prod-dot-${product.id}-${idx}" class="${idx === 0 ? 'w-4 bg-[#0B2D6B]' : 'w-1.5 bg-[#D1D5DB]'} h-1.5 rounded-full transition-all"></span>
+                    `).join('')}
+                </div>
+                </div>
+
+                <div class="p-6 space-y-2.5">
+                <h3 class="text-lg font-black text-[#0B2D6B] leading-snug">${product.name}</h3>
+
+                ${product.processorBrand ? `
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#EFF6FF] text-[#0B2D6B] text-xs font-black">
+                    <span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span>
+                    <span>${product.processorBrand}</span>
+                    </div>
+                ` : ''}
+
+                <ul class="space-y-1 text-xs text-[#4B5563] pt-1">
+                    ${product.screen ? `<li><strong>Pantalla:</strong> ${product.screen}</li>` : ''}
+                    ${product.resolution ? `<li><strong>Resolución:</strong> ${product.resolution}</li>` : ''}
+                    ${product.refresh ? `<li><strong>Refresco:</strong> ${product.refresh}</li>` : ''}
+                    ${product.ports ? `<li><strong>Puertos:</strong> ${product.ports}</li>` : ''}
+                    ${(!hideProcessorText && product.processor) ? `<li><strong>Procesador:</strong> ${product.processor}</li>` : ''}
+                    ${product.ram ? `<li><strong>Memoria:</strong> ${product.ram}</li>` : ''}
+                    ${product.storage ? `<li><strong>Almacenamiento:</strong> ${product.storage}</li>` : ''}
+                    ${product.os ? `<li><strong>Sistema:</strong> ${product.os}</li>` : ''}
+                    ${product.ramatel ? `
+                    <li class="pt-1">
+                        <button onclick="navigateTo('ramatel', '${product.sku}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#1D4ED8] text-[#0B2D6B] hover:text-[#FFFFFF] font-bold text-[11px] transition-colors">
+                        <span>RAMATEL: ${product.ramatel.code}</span>
+                        <span class="underline">Certificado</span>
+                        </button>
+                    </li>
+                    ` : ''}
+                </ul>
+                </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2">
+                <button onclick="openProductModal('${product.id}')" class="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold tracking-wide transition-colors">
+                Ver características
+                </button>
+            </div>
+            </article>
+        `;
+        }
+
+        function renderWarrantyDriversSection() {
+        return `
+            <section class="w-full bg-[#F8FAFC] py-10">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 shadow-xs border border-[#E5E7EB]/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Respaldo Oficial</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">
+                    Garantía, RMA y Drivers por SKU
+                    </h3>
+                </div>
+                <button onclick="navigateTo('posventa')" class="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors shrink-0">
+                    Ir a Posventa
+                </button>
+                </div>
+            </div>
+            </section>
+        `;
+        }
+
+        // =========================================================
+        // VISTA 2: NOTEBOOKS
+        // =========================================================
+        function renderNotebooksView() {
+        const notebooks = PRODUCTS_DATA.filter(p => p.category === 'notebooks');
+        const featured = notebooks.find(p => p.featured) || notebooks[0];
+        const others = notebooks.filter(p => p.id !== (featured && featured.id));
+
+        return `
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1800&q=80"
+                alt="Notebooks Gfast"
+                onerror="this.src='https://placehold.co/1800x600/EFF6FF/0B2D6B?text=Notebooks+Gfast'"
+                class="absolute inset-0 w-full h-full object-cover opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Móvil</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">
+                    Notebooks diseñadas para acompañarte
+                </h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">AMD RYZEN™</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">INTEL® CORE™</span>
+                </div>
+            </div>
+            </section>
+
+            ${featured ? `
+            <section class="w-full bg-[#FFFFFF] py-10">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8FAFC] rounded-3xl p-6 sm:p-8 shadow-xs border border-[#E5E7EB]/70">
+                <div class="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#FFFFFF] aspect-[16/10] group">
+                    <img id="prod-img-${featured.id}" src="${featured.images[0]}" alt="${featured.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/900x560/F3F4F6/0B2D6B?text=${featured.sku}'"/>
+                    <button onclick="cycleProductImage('${featured.id}', -1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] flex items-center justify-center shadow-xs">‹</button>
+                    <button onclick="cycleProductImage('${featured.id}', 1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] flex items-center justify-center shadow-xs">›</button>
+                </div>
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-xs font-bold uppercase">Destacada</span>
+                    <span class="px-3 py-1 rounded-full bg-[#FFFFFF] text-[#0B2D6B] font-mono text-xs font-bold border border-[#E5E7EB]">SKU: ${featured.sku}</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B]">${featured.name}</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#4B5563]">
+                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Pantalla:</strong> ${featured.screen || '-'}</div>
+                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Procesador:</strong> ${featured.processor || '-'}</div>
+                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Memoria:</strong> ${featured.ram || '-'}</div>
+                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Almacenamiento:</strong> ${featured.storage || '-'}</div>
+                    </div>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                    <button onclick="openProductModal('${featured.id}')" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                        Ver características
+                    </button>
+                    <button onclick="navigateTo('donde-comprar')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">
+                        ¿Dónde conseguirla?
+                    </button>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </section>
+            ` : ''}
+
+            <section class="w-full bg-[#F8FAFC] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-8">
+                <h3 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Todos los modelos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${others.map(nb => renderProductCard(nb)).join('')}
+                </div>
+            </div>
+            </section>
+
+            ${renderYouTubeEmbedBlock('notebooks')}
+            ${renderWarrantyDriversSection()}
+        `;
+        }
+
+        // =========================================================
+        // VISTA 3: TABLET (LOS TRES MODELOS + VIDEO + RESPALDO)
+        // =========================================================
+        function renderTabletView() {
+        const tablets = PRODUCTS_DATA.filter(p => p.category === 'tablet');
+
+        return `
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1800&q=80"
+                alt="Tablets Gfast"
+                onerror="this.src='https://placehold.co/1800x600/EFF6FF/0B2D6B?text=Tablets+Gfast'"
+                class="absolute inset-0 w-full h-full object-cover opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Tablet</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">
+                    Tablets Gfast
+                </h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">T-104 • T-104 KC • T-106</span>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#FFFFFF] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${tablets.map(tb => renderProductCard(tb)).join('')}
+                </div>
+            </div>
+            </section>
+
+            ${renderYouTubeEmbedBlock('tablet')}
+            ${renderWarrantyDriversSection()}
+        `;
+        }
+
+        // =========================================================
+        // VISTA 4: MONITORES
+        // =========================================================
+        function renderMonitoresView() {
+        const monitors = PRODUCTS_DATA.filter(p => p.category === 'monitores');
+        return `
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1586210579191-33b45e38fa2c?auto=format&fit=crop&w=1800&q=80"
+                alt="Monitores Gfast en uso"
+                onerror="this.src='https://placehold.co/1800x600/E5E7EB/0B2D6B?text=Monitores+Gfast+Full+HD'"
+                class="absolute inset-0 w-full h-full object-cover opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Monitores Gfast</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">
+                    Nitidez Full HD y diseño sin bordes
+                </h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">FULL HD 1080P</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">FRAMELESS</span>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#F8FAFC] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 max-w-5xl">
+                ${monitors.map(mn => renderProductCard(mn)).join('')}
+                </div>
+            </div>
+            </section>
+
+            ${renderYouTubeEmbedBlock('monitores')}
+            ${renderWarrantyDriversSection()}
+        `;
+        }
+
+        // =========================================================
+        // VISTA 5: DESKTOPS SLIM
+        // =========================================================
+        function renderDesktopsView() {
+        const desktops = PRODUCTS_DATA.filter(p => p.category === 'desktops');
+        return `
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1600&q=80"
+                alt="Desktops Slim Gfast"
+                onerror="this.src='https://placehold.co/1600x550/E5E7EB/0B2D6B?text=Desktops+Slim+Gfast'"
+                class="absolute inset-0 w-full h-full object-cover opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Corporativa & Hogar</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">
+                    Desktops Slim: potencia compacta
+                </h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">FORMATO SLIM</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">SSD</span>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#F8FAFC] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${desktops.map(ds => renderProductCard(ds, { hideProcessorText: true })).join('')}
+                </div>
+            </div>
+            </section>
+
+            ${renderYouTubeEmbedBlock('desktops')}
+            ${renderWarrantyDriversSection()}
+        `;
+        }
+
+        // =========================================================
+        // VISTA 7: POSVENTA
+        // =========================================================
+        function setPosventaCategory(cat) {
+        posventaCategory = cat;
+        posventaSkdFilter = '';
+        document.getElementById('appContainer').innerHTML = renderPosventaView();
+        }
+
+        function filterPosventaBySkd(val) {
+        posventaSkdFilter = (val || '').trim().toLowerCase();
+        if (posventaSkdFilter) {
+            const matched = PRODUCTS_DATA.find(p => p.sku.toLowerCase().includes(posventaSkdFilter) || p.name.toLowerCase().includes(posventaSkdFilter));
+            if (matched && matched.category !== posventaCategory) {
+            posventaCategory = matched.category;
+            document.getElementById('appContainer').innerHTML = renderPosventaView();
+            return;
+            }
+        }
+        const listContainer = document.getElementById('posventaDriversList');
+        if (listContainer) {
+            listContainer.innerHTML = renderPosventaDriversCards();
+        }
+        }
+
+        function renderPosventaCategoryIcon(key) {
+        const icons = {
+            notebooks: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path stroke-linecap="round" d="M2 19h20"/></svg>`,
+            tablet: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path stroke-linecap="round" d="M11.5 18h1"/></svg>`,
+            monitores: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M12 16v4M8 20h8"/></svg>`,
+            desktops: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="7" rx="1.5"/><rect x="6" y="13" width="12" height="7" rx="1.5"/></svg>`
+        };
+        return icons[key] || icons.notebooks;
+        }
+
+        function renderPosventaDriversCards() {
+        let items = PRODUCTS_DATA.filter(p => p.category === posventaCategory);
+        if (posventaSkdFilter) {
+            items = items.filter(p =>
+            p.sku.toLowerCase().includes(posventaSkdFilter) ||
+            p.name.toLowerCase().includes(posventaSkdFilter)
+            );
+        }
+
+        if (items.length === 0) {
+            return `<div class="p-6 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB] text-xs text-[#4B5563] text-center">No hay equipos que coincidan con "${posventaSkdFilter}".</div>`;
+        }
+
+        return `
+            <div class="gfast-table-wrap shadow-xs">
+            <table>
+                <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Modelo</th>
+                    <th>Descargas</th>
+                </tr>
+                </thead>
+                <tbody>
+                ${items.map(item => `
+                    <tr>
+                    <td class="font-mono text-xs font-bold text-[#0B2D6B] whitespace-nowrap">${item.sku}</td>
+                    <td class="font-bold text-[#0B2D6B]">${item.name}</td>
+                    <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-1.5">
+                        <button
+                            onclick="downloadProductPdf('drivers', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')"
+                            class="px-3 py-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-[11px] font-bold transition-colors"
+                        >
+                            Drivers PDF
+                        </button>
+                        <button
+                            onclick="downloadProductPdf('manual', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')"
+                            class="px-3 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E5E7EB] text-[#0B2D6B] text-[11px] font-bold transition-colors"
+                        >
+                            Manual PDF
+                        </button>
+                        </div>
+                    </td>
+                    </tr>
+                `).join('')}
+                </tbody>
+            </table>
+            </div>
+        `;
+        }
+
+        function sendPosventaWhatsApp(e) {
+        e.preventDefault();
+        const emailInput = document.getElementById('pvEmailInput');
+        const skuInput = document.getElementById('pvSkdInput');
+        const serialInput = document.getElementById('pvSerialInput');
+        const issueInput = document.getElementById('pvIssueInput');
+        const caseInput = document.getElementById('pvCaseInput');
+
+        const email = (emailInput?.value || '').trim();
+        const sku = (skuInput?.value || '').trim();
+        const serial = (serialInput?.value || '').trim();
+        const issue = (issueInput?.value || '').trim();
+        const caseNumber = (caseInput?.value || '').trim() || 'No tengo numero de caso';
+
+        if (!email || !sku || !serial || !issue) {
+            showToast('Completá los campos obligatorios: Email, Código SKU, Número de Serie y Detalle de la consulta.');
+            if (!email) emailInput?.focus();
+            else if (!sku) skuInput?.focus();
+            else if (!serial) serialInput?.focus();
+            else issueInput?.focus();
+            return;
+        }
+
+        const lines = [
+            'Hola Posventa Gfast!',
+            `• Categoría: ${POSVENTA_CATEGORIES[posventaCategory].label}`,
+            `• Email: ${email}`,
+            `• Código SKU: ${sku}`,
+            `• N° de Serie (S/N): ${serial}`,
+            `• N° de Caso: ${caseNumber}`,
+            `• Detalle: ${issue}`
+        ];
+
+        const msg = encodeURIComponent(lines.join('\n'));
+        window.open(`https://wa.me/5491166494327?text=${msg}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function renderPosventaView() {
+        const cfg = POSVENTA_CATEGORIES[posventaCategory];
+        return `
+            <section class="relative w-full py-14 bg-[#EFF6FF] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1800&q=80"
+                alt="Soporte Técnico y Posventa Gfast"
+                onerror="this.src='https://placehold.co/1800x600/EFF6FF/0B2D6B?text=Posventa+Gfast'"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/80 via-[#EFF6FF]/75 to-[#FFFFFF]/85"></div>
+
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16">
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">
+                    Soporte Técnico & RMA Oficial
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight">
+                    Posventa, Drivers y Garantía
+                </h1>
+                <div class="max-w-lg mx-auto">
+                    <div class="relative flex items-center bg-[#FFFFFF] rounded-2xl shadow-sm overflow-hidden p-1.5">
+                    <span class="pl-3.5 pr-2 text-[#0B2D6B] font-black text-xs">SKU</span>
+                    <input
+                        type="text"
+                        value="${posventaSkdFilter}"
+                        oninput="filterPosventaBySkd(this.value)"
+                        placeholder="Buscar por SKU o modelo..."
+                        class="w-full py-2 px-2 text-sm text-[#4B5563] placeholder-[#4B5563]/60 outline-none"
+                    />
+                    ${posventaSkdFilter ? `<button onclick="setPosventaCategory(posventaCategory)" class="px-3 py-1 text-xs font-bold text-[#0B2D6B] hover:underline">Limpiar</button>` : ''}
+                    </div>
+                </div>
+
+                <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+                    ${Object.entries(POSVENTA_CATEGORIES).map(([key, item]) => {
+                    const active = posventaCategory === key;
+                    return `
+                        <button
+                        onclick="setPosventaCategory('${key}')"
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black whitespace-nowrap transition-all ${active ? 'bg-[#0B2D6B] text-[#FFFFFF] shadow-sm' : 'bg-[#FFFFFF] text-[#0B2D6B] hover:bg-[#EFF6FF] shadow-2xs'}"
+                        >
+                        <span class="${active ? 'text-[#FFFFFF]' : 'text-[#1D4ED8]'}">${renderPosventaCategoryIcon(key)}</span>
+                        <span>${item.label}</span>
+                        </button>
+                    `;
+                    }).join('')}
+                </div>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#FFFFFF] py-10">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-3">
+                    <div id="posventaDriversList">
+                    ${renderPosventaDriversCards()}
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-3xl bg-[#F8FAFC] border border-[#E5E7EB]/80 p-6 shadow-xs space-y-4">
+                    <div class="space-y-1">
+                    <span class="inline-block px-3 py-1 rounded-full text-[11px] font-black uppercase bg-[#FFFFFF] text-[#0B2D6B] shadow-2xs">
+                        ${cfg.label} • Fábrica y RMA
+                    </span>
+                    <h3 class="text-xl font-black text-[#0B2D6B] pt-1">
+                        ${cfg.warrantyDuration}
+                    </h3>
+                    </div>
+
+                    ${renderYouTubeEmbedBlock('postventa_rma', true)}
+
+                    <ul class="space-y-2 text-xs text-[#4B5563]">
+                    ${cfg.warrantyBullets.map(b => `
+                        <li class="flex items-start gap-2">
+                        <span class="font-black text-[#1D4ED8]">✓</span>
+                        <span>${b}</span>
+                        </li>
+                    `).join('')}
+                    </ul>
+
+                    <div class="pt-1">
+                    <button onclick="document.getElementById('preticket-section').scrollIntoView({behavior: 'smooth'})" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-colors ${cfg.btnClass}">
+                        Iniciar gestión RMA
+                    </button>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </section>
+
+            <section id="posventa-faq-section" class="w-full bg-[#F8FAFC] py-14 border-t border-[#F3F4F6]">
+            <div class="w-full px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto space-y-6">
+                <div class="text-center space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Ayuda Rápida</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight">
+                    Preguntas frecuentes
+                </h2>
+                <p class="text-xs sm:text-sm text-[#4B5563]">
+                    Todo lo que necesitás saber sobre identificación de equipos y soporte técnico.
+                </p>
+                </div>
+
+                <div class="space-y-3">
+                ${POSVENTA_FAQS.map((faq, idx) => `
+                    <details class="group bg-[#FFFFFF] hover:bg-[#EFF6FF]/60 rounded-2xl border border-[#E5E7EB]/80 transition-colors shadow-2xs" ${idx === 0 ? 'open' : ''}>
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-black text-sm text-[#0B2D6B]">
+                        <span>${faq.question}</span>
+                        <span class="w-7 h-7 rounded-lg bg-[#F8FAFC] text-[#1D4ED8] flex items-center justify-center shrink-0 shadow-2xs group-open:rotate-180 transition-transform duration-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                        </span>
+                    </summary>
+                    <div class="px-5 pb-4 pt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed border-t border-[#E5E7EB]/60">
+                        ${faq.answer}
+                    </div>
+                    </details>
+                `).join('')}
+                </div>
+            </div>
+            </section>
+
+            <section id="preticket-section" class="relative w-full py-14 bg-[#EFF6FF] overflow-hidden border-t border-[#E5E7EB]/60">
+            <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80"
+                alt="Atención técnica Gfast"
+                onerror="this.style.display='none'"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-40"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/80 via-[#EFF6FF]/70 to-[#FFFFFF]/85"></div>
+
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 max-w-3xl mx-auto">
+                <form onsubmit="sendPosventaWhatsApp(event)" class="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E5E7EB]/90 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+                <div class="text-center space-y-1">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-black uppercase tracking-wider">
+                    Atención Directa
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Consulta técnica por WhatsApp</h2>
+                    <p class="text-xs text-[#4B5563]">
+                    Completá los datos obligatorios (<span class="text-[#1D4ED8] font-bold">*</span>) para iniciar tu atención personalizada.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                    <label for="pvEmailInput" class="block text-xs font-bold text-[#0B2D6B]">
+                        Correo electrónico <span class="text-[#1D4ED8]">*</span>
+                    </label>
+                    <input
+                        id="pvEmailInput"
+                        type="email"
+                        required
+                        placeholder="tuemail@ejemplo.com"
+                        class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]"
+                    />
+                    </div>
+
+                    <div class="space-y-1">
+                    <label for="pvSkdInput" class="block text-xs font-bold text-[#0B2D6B]">
+                        Código SKU <span class="text-[#1D4ED8]">*</span>
+                    </label>
+                    <input
+                        id="pvSkdInput"
+                        type="text"
+                        required
+                        placeholder="Ej: NHEC4GS114W1, D1841ICE00W101"
+                        class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]"
+                    />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                    <label for="pvSerialInput" class="block text-xs font-bold text-[#0B2D6B]">
+                        Número de Serie (S/N) <span class="text-[#1D4ED8]">*</span>
+                    </label>
+                    <input
+                        id="pvSerialInput"
+                        type="text"
+                        required
+                        placeholder="Ubicado en la etiqueta del equipo"
+                        class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]"
+                    />
+                    </div>
+
+                    <div class="space-y-1">
+                    <div class="flex items-center justify-between">
+                        <label for="pvCaseInput" class="text-xs font-bold text-[#0B2D6B]">
+                        Número de Caso
+                        </label>
+                        <span class="text-[10px] font-semibold text-[#4B5563]/75 bg-[#F8FAFC] px-2 py-0.5 rounded-md">Opcional</span>
+                    </div>
+                    <input
+                        id="pvCaseInput"
+                        type="text"
+                        placeholder="Si ya tenés un trámite abierto"
+                        class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]"
+                    />
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label for="pvIssueInput" class="block text-xs font-bold text-[#0B2D6B]">
+                    Detalle de la consulta <span class="text-[#1D4ED8]">*</span>
+                    </label>
+                    <textarea
+                    id="pvIssueInput"
+                    rows="3"
+                    required
+                    placeholder="Describí el inconveniente o lo que necesitás resolver..."
+                    class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]"
+                    ></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <button type="submit" class="px-7 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] font-bold text-xs transition-colors shadow-xs">
+                    Enviar por WhatsApp
+                    </button>
+                    <a href="tel:01140101600" class="px-6 py-3 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] font-bold text-xs transition-colors">
+                    (011) 4010-1600
+                    </a>
+                </div>
+                </form>
+            </div>
+            </section>
+        `;
+        }
+
+        // =========================================================
+        // VISTA 8: NOTICIAS / BLOG RENOVADA
+        // =========================================================
+        function openBlogArticle(postId) {
+        activeBlogPostId = postId;
+        navigateTo('noticias');
+        setTimeout(() => {
+            document.getElementById('blog-detail-box')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+        }
+
+        function filterBlogCategory(cat) {
+        blogCategoryFilter = cat;
+        activeBlogPostId = null;
+        document.getElementById('appContainer').innerHTML = renderNoticiasView();
+        }
+
+        function filterBlogSearch(val) {
+        blogSearchQuery = val || '';
+        const listEl = document.getElementById('blogArticlesList');
+        if (listEl) {
+            const inputEl = document.getElementById('blogSearchInput');
+            const pos = inputEl ? inputEl.selectionStart : blogSearchQuery.length;
+            listEl.innerHTML = renderBlogArticlesCards();
+            const newInput = document.getElementById('blogSearchInput');
+            if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(pos, pos);
+            }
+        }
+        }
+
+        function renderBlogArticlesCards() {
+        const q = normalizeSearchText(blogSearchQuery.trim());
+        const nonFeatured = BLOG_POSTS.filter(p => !p.featured);
+        const filtered = nonFeatured.filter(post => {
+            const matchesCat = blogCategoryFilter === 'TODAS' || post.category === blogCategoryFilter;
+            const matchesQuery = !q || normalizeSearchText(`${post.title} ${post.summary} ${post.category}`).includes(q);
+            return matchesCat && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+            return `
+            <div class="col-span-full p-8 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] text-center space-y-3">
+                <p class="text-sm font-bold text-[#0B2D6B]">No encontramos noticias con ese filtro.</p>
+                <button onclick="blogCategoryFilter='TODAS'; blogSearchQuery=''; navigateTo('noticias');" class="px-4 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">
+                Ver todas las noticias
+                </button>
+            </div>
+            `;
+        }
+
+        return filtered.map(post => `
+            <article class="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB]/90 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+                <div class="h-48 w-full bg-[#F8FAFC] overflow-hidden">
+                <img
+                    src="${post.image}"
+                    alt="${post.title}"
+                    onerror="this.src='https://placehold.co/600x400/EFF6FF/0B2D6B?text=Gfast+Noticias'"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+                </div>
+                <div class="p-6 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-black uppercase tracking-wider">
+                    ${post.category}
+                    </span>
+                    <span class="text-[11px] font-semibold text-[#4B5563]">${post.date}</span>
+                </div>
+                <h3 class="text-lg font-black text-[#0B2D6B] leading-snug">${post.title}</h3>
+                <p class="text-xs text-[#4B5563] leading-relaxed">${post.summary}</p>
+                </div>
+            </div>
+            <div class="px-6 pb-6 pt-1 flex items-center justify-between gap-2">
+                <button onclick="openBlogArticle('${post.id}')" class="px-4 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold transition-colors">
+                Leer nota
+                </button>
+                <button onclick="${post.actionHandler}" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                ${post.actionLabel}
+                </button>
+            </div>
+            </article>
+        `).join('');
+        }
+
+        function renderNoticiasView() {
+        const heroPost = BLOG_POSTS.find(p => p.featured) || BLOG_POSTS[0];
+        const selectedPost = BLOG_POSTS.find(p => p.id === activeBlogPostId);
+        const categories = ['TODAS', 'NORMATIVA', 'MARCAS', 'LANZAMIENTOS', 'OFICINA'];
+
+        return `
+            <section class="w-full bg-gradient-to-b from-[#F8FAFC] to-[#FFFFFF] py-10 border-b border-[#E5E7EB]/70">
+            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-7">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Novedades & Actualidad</span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight">
+                    Noticias Gfast Argentina
+                    </h1>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative flex items-center bg-[#FFFFFF] border border-[#D1D5DB] focus-within:border-[#1D4ED8] rounded-xl px-3.5 py-2 sm:w-64 shadow-2xs">
+                    <svg class="w-4 h-4 text-[#0B2D6B] mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input
+                        id="blogSearchInput"
+                        type="text"
+                        value="${blogSearchQuery.replace(/"/g, '&quot;')}"
+                        oninput="filterBlogSearch(this.value)"
+                        placeholder="Buscar noticia..."
+                        class="w-full text-xs font-medium text-[#0B2D6B] placeholder-[#4B5563]/70 bg-transparent outline-none"
+                    />
+                    </div>
+                </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                ${categories.map(cat => {
+                    const active = blogCategoryFilter === cat;
+                    return `
+                    <button
+                        onclick="filterBlogCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-xs font-bold transition-all ${active ? 'bg-[#0B2D6B] text-[#FFFFFF] shadow-xs' : 'bg-[#FFFFFF] text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#EFF6FF] border border-[#E5E7EB]'}"
+                    >
+                        ${cat === 'TODAS' ? 'Todas' : cat}
+                    </button>
+                    `;
+                }).join('')}
+                </div>
+
+                <div class="rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB]/90 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-5">
+                    <div class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[10px] font-black uppercase tracking-wider">
+                        DESTACADA
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold">
+                        ${heroPost.category}
+                        </span>
+                        <span class="text-xs font-semibold text-[#4B5563]">${heroPost.date}</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] leading-tight">
+                        ${heroPost.title}
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                        ${heroPost.summary}
+                    </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="${heroPost.actionHandler}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors shadow-xs">
+                        ${heroPost.actionLabel}
+                    </button>
+                    <button onclick="openBlogArticle('${heroPost.id}')" class="px-4 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E5E7EB] text-[#0B2D6B] text-xs font-bold transition-colors">
+                        Leer nota completa
+                    </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 min-h-[250px] sm:min-h-[320px] bg-[#E5E7EB]">
+                    <img
+                    src="${heroPost.image}"
+                    alt="${heroPost.title}"
+                    onerror="this.src='https://placehold.co/1200x600/EFF6FF/0B2D6B?text=Certificacion+RAMATEL'"
+                    class="w-full h-full object-cover"
+                    />
+                </div>
+                </div>
+
+                ${selectedPost ? `
+                <div id="blog-detail-box" class="bg-[#EFF6FF]/70 border border-[#DBEAFE] rounded-3xl p-6 sm:p-8 space-y-4 shadow-xs">
+                    <div class="flex items-center justify-between gap-3">
+                    <span class="text-xs font-black uppercase tracking-wider text-[#0B2D6B]">
+                        ${selectedPost.category} • ${selectedPost.date}
+                    </span>
+                    <button onclick="activeBlogPostId=null; navigateTo('noticias');" class="px-3 py-1 rounded-lg bg-[#FFFFFF] text-xs font-bold text-[#0B2D6B] hover:bg-[#EFF6FF]">
+                        Cerrar
+                    </button>
+                    </div>
+                    <h3 class="text-2xl font-black text-[#0B2D6B]">${selectedPost.title}</h3>
+                    <div class="space-y-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                    ${selectedPost.body.map(p => `<p>${p}</p>`).join('')}
+                    </div>
+                    <div class="pt-1">
+                    <button onclick="${selectedPost.actionHandler}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                        ${selectedPost.actionLabel}
+                    </button>
+                    </div>
+                </div>
+                ` : ''}
+            </div>
+            </section>
+
+            <section class="w-full bg-[#F8FAFC] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-6">
+                <div class="flex items-center justify-between">
+                <span class="text-xs font-black uppercase tracking-[0.18em] text-[#0B2D6B]">
+                    Últimas publicaciones
+                </span>
+                </div>
+                <div id="blogArticlesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${renderBlogArticlesCards()}
+                </div>
+            </div>
+            </section>
+        `;
+        }
+
+        // =========================================================
+        // VISTA 9: COMUNIDAD (FOTO AZUL DE FONDO RESTAURADA + Clientes.csv)
+        // =========================================================
+        function buildClientesCsvContent(records) {
+        const headers = [
+            'Fecha',
+            'Nombre y Apellido',
+            'Email',
+            'WhatsApp',
+            'Provincia',
+            'Perfil de Uso',
+            'Categoria de Interes',
+            'Comentario'
+        ];
+        const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const lines = [
+            headers.map(escapeCsv).join(';'),
+            ...records.map(r => [
+            r.fecha,
+            r.nombre,
+            r.email,
+            r.whatsapp,
+            r.provincia,
+            r.perfilUso,
+            r.categoriaInteres,
+            r.comentario
+            ].map(escapeCsv).join(';'))
+        ];
+        return '\uFEFF' + lines.join('\n');
+        }
+
+        function overwriteClientesCsvFile(records) {
+        try {
+            localStorage.setItem(CLIENTES_CSV_STORAGE_KEY, JSON.stringify(records));
+        } catch (e) {
+            // Ignorar si localStorage no está disponible
+        }
+
+        const csvContent = buildClientesCsvContent(records);
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Clientes.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        function submitComunidadForm(e) {
+        e.preventDefault();
+        const nombre = (document.getElementById('comNombre')?.value || '').trim();
+        const email = (document.getElementById('comEmail')?.value || '').trim();
+        const whatsapp = (document.getElementById('comWhatsapp')?.value || '').trim();
+        const provincia = (document.getElementById('comProvincia')?.value || '').trim();
+        const perfilUso = (document.getElementById('comPerfilUso')?.value || '').trim();
+        const categoriaInteres = (document.getElementById('comCategoriaInteres')?.value || '').trim();
+        const comentario = (document.getElementById('comComentario')?.value || '').trim();
+        const acepta = document.getElementById('comAcepta')?.checked;
+
+        if (!nombre || !email || !provincia || !acepta) {
+            showToast('Completá los campos obligatorios para enviar tu registro.');
+            return;
+        }
+
+        const updatedRecords = [{
+            fecha: new Date().toLocaleString('es-AR'),
+            nombre,
+            email,
+            whatsapp: whatsapp || '',
+            provincia,
+            perfilUso,
+            categoriaInteres,
+            comentario
+        }];
+
+        overwriteClientesCsvFile(updatedRecords);
+        showToast(`¡Gracias, ${nombre}! Se actualizó Clientes.csv con tus datos.`);
+        e.target.reset();
+        }
+
+        function renderComunidadView() {
+        return `
+            <section class="relative w-full py-14 sm:py-16 bg-[#0B2D6B] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=80"
+                alt="Comunidad y equipo Gfast"
+                onerror="this.src='https://placehold.co/1800x700/0B2D6B/FFFFFF?text=Comunidad+Gfast'"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0B2D6B]/85 via-[#0B2D6B]/65 to-[#0B2D6B]/90"></div>
+
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16">
+                <div class="max-w-3xl mx-auto space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/15 border border-[#FFFFFF]/25 text-[#FFFFFF] text-[11px] font-black uppercase tracking-[0.2em]">
+                    Comunidad Gfast
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-[#FFFFFF] tracking-tight">
+                    Conocé más sobre nuestros equipos y novedades
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#DBEAFE] max-w-xl mx-auto leading-relaxed">
+                    Dejanos tus datos para conocer mejor cómo usás la tecnología y recibir novedades de Gfast.
+                    </p>
+                </div>
+
+                <form onsubmit="submitComunidadForm(event)" class="bg-[#FFFFFF]/95 backdrop-blur-md rounded-3xl p-6 sm:p-9 shadow-xl border border-[#FFFFFF]/40 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label for="comNombre" class="block text-xs font-bold text-[#0B2D6B]">
+                        Nombre y Apellido <span class="text-[#1D4ED8]">*</span>
+                        </label>
+                        <input id="comNombre" type="text" required placeholder="Tu nombre y apellido" class="w-full rounded-xl bg-[#F8FAFC] border border-[#D1D5DB] px-3.5 py-2.5 text-sm font-medium text-[#0B2D6B] placeholder-[#4B5563]/70 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]" />
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="comEmail" class="block text-xs font-bold text-[#0B2D6B]">
+                        Correo electrónico <span class="text-[#1D4ED8]">*</span>
+                        </label>
+                        <input id="comEmail" type="email" required placeholder="tuemail@ejemplo.com" class="w-full rounded-xl bg-[#F8FAFC] border border-[#D1D5DB] px-3.5 py-2.5 text-sm font-medium text-[#0B2D6B] placeholder-[#4B5563]/70 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]" />
+                    </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label for="comWhatsapp" class="block text-xs font-bold text-[#0B2D6B]">
+                        WhatsApp / Teléfono
+                        </label>
+                        <input id="comWhatsapp" type="text" placeholder="Ej: 11 5555-1234" class="w-full rounded-xl bg-[#F8FAFC] border border-[#D1D5DB] px-3.5 py-2.5 text-sm font-medium text-[#0B2D6B] placeholder-[#4B5563]/70 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]" />
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="comProvincia" class="block text-xs font-bold text-[#0B2D6B]">
+                        Provincia <span class="text-[#1D4ED8]">*</span>
+                        </label>
+                        <select id="comProvincia" required class="w-full rounded-xl bg-[#F8FAFC] border border-[#D1D5DB] px-3.5 py-2.5 text-sm font-bold text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]">
+                        ${ARGENTINA_PROVINCES.filter(p => p !== 'Todas').map(prov => `<option value="${prov}">${prov}</option>`).join('')}
+                        </select>
+                    </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label for="comPerfilUso" class="block text-xs font-bold text-[#0B2D6B]">
+                        Uso principal del equipo
+                        </label>
+                        <select id="comPerfilUso" class="w-full rounded-xl bg-[#F8FAFC] border border-[#D1D5DB] px-3.5 py-2.5 text-sm font-semibold text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]">
+                        <option value="Estudio / Facultad">Estudio / Facultad</option>
+                        <option value="Trabajo / Oficina">Trabajo / Oficina</option>
+                        <option value="Uso doméstico / Hogar">Uso doméstico / Hogar</option>
+                        <option value="Empresa / Comercio">Empresa / Comercio</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="comCategoriaInteres" class="block text-xs font-bold text-[#0B2D6B]">
+                        Categoría de interés
+                        </label>
+                        <select id="comCategoriaInteres" class="w-full rounded-xl bg-[#F8FAFC] border border-[#D1D5DB] px-3.5 py-2.5 text-sm font-semibold text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]">
+                        <option value="Notebooks">Notebooks</option>
+                        <option value="Desktops Slim">Desktops Slim</option>
+                        <option value="Tablets">Tablets</option>
+                        <option value="Monitores">Monitores</option>
+                        </select>
+                    </div>
+                    </div>
+
+                    <div class="space-y-1">
+                    <label for="comComentario" class="block text-xs font-bold text-[#0B2D6B]">
+                        Comentario adicional
+                    </label>
+                    <textarea id="comComentario" rows="2" placeholder="Opcional: contanos qué buscás en un equipo..." class="w-full rounded-xl bg-[#F8FAFC] border border-[#D1D5DB] px-3.5 py-2.5 text-sm font-medium text-[#0B2D6B] placeholder-[#4B5563]/70 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]"></textarea>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 text-xs text-[#4B5563] cursor-pointer">
+                    <input id="comAcepta" type="checkbox" required class="mt-0.5 rounded border-[#D1D5DB] text-[#1D4ED8] focus:ring-[#1D4ED8]" />
+                    <span>Acepto compartir mis datos de contacto y perfil de uso con Gfast / Ceven S.A. <span class="text-[#1D4ED8] font-bold">*</span></span>
+                    </label>
+
+                    <div class="pt-2">
+                    <button type="submit" class="px-7 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors shadow-xs">
+                        Enviar inscripción
+                    </button>
+                    </div>
+                </form>
+                </div>
+            </div>
+            </section>
+        `;
+        }
+
+        // =========================================================
+        // VISTA 10: CERTIFICACIÓN RAMATEL
+        // =========================================================
+        function filterRamatelCards(val) {
+        ramatelSearchQuery = (val || '').trim();
+        const grid = document.getElementById('ramatelCardsContainer');
+        if (grid) {
+            grid.innerHTML = renderRamatelCardsGrid();
+        }
+        const tableBox = document.getElementById('ramatelTableContainer');
+        if (tableBox) {
+            tableBox.innerHTML = renderRamatelTable();
+        }
+        }
+
+        function getCertifiedRamatelItems() {
+        const q = ramatelSearchQuery.toLowerCase();
+        const computerCategories = ['notebooks', 'desktops'];
+        let certifiedItems = PRODUCTS_DATA.filter(p => computerCategories.includes(p.category) && p.ramatel);
+
+        if (q) {
+            certifiedItems = certifiedItems.filter(p =>
+            p.sku.toLowerCase().includes(q) ||
+            p.name.toLowerCase().includes(q) ||
+            p.ramatel.code.toLowerCase().includes(q)
+            );
+        }
+        return certifiedItems;
+        }
+
+        function renderRamatelCardsGrid() {
+        const certifiedItems = getCertifiedRamatelItems();
+
+        if (certifiedItems.length === 0) {
+            return `
+            <div class="col-span-full bg-[#FFFFFF] rounded-3xl p-8 text-center space-y-2 shadow-xs">
+                <div class="text-sm font-black text-[#0B2D6B]">
+                Sin resultados para "${ramatelSearchQuery}".
+                </div>
+            </div>
+            `;
+        }
+
+        return certifiedItems.map(item => `
+            <article class="bg-[#FFFFFF] rounded-3xl shadow-xs hover:shadow-md transition-all p-6 flex flex-col justify-between border border-[#E5E7EB]/80">
+            <div>
+                <div class="flex items-start justify-between gap-3 pb-3">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#0B2D6B] text-[11px] font-black">
+                    ✓ ${item.ramatel.status}
+                    </span>
+                    <h3 class="text-base font-black text-[#0B2D6B] mt-2">${item.name}</h3>
+                </div>
+                <div class="text-right shrink-0">
+                    <span class="block text-[10px] uppercase font-bold text-[#4B5563]">ID RAMATEL</span>
+                    <span class="font-mono text-base font-black text-[#1D4ED8]">${item.ramatel.code}</span>
+                </div>
+                </div>
+
+                <div class="mt-2 p-4 rounded-2xl bg-[#F8FAFC] font-mono text-xs space-y-1.5 text-[#4B5563]">
+                <div class="flex items-center justify-between">
+                    <span>SKU:</span>
+                    <span class="text-[#0B2D6B] font-bold">${item.sku}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span>TITULAR:</span>
+                    <span class="font-bold">${item.ramatel.holder}</span>
+                </div>
+                <div class="pt-1 text-[11px]">${item.ramatel.module}</div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-3 flex items-center justify-between gap-2">
+                <button onclick="downloadProductPdf('drivers', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                Descargar
+                </button>
+                <button onclick="openProductModal('${item.id}')" class="px-4 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">
+                Ver equipo
+                </button>
+            </div>
+            </article>
+        `).join('');
+        }
+
+        function renderRamatelTable() {
+        const certifiedItems = getCertifiedRamatelItems();
+        if (certifiedItems.length === 0) return '';
+
+        return `
+            <div class="space-y-3 pt-4">
+            <h3 class="text-sm font-black uppercase tracking-[0.16em] text-[#0B2D6B]">Listado de homologaciones RAMATEL</h3>
+            <div class="gfast-table-wrap shadow-xs">
+                <table>
+                <thead>
+                    <tr>
+                    <th>SKU</th>
+                    <th>Equipo</th>
+                    <th>ID RAMATEL</th>
+                    <th>Estado</th>
+                    <th>Titular</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${certifiedItems.map(item => `
+                    <tr>
+                        <td class="font-mono font-bold text-[#0B2D6B]">${item.sku}</td>
+                        <td class="font-bold text-[#0B2D6B]">${item.name}</td>
+                        <td class="font-mono font-bold text-[#1D4ED8]">${item.ramatel.code}</td>
+                        <td>${item.ramatel.status}</td>
+                        <td>${item.ramatel.holder}</td>
+                    </tr>
+                    `).join('')}
+                </tbody>
+                </table>
+            </div>
+            </div>
+        `;
+        }
+
+        function renderRamatelView() {
+        return `
+            <section class="relative w-full py-14 bg-[#EFF6FF] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80"
+                alt="Certificación RAMATEL"
+                onerror="this.src='https://placehold.co/1800x600/EFF6FF/0B2D6B?text=RAMATEL+Gfast'"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/80 via-[#EFF6FF]/75 to-[#FFFFFF]/85"></div>
+
+            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16">
+                <div class="max-w-3xl mx-auto text-center space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">
+                    Homologación Oficial ENACOM
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black text-[#0B2D6B] tracking-tight">
+                    Consulta de Certificación RAMATEL
+                </h1>
+                <div class="pt-2 max-w-xl mx-auto">
+                    <div class="relative flex items-center bg-[#FFFFFF] rounded-2xl shadow-sm overflow-hidden p-1.5">
+                    <span class="pl-3.5 pr-2 text-[#0B2D6B] font-bold text-xs">ID</span>
+                    <input
+                        type="text"
+                        value="${ramatelSearchQuery}"
+                        oninput="filterRamatelCards(this.value)"
+                        placeholder="Buscar por SKU, modelo o N° RAMATEL..."
+                        class="w-full py-2.5 px-2 text-sm text-[#4B5563] placeholder-[#4B5563]/60 outline-none"
+                    />
+                    ${ramatelSearchQuery ? `<button onclick="ramatelSearchQuery=''; filterRamatelCards(''); document.getElementById('appContainer').innerHTML = renderRamatelView();" class="px-3 py-1.5 text-xs font-bold text-[#0B2D6B] hover:underline">Limpiar</button>` : ''}
+                    </div>
+                </div>
+                </div>
+            </div>
+            </section>
+
+            <section class="w-full bg-[#F8FAFC] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div id="ramatelCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${renderRamatelCardsGrid()}
+                </div>
+                <div id="ramatelTableContainer">
+                ${renderRamatelTable()}
+                </div>
+            </div>
+            </section>
+        `;
+        }
+
+        // =========================================================
+        // MODAL DE FICHA TÉCNICA COMPLETA + UTILIDADES
+        // =========================================================
+        function openProductModal(productId) {
+        const product = PRODUCTS_DATA.find(p => p.id === productId);
+        if (!product) return;
+
+        const modal = document.getElementById('productModal');
+        const card = document.getElementById('productModalCard');
+
+        card.innerHTML = `
+            <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4 pb-4">
+                <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold">${product.categoryLabel}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#0B2D6B] text-[#FFFFFF] font-mono text-xs font-bold">SKU: ${product.sku}</span>
+                    ${product.ramatel ? `<span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#0B2D6B] font-mono text-xs font-bold">RAMATEL: ${product.ramatel.code}</span>` : ''}
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">${product.name}</h2>
+                </div>
+                <button onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] flex items-center justify-center font-bold">
+                ✕
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${product.images.slice(0, 3).map(img => `
+                <img src="${img}" alt="${product.name}" class="w-full h-36 object-cover rounded-2xl" onerror="this.src='https://placehold.co/600x400/EFF6FF/0B2D6B?text=${product.sku}'"/>
+                `).join('')}
+            </div>
+
+            <div class="gfast-table-wrap">
+                <table>
+                <thead>
+                    <tr>
+                    <th colspan="2">Especificaciones Técnicas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${Object.entries(product.specs || {}).map(([key, val]) => `
+                    <tr>
+                        <td class="font-bold text-[#0B2D6B] w-1/3">${key}</td>
+                        <td>${val}</td>
+                    </tr>
+                    `).join('')}
+                </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button onclick="copySkdToClipboard('${product.sku}')" class="px-4 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold transition-colors">
+                Copiar SKU (${product.sku})
+                </button>
+                <div class="flex flex-wrap gap-2">
+                ${product.ramatel ? `
+                    <button onclick="closeProductModal(); navigateTo('ramatel', '${product.sku}')" class="px-4 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#1D4ED8] text-[#0B2D6B] hover:text-[#FFFFFF] text-xs font-bold transition-colors">
+                    RAMATEL
+                    </button>
+                ` : ''}
+                <button onclick="closeProductModal(); navigateTo('posventa')" class="px-4 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold transition-colors">
+                    Drivers
+                </button>
+                <button onclick="closeProductModal(); navigateTo('donde-comprar')" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                    ¿Dónde conseguirlo?
+                </button>
+                </div>
+            </div>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+        document.getElementById('productModal')?.classList.add('hidden');
+        }
+
+        function copySkdToClipboard(text) {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+            document.execCommand('copy');
+            showToast(`Código SKU "${text}" copiado al portapapeles`);
+        } catch (err) {
+            showToast(`SKU: ${text}`);
+        }
+        document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+        const toast = document.getElementById('toastNotification');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 3200);
+        }
+
+        window.onload = function () {
+        navigateTo('inicio');
+        };
+    </script>
+    </body>
+</html>
