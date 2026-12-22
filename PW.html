@@ -478,15 +478,7 @@
         }
         ];
 
-        const RAW_PRODUCTS_DATA = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? [...PRODUCTS] : [];
-        const existingSkus = new Set(RAW_PRODUCTS_DATA.map(p => (p.sku || '').toUpperCase()));
-        FALLBACK_TABLETS.forEach(tb => {
-        if (!existingSkus.has(tb.sku.toUpperCase())) {
-            RAW_PRODUCTS_DATA.push(tb);
-        }
-        });
-
-        const PRODUCTS_DATA = RAW_PRODUCTS_DATA;
+        const PRODUCTS_DATA = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS : [];
         const RETAILERS_DATA = (typeof RETAILERS !== 'undefined' && Array.isArray(RETAILERS)) ? RETAILERS : [];
 
         const YOUTUBE_VIDEOS = {
