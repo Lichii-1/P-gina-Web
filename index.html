@@ -16,7 +16,7 @@
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 
-    <!-- JSON-LD Estático Base para Agentes IA y Google -->
+    <!-- [GLOBAL G2] JSON-LD Estático Base para Agentes IA y Google -->
     <script type="application/ld+json" id="gfast-jsonld">
     {
         "@context": "https://schema.org",
@@ -78,7 +78,7 @@
         };
     </script>
 
-    <!-- Bases de datos separadas -->
+    <!-- [GLOBAL G3] Bases de datos separadas -->
     <script src="Productos.js"></script>
     <script src="Retailers.js"></script>
 
@@ -151,7 +151,7 @@
     <body class="bg-[#FFFFFF] text-[#4B5563] antialiased selection:bg-[#0B2D6B] selection:text-[#FFFFFF]">
 
     <!-- =========================================================
-        [SECCIÓN GLOBAL 01] BARRA DE NAVEGACIÓN SUPERIOR (HEADER)
+        [GLOBAL G4] BARRA DE NAVEGACIÓN SUPERIOR (HEADER)
     ========================================================== -->
     <header class="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#D1D5DB]">
         <div class="w-full px-4 sm:px-8 lg:px-14 h-20 flex items-center justify-between gap-4">
@@ -271,12 +271,12 @@
     </header>
 
     <!-- =========================================================
-        [SECCIÓN GLOBAL 02] CONTENEDOR PRINCIPAL DINÁMICO (SPA)
+        CONTENEDOR PRINCIPAL DINÁMICO (SPA)
     ========================================================== -->
     <main id="appContainer" class="w-full min-h-[75vh]"></main>
 
     <!-- =========================================================
-        [SECCIÓN GLOBAL 03] PIE DE PÁGINA INSTITUCIONAL (FOOTER)
+        [GLOBAL G5] PIE DE PÁGINA INSTITUCIONAL (FOOTER)
     ========================================================== -->
     <footer class="w-full bg-[#E5E7EB] text-[#4B5563] border-t border-[#D1D5DB]">
         <div class="w-full px-6 sm:px-10 lg:px-16 py-12">
@@ -388,22 +388,33 @@
         const RETAILERS_DATA = (typeof RETAILERS !== 'undefined' && Array.isArray(RETAILERS)) ? RETAILERS : [];
 
         // =========================================================
-        // REGISTRO UNIFICADO (SIN DESCARGA NI EXPOSICIÓN EN FRONTEND)
+        // INTEGRACIÓN EMBLUE (Novedades: CM / Postventa: CP)
+        // Reemplazá las URLs de acción cuando crees los formularios en Emblue
+        // o cuando levantes el conector en WordPress.
         // =========================================================
-        const SAVE_CLIENT_ENDPOINT = '/api/guardar-cliente';
+        const EMBLUE_CONFIG = {
+        newsletterEndpoint: 'https://track.embluemail.com/contacts/subscribe/TU_FORM_CM', // Grupo/Lista CM (Novedades)
+        postventaEndpoint: 'https://track.embluemail.com/contacts/subscribe/TU_FORM_CP'   // Grupo/Lista CP (Postventa)
+        };
 
-        async function appendEmailToServerCsv(email, sourceType) {
+        async function appendEmailToEmblue(email, sourceType, extraData = {}) {
+        const endpoint = sourceType === 'CP'
+            ? EMBLUE_CONFIG.postventaEndpoint
+            : EMBLUE_CONFIG.newsletterEndpoint;
+
         try {
-            await fetch(SAVE_CLIENT_ENDPOINT, {
+            await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 email: email,
-                source: sourceType // 'CM' para novedades o 'CP' para postventa
+                origen: sourceType, // 'CM' (Novedades) o 'CP' (Postventa)
+                fecha: new Date().toISOString(),
+                ...extraData
             })
             });
         } catch (e) {
-            // Silencioso en el frontend para no mostrar detalles técnicos al usuario
+            // Silencioso en frontend para no exponer detalles técnicos ni endpoints
         }
         }
 
@@ -416,13 +427,14 @@
             input?.focus();
             return;
         }
-        await appendEmailToServerCsv(email, 'CM');
+        await appendEmailToEmblue(email, 'CM');
         showToast('Se envió correctamente.');
         e.target.reset();
         }
 
         // =========================================================
-        // INYECTOR DINÁMICO JSON-LD (Agentes IA / Google)
+        // INYECTOR DINÁMICO JSON-LD (Solo para vista SPA en GitHub)
+        // En WordPress se reemplaza por un bloque HTML estático por URL.
         // =========================================================
         function injectDynamicJsonLd(payload) {
         let el = document.getElementById('gfast-jsonld');
@@ -843,6 +855,7 @@
         // =========================================================
         function renderInicioView() {
         return `
+        <!-- [BLOQUE H1] Hero Slider -->
         <section class="relative w-full h-[500px] sm:h-[560px] bg-[#E5E7EB] overflow-hidden select-none">
             ${HERO_SLIDES.map((slide, idx) => `
             <div id="hero-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
@@ -867,7 +880,7 @@
             </div>
         </section>
 
-        <!-- Barra rápida de categorías -->
+        <!-- [BLOQUE H2] Barra rápida de categorías -->
         <section class="w-full bg-[#FFFFFF] py-3">
             <div class="w-full px-4 sm:px-8 lg:px-16 overflow-x-auto">
             <div class="flex items-center justify-between gap-2 min-w-max">
@@ -892,7 +905,7 @@
             </div>
         </section>
 
-        <!-- Bloque de título en gris -->
+        <!-- [BLOQUE H3] Ficha de propuesta de valor (en gris, sin botones ni tarjetas chicas) -->
         <section class="w-full bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="bg-[#FFFFFF] border border-[#E5E7EB]/90 rounded-3xl p-8 sm:p-10 shadow-xs text-center space-y-3">
@@ -908,7 +921,7 @@
             </div>
         </section>
 
-        <!-- Slider de novedades -->
+        <!-- [BLOQUE H4] Slider de novedades -->
         <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 lg:px-16 pb-10">
             <div class="relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden shadow-md bg-[#E5E7EB]">
             ${NEWS_SLIDES.map((ns, idx) => `
@@ -931,7 +944,7 @@
             </div>
         </section>
 
-        <!-- Retailers -->
+        <!-- [BLOQUE H5] Marquesina de Retailers -->
         <section class="w-full bg-[#FFFFFF] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -943,7 +956,7 @@
             <div class="w-full px-6 sm:px-10 lg:px-16">${renderRetailersMarquee()}</div>
         </section>
 
-        <!-- Soporte & Ubicación Parque Patricios -->
+        <!-- [BLOQUE H6] Soporte & Ubicación Parque Patricios -->
         <section class="w-full bg-gradient-to-b from-[#FFFFFF] to-[#F8FAFC] py-12">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="bg-[#FFFFFF] rounded-3xl p-6 sm:p-10 shadow-sm space-y-10 border border-[#E5E7EB]/70">
@@ -967,7 +980,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2">
-                <!-- Columna Izquierda: Info limpia, sin etiquetas/stats ni título "Desde dónde operamos" -->
                 <div class="lg:col-span-5 flex flex-col justify-center space-y-6">
                     <div class="space-y-3">
                     <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight">
@@ -978,7 +990,6 @@
                     </p>
                     </div>
 
-                    <!-- Datos de contacto directos y limpios -->
                     <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/80 space-y-3 text-xs">
                     <div class="flex items-center gap-3 pb-3 border-b border-[#E5E7EB]">
                         <span class="w-8 h-8 rounded-full bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-center font-black text-xs shrink-0">G</span>
@@ -998,7 +1009,6 @@
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Mapa con más protagonismo (7 columnas) -->
                 <div class="lg:col-span-7 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-md border border-[#E5E7EB]/80">
                     <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -1018,7 +1028,7 @@
             </div>
         </section>
 
-        <!-- Instagram / Equipo -->
+        <!-- [BLOQUE H7] Comunidad / Instagram -->
         <section class="w-full bg-[#F8FAFC] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -1054,7 +1064,7 @@
             </div>
         </section>
 
-        <!-- Suscripción de Mail -->
+        <!-- [BLOQUE H8] Suscripción de Mail (Emblue • Origen CM) -->
         <section id="newsletter-section" class="w-full bg-[#FFFFFF] py-12 border-t border-[#E5E7EB]/80">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="w-full rounded-3xl bg-gradient-to-r from-[#0B2D6B] via-[#123D8C] to-[#1D4ED8] px-8 sm:px-12 lg:px-14 py-9 sm:py-11 text-[#FFFFFF] shadow-lg flex flex-col xl:flex-row items-center justify-between gap-8">
@@ -1084,7 +1094,7 @@
         }
 
         // =========================================================
-        // LANDING DE PRODUCTOS
+        // [BLOQUE P1] LANDING DE PRODUCTOS (4 Cuadrantes)
         // =========================================================
         function renderProductosLandingView() {
         return `
@@ -1117,7 +1127,7 @@
         }
 
         // =========================================================
-        // PRODUCT LANDING PAGE (PLP)
+        // [BLOQUES PLP1-PLP3] PRODUCT LANDING PAGE (PLP)
         // =========================================================
         function setPlpImage(index) {
         const prod = PRODUCTS_DATA.find(p => p.id === activePlpProductId);
@@ -1294,7 +1304,7 @@
         </section>`;
         }
 
-        // VISTA NOTEBOOKS
+        // [BLOQUES C1-C5] CATEGORÍAS
         function renderNotebooksView() {
         const notebooks = PRODUCTS_DATA.filter(p => p.category === 'notebooks');
         const featured = notebooks.find(p => p.featured) || notebooks[0];
@@ -1407,7 +1417,7 @@
         }
 
         // =========================================================
-        // DÓNDE COMPRAR
+        // [BLOQUES DC1-DC3] DÓNDE COMPRAR
         // =========================================================
         function normalizeSearchText(str) { return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
@@ -1590,7 +1600,7 @@
         }
 
         // =========================================================
-        // POSTVENTA
+        // [BLOQUES PV1-PV4] POSTVENTA
         // =========================================================
         function setPosventaCategory(cat) { posventaCategory = cat; posventaSkdFilter = ''; document.getElementById('appContainer').innerHTML = renderPosventaView(); }
         function filterPosventaBySkd(val) {
@@ -1619,7 +1629,12 @@
             return;
         }
 
-        await appendEmailToServerCsv(email, 'CP');
+        await appendEmailToEmblue(email, 'CP', {
+            sku,
+            serial,
+            categoria: POSVENTA_CATEGORIES[posventaCategory].label,
+            caso: caseNumber
+        });
         showToast('Se envió correctamente.');
 
         const lines = [
@@ -1718,7 +1733,7 @@
         }
 
         // =========================================================
-        // BLOG
+        // [BLOQUES B1-B2] BLOG
         // =========================================================
         function openBlogArticle(postId) {
         activeBlogPostId = postId;
@@ -1793,7 +1808,7 @@
         }
 
         // =========================================================
-        // CERTIFICACIÓN RAMATEL
+        // [BLOQUES R1-R2] CERTIFICACIÓN RAMATEL
         // =========================================================
         function filterRamatelCards(val) {
         ramatelSearchQuery = (val || '').trim();
