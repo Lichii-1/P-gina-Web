@@ -277,7 +277,6 @@
 
     <!-- =========================================================
         [SECCIÓN GLOBAL 03] PIE DE PÁGINA INSTITUCIONAL (FOOTER)
-        (Único lugar donde se menciona Ceven S.A.)
     ========================================================== -->
     <footer class="w-full bg-[#E5E7EB] text-[#4B5563] border-t border-[#D1D5DB]">
         <div class="w-full px-6 sm:px-10 lg:px-16 py-12">
@@ -389,51 +388,26 @@
         const RETAILERS_DATA = (typeof RETAILERS !== 'undefined' && Array.isArray(RETAILERS)) ? RETAILERS : [];
 
         // =========================================================
-        // REGISTRO UNIFICADO CSV (Postventa CP001 / Newsletter CM001)
+        // REGISTRO UNIFICADO (SIN DESCARGA NI EXPOSICIÓN EN FRONTEND)
         // =========================================================
-        const MAILS_CSV_STORAGE_KEY = 'gfast_mails_csv_v1';
+        const SAVE_CLIENT_ENDPOINT = '/api/guardar-cliente';
 
-        function getMailsRegistry() {
+        async function appendEmailToServerCsv(email, sourceType) {
         try {
-            const raw = localStorage.getItem(MAILS_CSV_STORAGE_KEY);
-            return raw ? JSON.parse(raw) : [];
+            await fetch(SAVE_CLIENT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: email,
+                source: sourceType // 'CM' para novedades o 'CP' para postventa
+            })
+            });
         } catch (e) {
-            return [];
+            // Silencioso en el frontend para no mostrar detalles técnicos al usuario
         }
         }
 
-        function appendEmailToUnifiedCsv(email, sourceType) {
-        const list = getMailsRegistry();
-        const prefix = sourceType === 'CP' ? 'CP' : 'CM';
-        const countForPrefix = list.filter(r => String(r.id).startsWith(prefix)).length;
-        const nextId = `${prefix}${String(countForPrefix + 1).padStart(3, '0')}`;
-        const fecha = new Date().toLocaleString('es-AR');
-
-        list.push({ id: nextId, email, fecha });
-        try {
-            localStorage.setItem(MAILS_CSV_STORAGE_KEY, JSON.stringify(list));
-        } catch (e) {}
-
-        const headers = ['ID', 'Email', 'Fecha'];
-        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const csvRows = [
-            headers.map(esc).join(';'),
-            ...list.map(r => [r.id, r.email, r.fecha].map(esc).join(';'))
-        ];
-        const csvContent = '\uFEFF' + csvRows.join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'Gfast_Clientes.csv';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        return nextId;
-        }
-
-        function submitNewsletterForm(e) {
+        async function submitNewsletterForm(e) {
         e.preventDefault();
         const input = document.getElementById('newsletterEmailInput');
         const email = (input?.value || '').trim();
@@ -442,8 +416,8 @@
             input?.focus();
             return;
         }
-        const id = appendEmailToUnifiedCsv(email, 'CM');
-        showToast(`¡Gracias por sumarte! Registro ${id} guardado en Gfast_Clientes.csv.`);
+        await appendEmailToServerCsv(email, 'CM');
+        showToast('Se envió correctamente.');
         e.target.reset();
         }
 
@@ -468,13 +442,6 @@
         zoom: 16,
         mapsUrl: 'https://www.google.com/maps/place/Ceven+S.A./@-34.6396897,-58.3983656,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcc9d1f0100f3f:0x71dba33045ec10c9!8m2!3d-34.6396941!4d-58.3957907'
         };
-
-        const HQ_STATS = [
-        { value: '1 Sede', label: 'Parque Patricios' },
-        { value: 'RMA', label: 'Lab Técnico' },
-        { value: '24 Prov.', label: 'Cobertura País' },
-        { value: 'SKU + S/N', label: 'Trazabilidad' }
-        ];
 
         const PRODUCT_QUADRANTS = [
         {
@@ -925,7 +892,7 @@
             </div>
         </section>
 
-        <!-- Bloque de título en gris (sin "Movilidad & Oficina") -->
+        <!-- Bloque de título en gris -->
         <section class="w-full bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="bg-[#FFFFFF] border border-[#E5E7EB]/90 rounded-3xl p-8 sm:p-10 shadow-xs text-center space-y-3">
@@ -976,7 +943,7 @@
             <div class="w-full px-6 sm:px-10 lg:px-16">${renderRetailersMarquee()}</div>
         </section>
 
-        <!-- Soporte & Sede Única -->
+        <!-- Soporte & Ubicación Parque Patricios -->
         <section class="w-full bg-gradient-to-b from-[#FFFFFF] to-[#F8FAFC] py-12">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="bg-[#FFFFFF] rounded-3xl p-6 sm:p-10 shadow-sm space-y-10 border border-[#E5E7EB]/70">
@@ -1000,40 +967,58 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2">
-                <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
-                    <div class="space-y-2.5">
-                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">Sede Única</span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight">Desde dónde operamos</h2>
-                    <div class="w-12 h-1 rounded-full bg-[#1D4ED8]"></div>
-                    <p class="text-sm text-[#4B5563] leading-relaxed">Toda la operación de <strong>Gfast Argentina</strong> funciona en una única sede en Parque Patricios, CABA, centralizando ingeniería, soporte técnico y logística nacional.</p>
+                <!-- Columna Izquierda: Info limpia, sin etiquetas/stats ni título "Desde dónde operamos" -->
+                <div class="lg:col-span-5 flex flex-col justify-center space-y-6">
+                    <div class="space-y-3">
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight">
+                        Encontranos en Parque Patricios
+                    </h2>
+                    <p class="text-sm text-[#4B5563] leading-relaxed">
+                        Si necesitás contactarte con nuestro equipo por soporte técnico, consultas comerciales o retirar un equipo, escribinos o llamanos por cualquiera de nuestros canales oficiales.
+                    </p>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    ${HQ_STATS.map(st => `<div class="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-3 text-center shadow-2xs"><div class="text-base sm:text-lg font-black text-[#1D4ED8] leading-tight">${st.value}</div><div class="text-[11px] font-semibold text-[#4B5563] mt-0.5">${st.label}</div></div>`).join('')}
+
+                    <!-- Datos de contacto directos y limpios -->
+                    <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/80 space-y-3 text-xs">
+                    <div class="flex items-center gap-3 pb-3 border-b border-[#E5E7EB]">
+                        <span class="w-8 h-8 rounded-full bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-center font-black text-xs shrink-0">G</span>
+                        <div>
+                        <div class="font-black text-[#0B2D6B] text-sm">${GFAST_HQ.name}</div>
+                        <div class="text-[#4B5563] font-medium">Parque Patricios, CABA</div>
+                        </div>
                     </div>
-                    <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/80 space-y-3.5 text-xs">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-center font-black text-xs">G</span><span class="font-black text-[#0B2D6B] text-sm">${GFAST_HQ.name}</span></div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] font-bold text-[10px]">Parque Patricios</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                        <a href="tel:01140101600" class="px-3 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] text-[#0B2D6B] font-bold flex items-center justify-between transition-colors"><span class="text-[#4B5563] font-medium">Teléfono</span><span>(011) 4010-1600</span></a>
-                        <a href="https://wa.me/5491166494327" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] text-[#1D4ED8] font-bold flex items-center justify-between transition-colors"><span class="text-[#4B5563] font-medium">WhatsApp</span><span>+54 9 11 6649-4327</span></a>
-                    </div>
+                    <a href="tel:01140101600" class="px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] border border-[#E5E7EB] hover:border-[#1D4ED8]/40 text-[#0B2D6B] font-bold flex items-center justify-between transition-colors">
+                        <span class="text-[#4B5563] font-medium">Teléfono</span>
+                        <span>(011) 4010-1600</span>
+                    </a>
+                    <a href="https://wa.me/5491166494327" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] border border-[#E5E7EB] hover:border-[#1D4ED8]/40 text-[#1D4ED8] font-bold flex items-center justify-between transition-colors">
+                        <span class="text-[#4B5563] font-medium">WhatsApp</span>
+                        <span>+54 9 11 6649-4327</span>
+                    </a>
                     </div>
                 </div>
-                <div class="lg:col-span-6 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-md border border-[#E5E7EB]/80">
+
+                <!-- Columna Derecha: Mapa con más protagonismo (7 columnas) -->
+                <div class="lg:col-span-7 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-md border border-[#E5E7EB]/80">
                     <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
-                    <div><span class="text-[10px] uppercase tracking-widest text-[#BFDBFE] font-bold">Parque Patricios • CABA</span><h3 class="text-lg font-black">${GFAST_HQ.name}</h3></div>
-                    <a href="${GFAST_HQ.mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">Cómo llegar</a>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-[#BFDBFE] font-bold">Parque Patricios • CABA</span>
+                        <h3 class="text-lg font-black">${GFAST_HQ.name}</h3>
                     </div>
-                    <div class="w-full flex-1 min-h-[340px] bg-[#EFF6FF] relative z-10"><div id="hqLeafletMap" class="w-full h-full min-h-[340px]"></div></div>
+                    <a href="${GFAST_HQ.mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
+                        Cómo llegar
+                    </a>
+                    </div>
+                    <div class="w-full flex-1 min-h-[380px] bg-[#EFF6FF] relative z-10">
+                    <div id="hqLeafletMap" class="w-full h-full min-h-[380px]"></div>
+                    </div>
                 </div>
                 </div>
             </div>
             </div>
         </section>
 
-        <!-- Instagram / Equipo (en gris clarito para no competir con el azul de Suscripción) -->
+        <!-- Instagram / Equipo -->
         <section class="w-full bg-[#F8FAFC] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -1069,7 +1054,7 @@
             </div>
         </section>
 
-        <!-- Suscripción de Mail (fondo azul original, ancho completo, título en una sola línea e input estirado) -->
+        <!-- Suscripción de Mail -->
         <section id="newsletter-section" class="w-full bg-[#FFFFFF] py-12 border-t border-[#E5E7EB]/80">
             <div class="w-full px-6 sm:px-10 lg:px-16">
             <div class="w-full rounded-3xl bg-gradient-to-r from-[#0B2D6B] via-[#123D8C] to-[#1D4ED8] px-8 sm:px-12 lg:px-14 py-9 sm:py-11 text-[#FFFFFF] shadow-lg flex flex-col xl:flex-row items-center justify-between gap-8">
@@ -1099,7 +1084,7 @@
         }
 
         // =========================================================
-        // LANDING DE PRODUCTOS (4 Cuadrantes grandes, solo nombre)
+        // LANDING DE PRODUCTOS
         // =========================================================
         function renderProductosLandingView() {
         return `
@@ -1132,7 +1117,7 @@
         }
 
         // =========================================================
-        // PRODUCT LANDING PAGE (PLP) CON ANIMACIÓN DE ENCENDIDO/APERTURA
+        // PRODUCT LANDING PAGE (PLP)
         // =========================================================
         function setPlpImage(index) {
         const prod = PRODUCTS_DATA.find(p => p.id === activePlpProductId);
@@ -1170,7 +1155,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <!-- Galería con efecto de apertura / encendido -->
                 <div class="lg:col-span-7 space-y-4">
                 <div class="plp-stage relative rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB]/90 shadow-lg p-6 sm:p-10 flex items-center justify-center overflow-hidden min-h-[360px] sm:min-h-[460px]">
                     <img
@@ -1191,7 +1175,6 @@
                 </div>` : ''}
                 </div>
 
-                <!-- Info + Descargas (sin flechas) + RAMATEL -->
                 <div class="lg:col-span-5 space-y-6">
                 <div class="space-y-2.5">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] font-mono text-xs font-black">
@@ -1229,7 +1212,6 @@
                 </div>
             </div>
 
-            <!-- Tabla de Especificaciones Técnicas (cada fila se levanta al pasar el mouse) -->
             <div class="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB]/90 p-6 sm:p-8 shadow-xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Especificaciones Técnicas</h2>
@@ -1312,7 +1294,7 @@
         </section>`;
         }
 
-        // VISTA NOTEBOOKS (con la notebook destacada restaurada del Código 1)
+        // VISTA NOTEBOOKS
         function renderNotebooksView() {
         const notebooks = PRODUCTS_DATA.filter(p => p.category === 'notebooks');
         const featured = notebooks.find(p => p.featured) || notebooks[0];
@@ -1425,7 +1407,7 @@
         }
 
         // =========================================================
-        // DÓNDE COMPRAR (foto de fondo + barra azul sobre mapa + disclaimer)
+        // DÓNDE COMPRAR
         // =========================================================
         function normalizeSearchText(str) { return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
@@ -1555,7 +1537,6 @@
                     </div>`).join('')}
                 </div>
 
-                <!-- Mapa con la barra azul superior restaurada -->
                 <div class="lg:col-span-7 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-xs min-h-[420px] lg:min-h-[540px] h-full">
                 ${activeStore ? `
                 <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-between gap-3 shrink-0">
@@ -1575,7 +1556,6 @@
                 </div>
             </div>
 
-            <!-- Disclaimer restaurado debajo del mapa -->
             <p class="mt-4 text-[11px] text-[#4B5563]/85 leading-relaxed px-1">
                 • Aviso de stock: la información de sucursales es orientativa y no implica garantía de disponibilidad inmediata en tienda. Si en el local no cuentan con el equipo al momento de tu compra, la disponibilidad queda sujeta a cada comercio; te recomendamos consultar antes de ir.
             </p>
@@ -1610,7 +1590,7 @@
         }
 
         // =========================================================
-        // POSTVENTA (foto de fondo + formulario WhatsApp estilo Código 1)
+        // POSTVENTA
         // =========================================================
         function setPosventaCategory(cat) { posventaCategory = cat; posventaSkdFilter = ''; document.getElementById('appContainer').innerHTML = renderPosventaView(); }
         function filterPosventaBySkd(val) {
@@ -1626,20 +1606,31 @@
         return `<div class="gfast-table-wrap shadow-xs"><table><thead><tr><th>SKU</th><th>Modelo</th><th>Descargas</th></tr></thead><tbody>${items.map(item => `<tr><td class="font-mono text-xs font-bold text-[#0B2D6B]">${item.sku}</td><td class="font-bold text-[#0B2D6B]">${item.name}</td><td><div class="flex gap-1.5"><button onclick="downloadProductPdf('drivers', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-[#FFFFFF] text-[11px] font-bold">Drivers PDF</button><button onclick="downloadProductPdf('manual', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] text-[#0B2D6B] text-[11px] font-bold">Manual PDF</button></div></td></tr>`).join('')}</tbody></table></div>`;
         }
 
-        function sendPosventaWhatsApp(e) {
+        async function sendPosventaWhatsApp(e) {
         e.preventDefault();
         const email = (document.getElementById('pvEmailInput')?.value || '').trim();
         const sku = (document.getElementById('pvSkdInput')?.value || '').trim();
         const serial = (document.getElementById('pvSerialInput')?.value || '').trim();
         const issue = (document.getElementById('pvIssueInput')?.value || '').trim();
         const caseNumber = (document.getElementById('pvCaseInput')?.value || '').trim() || 'No tengo numero de caso';
+
         if (!email || !sku || !serial || !issue) {
             showToast('Completá los campos obligatorios: Email, Código SKU, Número de Serie y Detalle de la consulta.');
             return;
         }
-        const id = appendEmailToUnifiedCsv(email, 'CP');
-        showToast(`Registro ${id} guardado en Gfast_Clientes.csv. Abriendo WhatsApp...`);
-        const lines = ['Hola Postventa Gfast!', `• ID Cliente: ${id}`, `• Categoría: ${POSVENTA_CATEGORIES[posventaCategory].label}`, `• Email: ${email}`, `• Código SKU: ${sku}`, `• N° de Serie (S/N): ${serial}`, `• N° de Caso: ${caseNumber}`, `• Detalle: ${issue}`];
+
+        await appendEmailToServerCsv(email, 'CP');
+        showToast('Se envió correctamente.');
+
+        const lines = [
+            'Hola Postventa Gfast!',
+            `• Categoría: ${POSVENTA_CATEGORIES[posventaCategory].label}`,
+            `• Email: ${email}`,
+            `• Código SKU: ${sku}`,
+            `• N° de Serie (S/N): ${serial}`,
+            `• N° de Caso: ${caseNumber}`,
+            `• Detalle: ${issue}`
+        ];
         window.open(`https://wa.me/5491166494327?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
         }
 
@@ -1675,7 +1666,6 @@
             </div>
         </section>
 
-        <!-- Consulta técnica por WhatsApp restaurada del Código 1 -->
         <section id="preticket-section" class="relative w-full py-14 bg-[#EFF6FF] overflow-hidden border-t border-[#E5E7EB]/60">
             <img
             src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80"
@@ -1728,7 +1718,7 @@
         }
 
         // =========================================================
-        // BLOG (foto de fondo en header + filas alternadas izq/der para SEO)
+        // BLOG
         // =========================================================
         function openBlogArticle(postId) {
         activeBlogPostId = postId;
@@ -1772,7 +1762,6 @@
                 <div class="pt-1"><button onclick="${selectedPost.actionHandler}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold">${selectedPost.actionLabel}</button></div>
             </div>` : ''}
 
-            <!-- Noticias en fila, alternando imagen derecha / izquierda -->
             <div class="space-y-6">
                 ${list.map((p, idx) => {
                 const imageOnRight = idx % 2 === 0;
