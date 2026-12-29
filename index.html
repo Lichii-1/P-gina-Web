@@ -3,10 +3,10 @@
     <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gfast Argentina - Tecnología de calidad al alcance de todos</title>
+    <title>Gfast Argentina — Tecnología de calidad al alcance de todos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Leaflet + MapLibre GL para OpenFreeMap -->
@@ -83,7 +83,7 @@
     <script src="Retailers.js"></script>
 
     <style>
-        body { font-family: 'Lato', sans-serif; overflow-x: hidden; }
+        body { font-family: 'Lato', sans-serif; overflow-x: hidden; background-color: #FFFFFF; }
         .marquee-wrapper:hover .animate-marquee { animation-play-state: paused; }
         html { scroll-behavior: smooth; }
         .custom-gfast-pin { background: transparent !important; border: none !important; }
@@ -92,8 +92,6 @@
         .gfast-table-wrap {
         width: 100%;
         overflow-x: auto;
-        border-radius: 1rem;
-        border: 1px solid #D1D5DB;
         background-color: #FFFFFF;
         }
         .gfast-table-wrap table {
@@ -153,7 +151,7 @@
     <!-- =========================================================
         [GLOBAL G4] BARRA DE NAVEGACIÓN SUPERIOR (HEADER)
     ========================================================== -->
-    <header class="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#D1D5DB]">
+    <header class="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E5E7EB]">
         <div class="w-full px-4 sm:px-8 lg:px-14 h-20 flex items-center justify-between gap-4">
         <!-- Logo Oficial Gfast (único acceso a Inicio) -->
         <button
@@ -162,7 +160,7 @@
             class="inline-flex items-center justify-center px-1 py-1 bg-transparent hover:bg-[#EFF6FF]/70 rounded-xl transition-all duration-200 focus:outline-none shrink-0 group"
         >
             <img
-            src="Imagenes/Inicio/Logo Gfast Vacio.png"
+            src="Imagenes/Inicio/Logo Gfast vacio.png"
             alt="Logo Gfast Argentina"
             onerror="this.onerror=null; this.src='Imagenes/Inicio/Logo Gfast vacio.jpg';"
             class="h-9 sm:h-11 w-auto object-contain block group-hover:scale-[1.03] transition-transform duration-200"
@@ -220,9 +218,11 @@
             <button onclick="navigateTo('posventa')" id="nav-posventa" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#F3F4F6] transition-colors">
             Postventa
             </button>
+
             <button onclick="navigateTo('blog')" id="nav-blog" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#F3F4F6] transition-colors">
             Blog
             </button>
+
             <button onclick="navigateTo('donde-comprar')" id="nav-donde-comprar" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-[#4B5563] hover:text-[#0B2D6B] hover:bg-[#F3F4F6] transition-colors">
             Dónde comprar
             </button>
@@ -270,10 +270,8 @@
         </div>
     </header>
 
-    <!-- =========================================================
-        CONTENEDOR PRINCIPAL DINÁMICO (SPA)
-    ========================================================== -->
-    <main id="appContainer" class="w-full min-h-[75vh]"></main>
+    <!-- CONTENEDOR PRINCIPAL DINÁMICO (SPA) -->
+    <main id="appContainer" class="w-full min-h-[75vh] bg-[#FFFFFF]"></main>
 
     <!-- =========================================================
         [GLOBAL G5] PIE DE PÁGINA INSTITUCIONAL (FOOTER)
@@ -298,14 +296,14 @@
                 Tecnología de calidad al alcance de todos. Respaldada en Argentina por <strong class="text-[#0B2D6B]">Ceven S.A.</strong>.
             </p>
             <div class="flex flex-col gap-2 pt-1">
-                <a href="https://www.instagram.com/gfast_ar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FFFFFF]/80 hover:bg-[#EFF6FF] border border-[#D1D5DB] hover:border-[#1D4ED8]/40 text-xs font-bold text-[#0B2D6B] transition-all">
+                <a href="https://www.instagram.com/gfast_ar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FFFFFF]/80 hover:bg-[#EFF6FF] text-xs font-bold text-[#0B2D6B] transition-all">
                 <span class="flex items-center gap-2">
                     <svg class="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                     <span>@gfast_ar</span>
                 </span>
                 <span class="text-xs font-bold text-[#1D4ED8]">Instagram</span>
                 </a>
-                <a href="https://www.instagram.com/cevenargentina/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FFFFFF]/80 hover:bg-[#EFF6FF] border border-[#D1D5DB] hover:border-[#1D4ED8]/40 text-xs font-bold text-[#0B2D6B] transition-all">
+                <a href="https://www.instagram.com/cevenargentina/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FFFFFF]/80 hover:bg-[#EFF6FF] text-xs font-bold text-[#0B2D6B] transition-all">
                 <span class="flex items-center gap-2">
                     <svg class="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                     <span>@cevenargentina</span>
@@ -338,7 +336,7 @@
 
             <div>
             <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#0B2D6B] mb-3.5">Contacto</h4>
-            <div class="rounded-2xl bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#EFF6FF] border border-[#D1D5DB] p-4 shadow-xs space-y-3">
+            <div class="space-y-3">
                 <div class="flex items-start gap-2.5">
                 <span class="w-2 h-2 rounded-full bg-[#1D4ED8] mt-1.5 shrink-0"></span>
                 <div>
@@ -347,11 +345,11 @@
                 </div>
                 </div>
                 <div class="grid grid-cols-1 gap-2 pt-1">
-                <a href="tel:01140101600" class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E5E7EB] hover:border-[#1D4ED8]/40 transition-colors">
+                <a href="tel:01140101600" class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFFFFF]/80 hover:bg-[#EFF6FF] transition-colors">
                     <span class="text-[11px] font-semibold text-[#4B5563]">Teléfono</span>
                     <span class="text-xs font-extrabold text-[#0B2D6B]">(011) 4010-1600</span>
                 </a>
-                <a href="https://wa.me/5491166494327" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl bg-gradient-to-r from-[#EFF6FF] to-[#E0F2FE] hover:from-[#DBEAFE] hover:to-[#BAE6FD] border border-[#1D4ED8]/25 transition-all">
+                <a href="https://wa.me/5491166494327" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] transition-all">
                     <span class="text-[11px] font-bold text-[#1D4ED8]">WhatsApp</span>
                     <span class="text-xs font-black text-[#0B2D6B]">+54 9 11 6649-4327</span>
                 </a>
@@ -389,32 +387,27 @@
 
         // =========================================================
         // INTEGRACIÓN EMBLUE (Novedades: CM / Postventa: CP)
-        // Reemplazá las URLs de acción cuando crees los formularios en Emblue
-        // o cuando levantes el conector en WordPress.
         // =========================================================
         const EMBLUE_CONFIG = {
-        newsletterEndpoint: 'https://track.embluemail.com/contacts/subscribe/TU_FORM_CM', // Grupo/Lista CM (Novedades)
-        postventaEndpoint: 'https://track.embluemail.com/contacts/subscribe/TU_FORM_CP'   // Grupo/Lista CP (Postventa)
+        newsletterEndpoint: 'https://track.embluemail.com/contacts/subscribe/TU_FORM_CM',
+        postventaEndpoint: 'https://track.embluemail.com/contacts/subscribe/TU_FORM_CP'
         };
 
         async function appendEmailToEmblue(email, sourceType, extraData = {}) {
-        const endpoint = sourceType === 'CP'
-            ? EMBLUE_CONFIG.postventaEndpoint
-            : EMBLUE_CONFIG.newsletterEndpoint;
-
+        const endpoint = sourceType === 'CP' ? EMBLUE_CONFIG.postventaEndpoint : EMBLUE_CONFIG.newsletterEndpoint;
         try {
             await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 email: email,
-                origen: sourceType, // 'CM' (Novedades) o 'CP' (Postventa)
+                origen: sourceType,
                 fecha: new Date().toISOString(),
                 ...extraData
             })
             });
         } catch (e) {
-            // Silencioso en frontend para no exponer detalles técnicos ni endpoints
+            // Silencioso en frontend
         }
         }
 
@@ -432,10 +425,6 @@
         e.target.reset();
         }
 
-        // =========================================================
-        // INYECTOR DINÁMICO JSON-LD (Solo para vista SPA en GitHub)
-        // En WordPress se reemplaza por un bloque HTML estático por URL.
-        // =========================================================
         function injectDynamicJsonLd(payload) {
         let el = document.getElementById('gfast-jsonld');
         if (!el) {
@@ -456,41 +445,25 @@
         };
 
         const PRODUCT_QUADRANTS = [
-        {
-            view: 'notebooks',
-            title: 'Notebooks',
-            image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80'
-        },
-        {
-            view: 'desktops',
-            title: 'Desktops Slim',
-            image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80'
-        },
-        {
-            view: 'tablet',
-            title: 'Tablets',
-            image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80'
-        },
-        {
-            view: 'monitores',
-            title: 'Monitores',
-            image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80'
-        }
+        { view: 'notebooks', title: 'Notebooks', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80' },
+        { view: 'desktops', title: 'Desktops Slim', image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80' },
+        { view: 'tablet', title: 'Tablets', image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80' },
+        { view: 'monitores', title: 'Monitores', image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80' }
         ];
 
         const YOUTUBE_VIDEOS = {
-        notebooks: { badge: 'Video Oficial • Notebooks Gfast', title: 'Notebooks pensadas para tu rutina', description: 'Conocé la agilidad de nuestras notebooks en estudio, oficina y movilidad diaria.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80' },
-        tablet: { badge: 'Video Oficial • Tablet Gfast', title: 'Tablets Gfast en acción', description: 'Fluidez diaria con Android™ 13, pantalla IPS y batería de larga duración.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80' },
-        monitores: { badge: 'Video Oficial • Monitores Gfast', title: 'Monitores T-240 y T-220 Full HD', description: 'Nitidez, bordes finos y comodidad visual para trabajar o estudiar.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80' },
-        desktops: { badge: 'Video Oficial • Desktops Slim', title: 'Desktops Slim: potencia compacta', description: 'Equipos compactos con respuesta ágil para escritorios, comercios y oficinas.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80' },
+        notebooks: { badge: 'Video Oficial Notebooks Gfast', title: 'Notebooks pensadas para tu rutina', description: 'Conocé la agilidad de nuestras notebooks en estudio, oficina y movilidad diaria.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80' },
+        tablet: { badge: 'Video Oficial Tablet Gfast', title: 'Tablets Gfast en acción', description: 'Fluidez diaria con Android™ 13, pantalla IPS y batería de larga duración.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80' },
+        monitores: { badge: 'Video Oficial Monitores Gfast', title: 'Monitores T-240 y T-220 Full HD', description: 'Nitidez, bordes finos y comodidad visual para trabajar o estudiar.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80' },
+        desktops: { badge: 'Video Oficial Desktops Slim', title: 'Desktops Slim: potencia compacta', description: 'Equipos compactos con respuesta ágil para escritorios, comercios y oficinas.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=80' },
         postventa_rma: { badge: 'Fábrica & Laboratorio RMA', title: 'Cómo trabajamos en fábrica, testeo y RMA', description: 'Conocé nuestro proceso técnico, control de calidad y gestión de garantía en Parque Patricios.', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80' }
         };
 
         const POSVENTA_CATEGORIES = {
-        notebooks: { label: 'Notebooks', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial • Notebooks', warrantyBullets: ['Cobertura integral sobre motherboard, pantalla, teclado, memoria RAM, almacenamiento SSD y cargador original.', 'Diagnóstico y reparación RMA en laboratorio propio en Parque Patricios (CABA).', 'Logística de retiro y entrega en todo el territorio argentino.'] },
-        tablet: { label: 'Tablet', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial • Tablets', warrantyBullets: ['Cobertura sobre panel táctil IPS, batería de polímero de litio, puerto USB-C y placa principal.', 'Soporte de actualización de firmware Android™ 13 y restauración de sistema.', 'Atención técnica especializada en toda la República Argentina.'] },
-        monitores: { label: 'Monitores', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial • Monitores', warrantyBullets: ['Cobertura sobre panel LED/IPS, placa controladora, puertos HDMI/VGA y fuente externa.', 'Verificación de uniformidad de retroiluminación y tasa de refresco.', 'Gestión rápida presentando factura de compra y número de serie trasero.'] },
-        desktops: { label: 'Desktops Slim', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial • Desktops Slim', warrantyBullets: ['Cobertura sobre procesador, memoria RAM, almacenamiento SSD, fuente Slim y gabinete.', 'Soporte técnico dedicado para hogares, pymes y puestos corporativos.', 'Posibilidad de ampliación de RAM y SSD manteniendo el respaldo oficial.'] }
+        notebooks: { label: 'Notebooks', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial Notebooks', warrantyBullets: ['Cobertura integral sobre motherboard, pantalla, teclado, memoria RAM, almacenamiento SSD y cargador original.', 'Diagnóstico y reparación RMA en laboratorio propio en Parque Patricios (CABA).', 'Logística de retiro y entrega en todo el territorio argentino.'] },
+        tablet: { label: 'Tablet', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial Tablets', warrantyBullets: ['Cobertura sobre panel táctil IPS, batería de polímero de litio, puerto USB-C y placa principal.', 'Soporte de actualización de firmware Android™ 13 y restauración de sistema.', 'Atención técnica especializada en toda la República Argentina.'] },
+        monitores: { label: 'Monitores', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial Monitores', warrantyBullets: ['Cobertura sobre panel LED/IPS, placa controladora, puertos HDMI/VGA y fuente externa.', 'Verificación de uniformidad de retroiluminación y tasa de refresco.', 'Gestión rápida presentando factura de compra y número de serie trasero.'] },
+        desktops: { label: 'Desktops Slim', btnClass: 'bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF]', warrantyDuration: 'Fábrica y Garantía Oficial Desktops Slim', warrantyBullets: ['Cobertura sobre procesador, memoria RAM, almacenamiento SSD, fuente Slim y gabinete.', 'Soporte técnico dedicado para hogares, pymes y puestos corporativos.', 'Posibilidad de ampliación de RAM y SSD manteniendo el respaldo oficial.'] }
         };
 
         const POSVENTA_FAQS = [
@@ -512,7 +485,8 @@
             'Accedé directamente desde el botón de esta nota para realizar la consulta.'
             ],
             image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
-            actionLabel: 'Ir a Certificación RAMATEL', actionHandler: "navigateTo('ramatel')"
+            actionLabel: 'Ir a Certificación RAMATEL',
+            actionHandler: "navigateTo('ramatel')"
         },
         {
             id: 'notebooks-estudio-trabajo', featured: false, category: 'MARCAS', date: 'Noviembre 2026',
@@ -520,7 +494,8 @@
             summary: 'Equipos pensados para estudio, trabajo y movilidad cotidiana, con respaldo técnico y soporte en todo el país.',
             body: ['Las notebooks Gfast acompañan jornadas de estudio y trabajo con arranque ágil mediante unidad SSD y configuraciones adaptadas a cada necesidad.'],
             image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=80',
-            actionLabel: 'Ver Notebooks', actionHandler: "navigateTo('notebooks')"
+            actionLabel: 'Ver Notebooks',
+            actionHandler: "navigateTo('notebooks')"
         },
         {
             id: 'tablets-gfast-movilidad', featured: false, category: 'LANZAMIENTOS', date: 'Octubre 2026',
@@ -528,7 +503,8 @@
             summary: 'Formatos cómodos con pantalla IPS y Android™ 13 para estudio, navegación y entretenimiento en movilidad.',
             body: ['Nuestra línea de tablets está pensada para resolver tareas diarias, clases y consumo de contenido con practicidad.'],
             image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1000&q=80',
-            actionLabel: 'Ver Tablets', actionHandler: "navigateTo('tablet')"
+            actionLabel: 'Ver Tablets',
+            actionHandler: "navigateTo('tablet')"
         },
         {
             id: 'monitores-y-desktops-slim', featured: false, category: 'OFICINA', date: 'Septiembre 2026',
@@ -536,7 +512,8 @@
             summary: 'Soluciones compactas y prolijas para puestos de trabajo, hogares y comercios.',
             body: ['La combinación de monitores Full HD frameless y equipos Desktop Slim optimiza el espacio de trabajo manteniendo buen rendimiento.'],
             image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1000&q=80',
-            actionLabel: 'Ver Monitores', actionHandler: "navigateTo('monitores')"
+            actionLabel: 'Ver Monitores',
+            actionHandler: "navigateTo('monitores')"
         }
         ];
 
@@ -578,9 +555,9 @@
         ];
 
         const NEWS_SLIDES = [
-        { tag: 'NOVEDAD • CERTIFICACIÓN RAMATEL', title: 'Consultá la homologación oficial RAMATEL por SKU', ctaText: 'Leer nota', action: "openBlogArticle('ramatel-homologacion-oficial')", image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80' },
-        { tag: 'LANZAMIENTO • TABLETS', title: 'Línea de Tablets Gfast T-104, T-104 KC y T-106', ctaText: 'Ver Tablets', action: "navigateTo('tablet')", image: 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=1600&q=80' },
-        { tag: 'LÍNEA MÓVIL • NOTEBOOKS', title: 'Notebooks pensadas para estudio y trabajo', ctaText: 'Ver Notebooks', action: "navigateTo('notebooks')", image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1600&q=80' }
+        { tag: 'NOVEDAD CERTIFICACIÓN RAMATEL', title: 'Consultá la homologación oficial RAMATEL por SKU', ctaText: 'Leer nota', action: "openBlogArticle('ramatel-homologacion-oficial')", image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80' },
+        { tag: 'LANZAMIENTO TABLETS', title: 'Línea de Tablets Gfast T-104, T-104 KC y T-106', ctaText: 'Ver Tablets', action: "navigateTo('tablet')", image: 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=1600&q=80' },
+        { tag: 'LÍNEA MÓVIL NOTEBOOKS', title: 'Notebooks pensadas para estudio y trabajo', ctaText: 'Ver Notebooks', action: "navigateTo('notebooks')", image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1600&q=80' }
         ];
 
         function getYouTubeEmbedUrl(urlOrId) {
@@ -596,30 +573,30 @@
         if (!vid) return '';
         const embedSrc = getYouTubeEmbedUrl(vid.youtubeUrl);
         if (compact) {
-            return `<div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video shadow-sm">${embedSrc ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}</div>`;
+            return `<div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video">${embedSrc ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}</div>`;
         }
         return `
-        <section class="w-full bg-[#FFFFFF] py-10">
+            <section class="w-full bg-[#FFFFFF] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8FAFC] border border-[#E5E7EB]/80 rounded-3xl p-6 sm:p-8 shadow-xs">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-5 space-y-3">
-                <span class="inline-block px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider">${vid.badge}</span>
-                <h3 class="text-2xl font-black text-[#0B2D6B] leading-tight">${vid.title}</h3>
-                <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">${vid.description}</p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider">${vid.badge}</span>
+                    <h3 class="text-2xl font-black text-[#0B2D6B] leading-tight">${vid.title}</h3>
+                    <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">${vid.description}</p>
                 </div>
                 <div class="lg:col-span-7">
-                <div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video shadow-sm">${embedSrc ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}</div>
+                    <div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video">${embedSrc ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}</div>
+                </div>
                 </div>
             </div>
-            </div>
-        </section>`;
+            </section>`;
         }
 
         function createBlankPdfBlob(titleLines = []) {
         const escapedLines = titleLines.map(line => String(line).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'));
         let textOps = 'BT /F1 14 Tf 50 740 Td 18 TL ';
-        escapedLines.forEach((line, idx) => { textOps += idx === 0 ? `(${line}) Tj ` : `T* (${line}) Tj `; });
-        textOps += 'ET';
+        escapedLines.forEach((line, idx) => { textOps += idx === 0 ? `(${line}) Tj` : ` T* (${line}) Tj`; });
+        textOps += ' ET';
         const pdfContent = [
             '%PDF-1.4',
             '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
@@ -645,22 +622,23 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url; link.download = fileName;
-        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+        document.body.appendChild(link); link.click();
+        document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         showToast(`Descargando ${fileName}...`);
         }
 
         function renderRetailersMarquee() {
         return `
-        <div class="marquee-wrapper w-full overflow-hidden bg-[#F8FAFC] py-5 rounded-3xl border border-[#E5E7EB]/80">
-            <div class="flex w-max animate-marquee gap-5 px-4">
-            ${[...RETAILER_LOGOS, ...RETAILER_LOGOS].map(store => `
-                <a href="${store.url}" target="_blank" rel="noopener noreferrer" title="Comprar en ${store.name}" class="w-52 h-20 shrink-0 bg-[#FFFFFF] hover:bg-[#EFF6FF]/50 rounded-2xl px-4 flex items-center justify-center shadow-xs transition-all">
-                <img src="${store.logo}" alt="${store.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" class="max-h-11 max-w-full object-contain select-none" />
-                <span style="display:none;" class="text-sm font-black text-[#0B2D6B] select-none">${store.name}</span>
+            <div class="marquee-wrapper w-full overflow-hidden bg-[#FFFFFF] py-4">
+            <div class="flex w-max animate-marquee gap-8 px-4">
+                ${[...RETAILER_LOGOS, ...RETAILER_LOGOS].map(store => `
+                <a href="${store.url}" target="_blank" rel="noopener noreferrer" title="Comprar en ${store.name}" class="w-44 h-16 shrink-0 bg-[#FFFFFF] hover:bg-[#EFF6FF]/40 rounded-xl px-4 flex items-center justify-center transition-all">
+                    <img src="${store.logo}" alt="${store.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" class="max-h-10 max-w-full object-contain select-none" />
+                    <span style="display: none;" class="text-sm font-black text-[#0B2D6B] select-none">${store.name}</span>
                 </a>`).join('')}
             </div>
-        </div>`;
+            </div>`;
         }
 
         function navigateTo(view, param = null) {
@@ -741,13 +719,8 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function openProductPlp(productId) {
-        navigateTo('plp', productId);
-        }
-
-        function toggleMobileMenu() {
-        document.getElementById('mobileMenu')?.classList.toggle('hidden');
-        }
+        function openProductPlp(productId) { navigateTo('plp', productId); }
+        function toggleMobileMenu() { document.getElementById('mobileMenu')?.classList.toggle('hidden'); }
 
         function handleGlobalSearch(query) {
         const dropdown = document.getElementById('searchResultsDropdown');
@@ -755,23 +728,23 @@
         const q = (query || '').trim().toLowerCase();
         if (!q) { dropdown.classList.add('hidden'); clearBtn.classList.add('hidden'); return; }
         clearBtn.classList.remove('hidden');
-
         const matches = PRODUCTS_DATA.filter(p =>
-            p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) ||
-            p.categoryLabel.toLowerCase().includes(q) || (p.processor && p.processor.toLowerCase().includes(q)) ||
+            p.sku.toLowerCase().includes(q) ||
+            p.name.toLowerCase().includes(q) ||
+            p.categoryLabel.toLowerCase().includes(q) ||
+            (p.processor && p.processor.toLowerCase().includes(q)) ||
             (p.ramatel && p.ramatel.code.toLowerCase().includes(q))
         );
-
         dropdown.innerHTML = matches.length === 0
             ? `<div class="p-4 text-xs text-[#4B5563] text-center">No encontramos equipos con "<strong class="text-[#0B2D6B]">${query}</strong>".</div>`
             : matches.map(item => `
-            <button onclick="document.getElementById('searchResultsDropdown').classList.add('hidden'); openProductPlp('${item.id}')" class="w-full text-left px-4 py-3 hover:bg-[#EFF6FF] border-b border-[#D1D5DB]/60 last:border-b-0 flex items-center justify-between gap-3 transition-colors">
+                <button onclick="document.getElementById('searchResultsDropdown').classList.add('hidden'); openProductPlp('${item.id}')" class="w-full text-left px-4 py-3 hover:bg-[#EFF6FF] border-b border-[#D1D5DB]/60 last:border-b-0 flex items-center justify-between gap-3 transition-colors">
                 <div>
-                <div class="text-xs font-bold text-[#4B5563]">${item.name}</div>
-                <div class="text-[11px] text-[#0B2D6B] font-mono font-bold mt-0.5">SKU: ${item.sku} ${item.ramatel ? `• RAMATEL ${item.ramatel.code}` : ''}</div>
+                    <div class="text-xs font-bold text-[#4B5563]">${item.name}</div>
+                    <div class="text-[11px] text-[#0B2D6B] font-mono font-bold mt-0.5">SKU: ${item.sku} ${item.ramatel ? `• RAMATEL ${item.ramatel.code}` : ''}</div>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#0B2D6B] text-[10px] font-bold shrink-0">${item.categoryLabel}</span>
-            </button>`).join('');
+                </button>`).join('');
         dropdown.classList.remove('hidden');
         }
 
@@ -800,8 +773,11 @@
             const el = document.getElementById(`hero-slide-${idx}`);
             const dot = document.getElementById(`hero-dot-${idx}`);
             if (el) {
-            el.classList.toggle('opacity-100', idx === index); el.classList.toggle('z-10', idx === index);
-            el.classList.toggle('opacity-0', idx !== index); el.classList.toggle('pointer-events-none', idx !== index); el.classList.toggle('z-0', idx !== index);
+            el.classList.toggle('opacity-100', idx === index);
+            el.classList.toggle('z-10', idx === index);
+            el.classList.toggle('opacity-0', idx !== index);
+            el.classList.toggle('pointer-events-none', idx !== index);
+            el.classList.toggle('z-0', idx !== index);
             }
             if (dot) dot.className = idx === index ? 'w-8 h-2.5 rounded-full bg-[#0B2D6B] transition-all' : 'w-2.5 h-2.5 rounded-full bg-[#4B5563]/45 hover:bg-[#0B2D6B]/70 transition-all';
         });
@@ -814,8 +790,11 @@
             const el = document.getElementById(`news-slide-${idx}`);
             const dot = document.getElementById(`news-dot-${idx}`);
             if (el) {
-            el.classList.toggle('opacity-100', idx === index); el.classList.toggle('z-10', idx === index);
-            el.classList.toggle('opacity-0', idx !== index); el.classList.toggle('pointer-events-none', idx !== index); el.classList.toggle('z-0', idx !== index);
+            el.classList.toggle('opacity-100', idx === index);
+            el.classList.toggle('z-10', idx === index);
+            el.classList.toggle('opacity-0', idx !== index);
+            el.classList.toggle('pointer-events-none', idx !== index);
+            el.classList.toggle('z-0', idx !== index);
             }
             if (dot) dot.className = idx === index ? 'w-7 h-2 rounded-full bg-[#0B2D6B] transition-all' : 'w-2 h-2 rounded-full bg-[#4B5563]/40 hover:bg-[#0B2D6B]/70 transition-all';
         });
@@ -851,65 +830,74 @@
         }
 
         // =========================================================
-        // VISTA 1: INICIO
+        // VISTA 1: INICIO (Optimizada para celular + fondo liso)
         // =========================================================
         function renderInicioView() {
         return `
-        <!-- [BLOQUE H1] Hero Slider -->
-        <section class="relative w-full h-[500px] sm:h-[560px] bg-[#E5E7EB] overflow-hidden select-none">
+            <!-- [BLOQUE H1] Hero Slider (Optimizado en móvil sin apretar texto) -->
+            <section class="relative w-full min-h-[440px] sm:min-h-[540px] bg-[#E5E7EB] overflow-hidden select-none">
             ${HERO_SLIDES.map((slide, idx) => `
-            <div id="hero-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
+                <div id="hero-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
                 <img src="${slide.image}" alt="${slide.title}" onerror="this.src='https://placehold.co/1800x700/E5E7EB/0B2D6B?text=Gfast+Argentina'" class="absolute inset-0 w-full h-full object-cover object-center opacity-85" />
-                <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/75 via-[#FFFFFF]/35 to-transparent"></div>
-                <div class="relative z-10 h-full w-full px-6 sm:px-10 lg:px-16 flex items-center">
-                <div class="max-w-xl space-y-4">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">${slide.tag}</span>
-                    <h1 class="text-3xl sm:text-5xl font-black text-[#0B2D6B] tracking-tight leading-[1.1] drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]">${slide.title}</h1>
-                    <p class="text-sm sm:text-base font-semibold text-[#111827] leading-relaxed bg-[#FFFFFF]/70 backdrop-blur-xs rounded-2xl px-4 py-2.5 inline-block">${slide.subtitle}</p>
-                    <div class="pt-1 flex flex-wrap items-center gap-3">
-                    <button onclick="${slide.ctaAction}" class="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] font-bold text-sm transition-all shadow-md">${slide.ctaText}</button>
-                    <button onclick="${slide.secondaryAction}" class="px-5 py-3 rounded-xl bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] font-bold text-sm transition-colors shadow-xs">${slide.secondaryText}</button>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/92 via-[#FFFFFF]/80 to-[#FFFFFF]/30 sm:from-[#FFFFFF]/80 sm:via-[#FFFFFF]/40 sm:to-transparent"></div>
+                <div class="relative z-10 h-full w-full px-5 sm:px-10 lg:px-16 py-10 pb-14 sm:py-0 flex items-center">
+                    <div class="max-w-xl space-y-3 sm:space-y-4">
+                    <span class="inline-block text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#1D4ED8]">${slide.tag}</span>
+                    <h1 class="text-2xl sm:text-5xl font-black text-[#0B2D6B] tracking-tight leading-[1.15]">${slide.title}</h1>
+                    <p class="text-sm sm:text-base font-medium text-[#1F2937] leading-relaxed max-w-md sm:max-w-lg">${slide.subtitle}</p>
+                    <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                        <button onclick="${slide.ctaAction}" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs sm:text-sm font-bold transition-colors">${slide.ctaText}</button>
+                        <button onclick="${slide.secondaryAction}" class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] text-xs sm:text-sm font-bold transition-colors">${slide.secondaryText}</button>
+                    </div>
                     </div>
                 </div>
+                </div>`).join('')}
+
+            <button onclick="changeHeroSlide(-1)" aria-label="Anterior" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center transition-colors shadow-md font-bold">&lt;</button>
+            <button onclick="changeHeroSlide(1)" aria-label="Siguiente" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center transition-colors shadow-md font-bold">&gt;</button>
+
+            <div class="absolute bottom-5 left-5 sm:left-10 lg:left-16 z-20 flex items-center gap-2">
+                ${HERO_SLIDES.map((_, idx) => `<button id="hero-dot-${idx}" onclick="goToHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="${idx === 0 ? 'w-8 h-2.5 bg-[#0B2D6B]' : 'w-2.5 h-2.5 bg-[#4B5563]/45'} rounded-full transition-all"></button>`).join('')}
+            </div>
+            </section>
+
+            <!-- [BLOQUE H2] Barra rápida de categorías (4 columnas visibles en celular, sin scroll ni desplegable) -->
+            <section class="w-full bg-[#FFFFFF] py-4 border-b border-[#E5E7EB]/70">
+            <div class="w-full px-3 sm:px-8 lg:px-16">
+                <div class="grid grid-cols-4 sm:flex sm:items-center sm:justify-between gap-1 sm:gap-2">
+                <span class="hidden sm:inline-block text-xs font-black uppercase tracking-[0.2em] text-[#4B5563] pr-4">Categorías</span>
+                <button onclick="navigateTo('notebooks')" class="group flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 px-1 sm:px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#EFF6FF] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span class="text-[11px] sm:text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B] leading-tight text-center">Notebooks</span>
+                </button>
+                <button onclick="navigateTo('tablet')" class="group flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 px-1 sm:px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#EFF6FF] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span class="text-[11px] sm:text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B] leading-tight text-center">Tablet</span>
+                </button>
+                <button onclick="navigateTo('monitores')" class="group flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 px-1 sm:px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#EFF6FF] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm4 14h8"/></svg>
+                    </span>
+                    <span class="text-[11px] sm:text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B] leading-tight text-center">Monitores</span>
+                </button>
+                <button onclick="navigateTo('desktops')" class="group flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 px-1 sm:px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
+                    <span class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#EFF6FF] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+                    </span>
+                    <span class="text-[11px] sm:text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B] leading-tight text-center">Desktops</span>
+                </button>
                 </div>
-            </div>`).join('')}
-            <button onclick="changeHeroSlide(-1)" aria-label="Anterior" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center transition-colors shadow-md font-bold">‹</button>
-            <button onclick="changeHeroSlide(1)" aria-label="Siguiente" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center transition-colors shadow-md font-bold">›</button>
-            <div class="absolute bottom-5 left-6 sm:left-10 lg:left-16 z-20 flex items-center gap-2">
-            ${HERO_SLIDES.map((_, idx) => `<button id="hero-dot-${idx}" onclick="goToHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="${idx === 0 ? 'w-8 h-2.5 bg-[#0B2D6B]' : 'w-2.5 h-2.5 bg-[#4B5563]/45'} rounded-full transition-all"></button>`).join('')}
             </div>
-        </section>
+            </section>
 
-        <!-- [BLOQUE H2] Barra rápida de categorías -->
-        <section class="w-full bg-[#FFFFFF] py-3">
-            <div class="w-full px-4 sm:px-8 lg:px-16 overflow-x-auto">
-            <div class="flex items-center justify-between gap-2 min-w-max">
-                <span class="text-xs font-black uppercase tracking-[0.2em] text-[#4B5563] pr-4">Categorías</span>
-                <button onclick="navigateTo('notebooks')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
-                <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span>
-                <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Notebooks</span>
-                </button>
-                <button onclick="navigateTo('tablet')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
-                <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></span>
-                <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Tablet</span>
-                </button>
-                <button onclick="navigateTo('monitores')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
-                <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm4 14h8"/></svg></span>
-                <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Monitores</span>
-                </button>
-                <button onclick="navigateTo('desktops')" class="group flex items-center gap-2.5 px-4 py-2 rounded-xl hover:bg-[#EFF6FF] transition-all">
-                <span class="w-8 h-8 rounded-lg bg-[#F3F4F6] group-hover:bg-[#0B2D6B] text-[#0B2D6B] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg></span>
-                <span class="text-sm font-bold text-[#4B5563] group-hover:text-[#0B2D6B]">Desktops Slim</span>
-                </button>
-            </div>
-            </div>
-        </section>
-
-        <!-- [BLOQUE H3] Ficha de propuesta de valor (en gris, sin botones ni tarjetas chicas) -->
-        <section class="w-full bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFC] to-[#FFFFFF] py-10">
+            <!-- [BLOQUE H3] Ficha de propuesta de valor (fondo liso sin caja ni borde) -->
+            <section class="w-full bg-[#FFFFFF] py-10 sm:py-12">
             <div class="w-full px-6 sm:px-10 lg:px-16">
-            <div class="bg-[#FFFFFF] border border-[#E5E7EB]/90 rounded-3xl p-8 sm:p-10 shadow-xs text-center space-y-3">
-                <div class="space-y-2 max-w-4xl mx-auto">
+                <div class="text-center space-y-3 max-w-4xl mx-auto">
                 <h2 class="text-2xl sm:text-4xl font-black text-[#4B5563] tracking-tight leading-tight">
                     Diseño y rendimiento para cada momento de tu día.
                 </h2>
@@ -918,162 +906,164 @@
                 </p>
                 </div>
             </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- [BLOQUE H4] Slider de novedades -->
-        <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 lg:px-16 pb-10">
-            <div class="relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden shadow-md bg-[#E5E7EB]">
-            ${NEWS_SLIDES.map((ns, idx) => `
+            <!-- [BLOQUE H4] Slider de novedades -->
+            <section class="w-full bg-[#FFFFFF] px-4 sm:px-10 lg:px-16 pb-10">
+            <div class="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden bg-[#E5E7EB]">
+                ${NEWS_SLIDES.map((ns, idx) => `
                 <div id="news-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
-                <img src="${ns.image}" alt="${ns.title}" onerror="this.src='https://placehold.co/1600x500/E5E7EB/0B2D6B?text=Novedades+Gfast'" class="absolute inset-0 w-full h-full object-cover object-center opacity-85" />
-                <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#FFFFFF]/45 to-transparent"></div>
-                <div class="relative z-10 h-full px-8 sm:px-14 flex items-center">
-                    <div class="max-w-lg space-y-3">
-                    <span class="inline-block px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider">${ns.tag}</span>
-                    <h2 class="text-2xl sm:text-4xl font-black text-[#0B2D6B] leading-tight">${ns.title}</h2>
-                    <button onclick="${ns.action}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold shadow-sm transition-colors">${ns.ctaText}</button>
+                    <img src="${ns.image}" alt="${ns.title}" onerror="this.src='https://placehold.co/1600x500/E5E7EB/0B2D6B?text=Novedades+Gfast'" class="absolute inset-0 w-full h-full object-cover object-center opacity-85" />
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/90 via-[#FFFFFF]/55 to-transparent"></div>
+                    <div class="relative z-10 h-full px-6 sm:px-14 flex items-center">
+                    <div class="max-w-lg space-y-2.5 sm:space-y-3">
+                        <span class="inline-block text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#1D4ED8]">${ns.tag}</span>
+                        <h2 class="text-xl sm:text-4xl font-black text-[#0B2D6B] leading-tight">${ns.title}</h2>
+                        <button onclick="${ns.action}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">${ns.ctaText}</button>
                     </div>
-                </div>
+                    </div>
                 </div>`).join('')}
-            <button onclick="changeNewsSlide(-1)" aria-label="Anterior" class="hidden sm:flex absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center font-bold shadow-xs">‹</button>
-            <button onclick="changeNewsSlide(1)" aria-label="Siguiente" class="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center font-bold shadow-xs">›</button>
-            <div class="absolute bottom-4 left-8 sm:left-14 z-20 flex items-center gap-2">
-                ${NEWS_SLIDES.map((_, idx) => `<button id="news-dot-${idx}" onclick="goToNewsSlide(${idx})" aria-label="Novedad ${idx + 1}" class="${idx === 0 ? 'w-7 h-2 bg-[#0B2D6B]' : 'w-2 h-2 bg-[#4B5563]/40'} rounded-full transition-all"></button>`).join('')}
-            </div>
-            </div>
-        </section>
 
-        <!-- [BLOQUE H5] Marquesina de Retailers -->
-        <section class="w-full bg-[#FFFFFF] py-10">
+                <button onclick="changeNewsSlide(-1)" aria-label="Anterior" class="hidden sm:flex absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center font-bold">&lt;</button>
+                <button onclick="changeNewsSlide(1)" aria-label="Siguiente" class="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center font-bold">&gt;</button>
+
+                <div class="absolute bottom-4 left-6 sm:left-14 z-20 flex items-center gap-2">
+                ${NEWS_SLIDES.map((_, idx) => `<button id="news-dot-${idx}" onclick="goToNewsSlide(${idx})" aria-label="Novedad ${idx + 1}" class="${idx === 0 ? 'w-7 h-2 bg-[#0B2D6B]' : 'w-2 h-2 bg-[#4B5563]/40'} rounded-full transition-all"></button>`).join('')}
+                </div>
+            </div>
+            </section>
+
+            <!-- [BLOQUE H5] Marquesina de Retailers -->
+            <section class="w-full bg-[#FFFFFF] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
+                <div>
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Canales Oficiales</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight mt-0.5">¿Dónde podés conseguir tu Gfast?</h2>
+                </div>
+                <button onclick="navigateTo('donde-comprar')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] text-xs font-bold transition-colors shrink-0">Ver sucursales en el mapa</button>
             </div>
-            <button onclick="navigateTo('donde-comprar')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] text-xs font-bold transition-colors shrink-0">Ver sucursales en el mapa</button>
-            </div>
-            <div class="w-full px-6 sm:px-10 lg:px-16">${renderRetailersMarquee()}</div>
-        </section>
+            <div class="w-full px-4 sm:px-10 lg:px-16">${renderRetailersMarquee()}</div>
+            </section>
 
-        <!-- [BLOQUE H6] Soporte & Ubicación Parque Patricios -->
-        <section class="w-full bg-gradient-to-b from-[#FFFFFF] to-[#F8FAFC] py-12">
-            <div class="w-full px-6 sm:px-10 lg:px-16">
-            <div class="bg-[#FFFFFF] rounded-3xl p-6 sm:p-10 shadow-sm space-y-10 border border-[#E5E7EB]/70">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="rounded-3xl bg-[#F8FAFC] p-6 sm:p-7 flex flex-col justify-between gap-4">
+            <!-- [BLOQUE H6] Soporte & Ubicación Parque Patricios (fondo liso sin etiquetas envolventes) -->
+            <section class="w-full bg-[#FFFFFF] py-10 sm:py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-8 border-b border-[#E5E7EB]">
+                <div class="flex flex-col justify-between gap-4">
                     <div class="space-y-1.5">
                     <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">Servicio Técnico</span>
                     <h3 class="text-xl font-black text-[#0B2D6B]">Postventa, Garantía y RMA</h3>
-                    <p class="text-xs text-[#4B5563]">Gestión técnica y cobertura oficial en todo el país.</p>
+                    <p class="text-xs sm:text-sm text-[#4B5563]">Gestión técnica y cobertura oficial en todo el país.</p>
                     </div>
                     <div><button onclick="navigateTo('posventa')" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">Ir a Postventa</button></div>
                 </div>
-                <div class="rounded-3xl bg-[#EFF6FF]/70 p-6 sm:p-7 flex flex-col justify-between gap-4">
+                <div class="flex flex-col justify-between gap-4">
                     <div class="space-y-1.5">
                     <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">Descargas Oficiales</span>
                     <h3 class="text-xl font-black text-[#0B2D6B]">Drivers y Manuales por SKU</h3>
-                    <p class="text-xs text-[#4B5563]">Controladores y guías en español filtrados por modelo.</p>
+                    <p class="text-xs sm:text-sm text-[#4B5563]">Controladores y guías en español filtrados por modelo.</p>
                     </div>
                     <div><button onclick="navigateTo('posventa')" class="px-5 py-2.5 rounded-xl bg-[#0B2D6B] hover:bg-[#1D4ED8] text-[#FFFFFF] text-xs font-bold transition-colors">Buscar Drivers</button></div>
                 </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <div class="lg:col-span-5 flex flex-col justify-center space-y-6">
                     <div class="space-y-3">
-                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight">
-                        Encontranos en Parque Patricios
-                    </h2>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] tracking-tight">Encontranos en Parque Patricios</h2>
                     <p class="text-sm text-[#4B5563] leading-relaxed">
                         Si necesitás contactarte con nuestro equipo por soporte técnico, consultas comerciales o retirar un equipo, escribinos o llamanos por cualquiera de nuestros canales oficiales.
                     </p>
                     </div>
-
-                    <div class="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB]/80 space-y-3 text-xs">
-                    <div class="flex items-center gap-3 pb-3 border-b border-[#E5E7EB]">
+                    <div class="space-y-3 text-xs pt-2 border-t border-[#E5E7EB]">
+                    <div class="flex items-center gap-3 pb-2">
                         <span class="w-8 h-8 rounded-full bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-center font-black text-xs shrink-0">G</span>
                         <div>
                         <div class="font-black text-[#0B2D6B] text-sm">${GFAST_HQ.name}</div>
                         <div class="text-[#4B5563] font-medium">Parque Patricios, CABA</div>
                         </div>
                     </div>
-                    <a href="tel:01140101600" class="px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] border border-[#E5E7EB] hover:border-[#1D4ED8]/40 text-[#0B2D6B] font-bold flex items-center justify-between transition-colors">
+                    <a href="tel:01140101600" class="py-2 text-[#0B2D6B] font-bold flex items-center justify-between border-b border-[#F1F5F9] hover:text-[#1D4ED8] transition-colors">
                         <span class="text-[#4B5563] font-medium">Teléfono</span>
                         <span>(011) 4010-1600</span>
                     </a>
-                    <a href="https://wa.me/5491166494327" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] border border-[#E5E7EB] hover:border-[#1D4ED8]/40 text-[#1D4ED8] font-bold flex items-center justify-between transition-colors">
+                    <a href="https://wa.me/5491166494327" target="_blank" rel="noopener noreferrer" class="py-2 text-[#1D4ED8] font-bold flex items-center justify-between hover:text-[#0B2D6B] transition-colors">
                         <span class="text-[#4B5563] font-medium">WhatsApp</span>
                         <span>+54 9 11 6649-4327</span>
                     </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-md border border-[#E5E7EB]/80">
+                <div class="lg:col-span-7 flex flex-col rounded-2xl overflow-hidden border border-[#E5E7EB]">
                     <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <span class="text-[10px] uppercase tracking-widest text-[#BFDBFE] font-bold">Parque Patricios • CABA</span>
                         <h3 class="text-lg font-black">${GFAST_HQ.name}</h3>
                     </div>
-                    <a href="${GFAST_HQ.mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">
-                        Cómo llegar
-                    </a>
+                    <a href="${GFAST_HQ.mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">Cómo llegar</a>
                     </div>
-                    <div class="w-full flex-1 min-h-[380px] bg-[#EFF6FF] relative z-10">
-                    <div id="hqLeafletMap" class="w-full h-full min-h-[380px]"></div>
+                    <div class="w-full flex-1 min-h-[340px] sm:min-h-[380px] bg-[#EFF6FF] relative z-10">
+                    <div id="hqLeafletMap" class="w-full h-full min-h-[340px] sm:min-h-[380px]"></div>
                     </div>
                 </div>
                 </div>
             </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- [BLOQUE H7] Comunidad / Instagram -->
-        <section class="w-full bg-[#F8FAFC] py-10">
+            <!-- [BLOQUE H7] Comunidad / Instagram (fondo liso sin caja envolvente) -->
+            <section class="w-full bg-[#FFFFFF] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="group relative h-full min-h-[260px] rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Oficinas Gfast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5"><span class="text-[#FFFFFF] text-xs font-bold">Oficinas</span></div></div>
-                <div class="group relative h-full min-h-[260px] rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Equipo Gfast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5"><span class="text-[#FFFFFF] text-xs font-bold">Equipo de Producto</span></div></div>
-                <div class="group relative h-full min-h-[260px] rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Laboratorio Técnico" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5"><span class="text-[#FFFFFF] text-xs font-bold">Laboratorio</span></div></div>
+                    <div class="group relative h-full min-h-[220px] sm:min-h-[260px] rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Oficinas Gfast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5"><span class="text-[#FFFFFF] text-xs font-bold">Oficinas</span></div>
+                    </div>
+                    <div class="group relative h-full min-h-[220px] sm:min-h-[260px] rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Equipo Gfast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5"><span class="text-[#FFFFFF] text-xs font-bold">Equipo de Producto</span></div>
+                    </div>
+                    <div class="group relative h-full min-h-[220px] sm:min-h-[260px] rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Laboratorio Técnico" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5"><span class="text-[#FFFFFF] text-xs font-bold">Laboratorio</span></div>
+                    </div>
                 </div>
-                <div class="lg:col-span-4 min-h-[260px] rounded-3xl bg-[#F3F4F6] text-[#4B5563] border border-[#D1D5DB] p-7 flex flex-col justify-between shadow-xs">
-                <div class="space-y-3">
-                    <span class="inline-block px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#D1D5DB] text-[#4B5563] text-[11px] font-bold uppercase tracking-wider">Comunidad Oficial</span>
+                <div class="lg:col-span-4 flex flex-col justify-between py-2 space-y-6">
+                    <div class="space-y-2.5">
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">Comunidad Oficial</span>
                     <h3 class="text-xl font-black text-[#1F2937] leading-snug">Novedades, lanzamientos y backstage</h3>
-                    <p class="text-xs text-[#4B5563] leading-relaxed">Enterate antes que nadie de los nuevos ingresos y conocé el día a día de nuestro equipo.</p>
-                </div>
-                <div class="space-y-2.5 pt-6">
-                    <a href="https://www.instagram.com/gfast_ar/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#E5E7EB] text-[#4B5563] font-bold text-xs border border-[#D1D5DB] transition-colors">
-                    <span class="flex items-center gap-2">
+                    <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">Enterate antes que nadie de los nuevos ingresos y conocé el día a día de nuestro equipo.</p>
+                    </div>
+                    <div class="space-y-2.5">
+                    <a href="https://www.instagram.com/gfast_ar/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#4B5563] font-bold text-xs transition-colors">
+                        <span class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                         <span>@gfast_ar</span>
-                    </span>
-                    <span class="text-[#4B5563]">Instagram</span>
+                        </span>
+                        <span class="text-[#1D4ED8]">Instagram</span>
                     </a>
-                    <a href="https://www.instagram.com/cevenargentina/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#E5E7EB] text-[#4B5563] font-bold text-xs border border-[#D1D5DB] transition-colors">
-                    <span class="flex items-center gap-2">
+                    <a href="https://www.instagram.com/cevenargentina/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#4B5563] font-bold text-xs transition-colors">
+                        <span class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                         <span>@cevenargentina</span>
-                    </span>
-                    <span class="text-[#4B5563]">Instagram</span>
+                        </span>
+                        <span class="text-[#1D4ED8]">Instagram</span>
                     </a>
+                    </div>
                 </div>
                 </div>
             </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- [BLOQUE H8] Suscripción de Mail (Emblue • Origen CM) -->
-        <section id="newsletter-section" class="w-full bg-[#FFFFFF] py-12 border-t border-[#E5E7EB]/80">
-            <div class="w-full px-6 sm:px-10 lg:px-16">
-            <div class="w-full rounded-3xl bg-gradient-to-r from-[#0B2D6B] via-[#123D8C] to-[#1D4ED8] px-8 sm:px-12 lg:px-14 py-9 sm:py-11 text-[#FFFFFF] shadow-lg flex flex-col xl:flex-row items-center justify-between gap-8">
+            <!-- [BLOQUE H8] Suscripción de Mail (franja completa lisa) -->
+            <section id="newsletter-section" class="w-full bg-gradient-to-r from-[#0B2D6B] via-[#123D8C] to-[#1D4ED8] py-10 sm:py-12 text-[#FFFFFF]">
+            <div class="w-full px-6 sm:px-10 lg:px-16 flex flex-col xl:flex-row items-center justify-between gap-8">
                 <div class="space-y-2 text-center xl:text-left flex-1 min-w-0">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/15 text-[10px] font-black uppercase tracking-[0.2em]">Beneficios Exclusivos</span>
+                <span class="inline-block text-[10px] font-black uppercase tracking-[0.2em] text-[#BFDBFE]">Beneficios Exclusivos</span>
                 <h2 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight xl:whitespace-nowrap">Enterate de novedades y descuentos únicos</h2>
                 <p class="text-xs sm:text-sm text-[#DBEAFE]">Dejá tu mail y recibí lanzamientos y promociones especiales de Gfast.</p>
                 </div>
-                <form onsubmit="submitNewsletterForm(event)" class="w-full xl:w-[46%] max-w-xl flex flex-col sm:flex-row items-stretch gap-3 xl:pr-4 shrink-0">
+                <form onsubmit="submitNewsletterForm(event)" class="w-full xl:w-[46%] max-w-xl flex flex-col sm:flex-row items-stretch gap-3 shrink-0">
                 <input
                     id="newsletterEmailInput"
                     type="email"
@@ -1081,16 +1071,12 @@
                     placeholder="tuemail@ejemplo.com"
                     class="flex-1 min-w-0 rounded-xl bg-[#FFFFFF] text-[#0B2D6B] placeholder-[#4B5563]/70 px-5 py-3.5 text-sm font-medium outline-none focus:ring-4 focus:ring-[#93C5FD]/50"
                 />
-                <button
-                    type="submit"
-                    class="px-7 py-3.5 rounded-xl bg-[#0B2D6B] hover:bg-[#1E40AF] border border-[#FFFFFF]/30 text-[#FFFFFF] font-black text-sm transition-colors shrink-0 shadow-sm whitespace-nowrap"
-                >
+                <button type="submit" class="px-7 py-3.5 rounded-xl bg-[#0B2D6B] hover:bg-[#1E40AF] border border-[#FFFFFF]/30 text-[#FFFFFF] font-black text-sm transition-colors shrink-0 whitespace-nowrap">
                     Suscribirme
                 </button>
                 </form>
             </div>
-            </div>
-        </section>`;
+            </section>`;
         }
 
         // =========================================================
@@ -1098,32 +1084,24 @@
         // =========================================================
         function renderProductosLandingView() {
         return `
-        <section class="w-full bg-[#F8FAFC] py-12">
+            <section class="w-full bg-[#FFFFFF] py-12">
             <div class="w-full px-6 sm:px-10 lg:px-16 space-y-8 animate-fadeUp">
-            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
                 <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Catálogo Oficial</span>
                 <h1 class="text-3xl sm:text-5xl font-black text-[#0B2D6B] tracking-tight">Nuestras Categorías</h1>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
                 ${PRODUCT_QUADRANTS.map(q => `
-                <button
-                    onclick="navigateTo('${q.view}')"
-                    class="group relative w-full h-[320px] sm:h-[380px] lg:h-[440px] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 text-left focus:outline-none"
-                >
-                    <img
-                    src="${q.image}"
-                    alt="${q.title}"
-                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <button onclick="navigateTo('${q.view}')" class="group relative w-full h-[280px] sm:h-[380px] lg:h-[440px] rounded-2xl overflow-hidden transition-all duration-500 text-left focus:outline-none">
+                    <img src="${q.image}" alt="${q.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0B2D6B]/85 via-[#0B2D6B]/20 to-transparent group-hover:from-[#0B2D6B]/95 group-hover:via-[#1D4ED8]/50 transition-all duration-500"></div>
-                    <div class="absolute inset-x-0 bottom-0 p-8 sm:p-10">
-                    <h2 class="text-3xl sm:text-5xl font-black text-[#FFFFFF] tracking-tight">${q.title}</h2>
+                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+                        <h2 class="text-2xl sm:text-5xl font-black text-[#FFFFFF] tracking-tight">${q.title}</h2>
                     </div>
-                </button>`).join('')}
+                    </button>`).join('')}
+                </div>
             </div>
-            </div>
-        </section>`;
+            </section>`;
         }
 
         // =========================================================
@@ -1145,7 +1123,7 @@
             const thumb = document.getElementById(`plp-thumb-${i}`);
             if (thumb) {
             thumb.className = i === index
-                ? 'w-20 h-16 rounded-xl overflow-hidden border-2 border-[#1D4ED8] shadow-sm transition-all shrink-0'
+                ? 'w-20 h-16 rounded-xl overflow-hidden border-2 border-[#1D4ED8] transition-all shrink-0'
                 : 'w-20 h-16 rounded-xl overflow-hidden border border-[#E5E7EB] opacity-70 hover:opacity-100 transition-all shrink-0';
             }
         });
@@ -1154,95 +1132,81 @@
         function renderProductLandingPage(product) {
         const images = (product.images && product.images.length) ? product.images : [`https://placehold.co/900x600/EFF6FF/0B2D6B?text=${product.sku}`];
         return `
-        <section class="w-full bg-gradient-to-b from-[#EFF6FF]/60 via-[#FFFFFF] to-[#F8FAFC] py-10 sm:py-14">
+            <section class="w-full bg-[#FFFFFF] py-8 sm:py-12">
             <div class="w-full px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-10 animate-fadeUp">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#4B5563]">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#4B5563]">
                 <button onclick="navigateTo('productos')" class="hover:text-[#0B2D6B] transition-colors">Productos</button>
                 <span>/</span>
                 <button onclick="navigateTo('${product.category}')" class="hover:text-[#0B2D6B] transition-colors">${product.categoryLabel}</button>
                 <span>/</span>
                 <span class="text-[#0B2D6B]">${product.sku}</span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7 space-y-4">
-                <div class="plp-stage relative rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB]/90 shadow-lg p-6 sm:p-10 flex items-center justify-center overflow-hidden min-h-[360px] sm:min-h-[460px]">
-                    <img
-                    id="plpMainImage"
-                    src="${images[0]}"
-                    alt="${product.name}"
-                    onerror="this.src='https://placehold.co/1000x700/EFF6FF/0B2D6B?text=${product.sku}'"
-                    class="max-h-[400px] w-full object-contain rounded-2xl transition-all duration-500 animate-powerOn"
-                    />
-                    ${product.badge ? `<span class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider shadow-sm">${product.badge}</span>` : ''}
                 </div>
-                ${images.length > 1 ? `
-                <div class="flex items-center gap-3 overflow-x-auto pb-1">
-                    ${images.map((img, i) => `
-                    <button id="plp-thumb-${i}" onclick="setPlpImage(${i})" class="w-20 h-16 rounded-xl overflow-hidden border ${i === 0 ? 'border-2 border-[#1D4ED8] shadow-sm' : 'border-[#E5E7EB] opacity-70 hover:opacity-100'} transition-all shrink-0">
-                        <img src="${img}" alt="Vista ${i + 1}" class="w-full h-full object-cover" />
-                    </button>`).join('')}
-                </div>` : ''}
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="plp-stage relative rounded-2xl bg-[#FFFFFF] p-4 sm:p-8 flex items-center justify-center overflow-hidden min-h-[280px] sm:min-h-[440px]">
+                    <img id="plpMainImage" src="${images[0]}" alt="${product.name}" onerror="this.src='https://placehold.co/1000x700/EFF6FF/0B2D6B?text=${product.sku}'" class="max-h-[380px] w-full object-contain rounded-xl transition-all duration-500 animate-powerOn" />
+                    ${product.badge ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider">${product.badge}</span>` : ''}
+                    </div>
+                    ${images.length > 1 ? `
+                    <div class="flex items-center gap-3 overflow-x-auto pb-1">
+                        ${images.map((img, i) => `
+                        <button id="plp-thumb-${i}" onclick="setPlpImage(${i})" class="w-20 h-16 rounded-xl overflow-hidden border ${i === 0 ? 'border-2 border-[#1D4ED8]' : 'border-[#E5E7EB] opacity-70 hover:opacity-100'} transition-all shrink-0">
+                            <img src="${img}" alt="Vista ${i + 1}" class="w-full h-full object-cover" />
+                        </button>`).join('')}
+                    </div>` : ''}
                 </div>
 
                 <div class="lg:col-span-5 space-y-6">
-                <div class="space-y-2.5">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] font-mono text-xs font-black">
-                    <span>SKU: ${product.sku}</span>
+                    <div class="space-y-2.5">
+                    <div class="inline-flex items-center gap-2 text-[#1D4ED8] font-mono text-xs font-black">
+                        <span>SKU: ${product.sku}</span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] leading-tight tracking-tight">${product.name}</h1>
                     ${product.processorBrand ? `<p class="text-sm font-bold text-[#1D4ED8]">${product.processorBrand}</p>` : ''}
-                </div>
+                    </div>
 
-                <div class="grid grid-cols-2 gap-3 text-xs">
-                    ${product.screen ? `<div class="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/80 shadow-2xs"><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Pantalla</span><span class="font-black text-[#0B2D6B]">${product.screen}</span></div>` : ''}
-                    ${product.ram ? `<div class="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/80 shadow-2xs"><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Memoria</span><span class="font-black text-[#0B2D6B]">${product.ram}</span></div>` : ''}
-                    ${product.storage ? `<div class="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/80 shadow-2xs"><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Almacenamiento</span><span class="font-black text-[#0B2D6B]">${product.storage}</span></div>` : ''}
-                    ${product.os ? `<div class="p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/80 shadow-2xs"><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Sistema</span><span class="font-black text-[#0B2D6B]">${product.os}</span></div>` : ''}
-                </div>
+                    <div class="grid grid-cols-2 gap-4 text-xs border-y border-[#E5E7EB] py-4">
+                    ${product.screen ? `<div><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Pantalla</span><span class="font-black text-[#0B2D6B]">${product.screen}</span></div>` : ''}
+                    ${product.ram ? `<div><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Memoria</span><span class="font-black text-[#0B2D6B]">${product.ram}</span></div>` : ''}
+                    ${product.storage ? `<div><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Almacenamiento</span><span class="font-black text-[#0B2D6B]">${product.storage}</span></div>` : ''}
+                    ${product.os ? `<div><span class="block text-[#4B5563] text-[10px] uppercase font-bold">Sistema</span><span class="font-black text-[#0B2D6B]">${product.os}</span></div>` : ''}
+                    </div>
 
-                <div class="space-y-3 pt-2">
-                    <button onclick="navigateTo('donde-comprar')" class="w-full py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] font-black text-sm shadow-md hover:shadow-lg transition-all">
-                    ¿Dónde conseguirlo?
-                    </button>
+                    <div class="space-y-3 pt-1">
+                    <button onclick="navigateTo('donde-comprar')" class="w-full py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] font-black text-sm transition-all">¿Dónde conseguirlo?</button>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button onclick="downloadProductPdf('drivers', '${product.sku}', '${product.name.replace(/'/g, "\\'")}', '${product.category}')" class="py-3 px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] border border-[#D1D5DB] text-[#0B2D6B] text-xs font-black transition-colors flex items-center justify-center">
-                        Drivers PDF
-                    </button>
-                    <button onclick="downloadProductPdf('manual', '${product.sku}', '${product.name.replace(/'/g, "\\'")}', '${product.category}')" class="py-3 px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#EFF6FF] border border-[#D1D5DB] text-[#0B2D6B] text-xs font-black transition-colors flex items-center justify-center">
-                        Manual PDF
-                    </button>
+                        <button onclick="downloadProductPdf('drivers', '${product.sku}', '${product.name.replace(/'/g, "\\'")}', '${product.category}')" class="py-3 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] text-xs font-black transition-colors flex items-center justify-center">Drivers PDF</button>
+                        <button onclick="downloadProductPdf('manual', '${product.sku}', '${product.name.replace(/'/g, "\\'")}', '${product.category}')" class="py-3 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] text-xs font-black transition-colors flex items-center justify-center">Manual PDF</button>
                     </div>
                     ${product.ramatel ? `
-                    <button onclick="navigateTo('ramatel', '${product.sku}')" class="w-full py-3 px-4 rounded-xl bg-[#EFF6FF] hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] text-xs font-black transition-colors flex items-center justify-between">
-                    <span>Certificación RAMATEL (${product.ramatel.code})</span>
-                    <span>Ver homologación</span>
-                    </button>` : ''}
+                        <button onclick="navigateTo('ramatel', '${product.sku}')" class="w-full py-3 px-4 rounded-xl bg-[#EFF6FF] hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] text-xs font-black transition-colors flex items-center justify-between">
+                        <span>Certificación RAMATEL (${product.ramatel.code})</span>
+                        <span>Ver homologación</span>
+                        </button>` : ''}
+                    </div>
                 </div>
                 </div>
-            </div>
 
-            <div class="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB]/90 p-6 sm:p-8 shadow-xs space-y-4">
+                <div class="space-y-4 pt-6 border-t border-[#E5E7EB]">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Especificaciones Técnicas</h2>
-                <button onclick="copySkdToClipboard('${product.sku}')" class="px-4 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E5E7EB] text-[#0B2D6B] text-xs font-bold transition-colors">
-                    Copiar SKU: ${product.sku}
-                </button>
+                    <h2 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Especificaciones Técnicas</h2>
+                    <button onclick="copySkdToClipboard('${product.sku}')" class="px-4 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold transition-colors">Copiar SKU: ${product.sku}</button>
                 </div>
                 <div class="gfast-table-wrap plp-specs-table">
-                <table>
+                    <table>
                     <tbody>
-                    ${Object.entries(product.specs || {}).map(([key, val]) => `
+                        ${Object.entries(product.specs || {}).map(([key, val]) => `
                         <tr>
-                        <td class="font-bold text-[#0B2D6B] w-1/3 bg-[#F8FAFC]/80">${key}</td>
-                        <td>${val}</td>
+                            <td class="font-bold text-[#0B2D6B] w-1/3 bg-[#F8FAFC]/80">${key}</td>
+                            <td>${val}</td>
                         </tr>`).join('')}
                     </tbody>
-                </table>
+                    </table>
+                </div>
                 </div>
             </div>
-            </div>
-        </section>`;
+            </section>`;
         }
 
         // =========================================================
@@ -1261,159 +1225,171 @@
         function renderProductCard(product, options = {}) {
         const { hideProcessorText = false } = options;
         return `
-        <article class="bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between border border-[#E5E7EB]/80">
+            <article class="bg-[#FFFFFF] overflow-hidden transition-all duration-300 flex flex-col justify-between pb-4 border-b border-[#E5E7EB]">
             <div>
-            <div onclick="openProductPlp('${product.id}')" class="relative aspect-[16/10] bg-[#F8FAFC] overflow-hidden group cursor-pointer">
+                <div onclick="openProductPlp('${product.id}')" class="relative aspect-[16/10] bg-[#F8FAFC] rounded-2xl overflow-hidden group cursor-pointer">
                 <img id="prod-img-${product.id}" src="${product.images[0]}" alt="${product.name}" onerror="this.src='https://placehold.co/800x500/EFF6FF/0B2D6B?text=${product.sku}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg bg-[#0B2D6B] text-[#FFFFFF] font-mono text-[11px] font-bold">SKU: ${product.sku}</span>
-                ${product.badge ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#FFFFFF]/95 text-[#0B2D6B]">${product.badge}</span>` : ''}
+                    <span class="px-2.5 py-1 rounded-lg bg-[#0B2D6B] text-[#FFFFFF] font-mono text-[11px] font-bold">SKU: ${product.sku}</span>
+                    ${product.badge ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#FFFFFF]/95 text-[#0B2D6B]">${product.badge}</span>` : ''}
                 </div>
-                <button onclick="event.stopPropagation(); cycleProductImage('${product.id}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">‹</button>
-                <button onclick="event.stopPropagation(); cycleProductImage('${product.id}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">›</button>
-            </div>
-            <div class="p-6 space-y-2.5">
+                <button onclick="event.stopPropagation(); cycleProductImage('${product.id}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-opacity">&lt;</button>
+                <button onclick="event.stopPropagation(); cycleProductImage('${product.id}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition-opacity">&gt;</button>
+                </div>
+                <div class="py-4 space-y-2.5">
                 <h3 onclick="openProductPlp('${product.id}')" class="text-lg font-black text-[#0B2D6B] leading-snug cursor-pointer hover:text-[#1D4ED8] transition-colors">${product.name}</h3>
-                <ul class="space-y-1 text-xs text-[#4B5563] pt-1">
-                ${product.screen ? `<li><strong>Pantalla:</strong> ${product.screen}</li>` : ''}
-                ${(!hideProcessorText && product.processor) ? `<li><strong>Procesador:</strong> ${product.processor}</li>` : ''}
-                ${product.ram ? `<li><strong>Memoria:</strong> ${product.ram}</li>` : ''}
-                ${product.storage ? `<li><strong>Almacenamiento:</strong> ${product.storage}</li>` : ''}
-                ${product.os ? `<li><strong>Sistema:</strong> ${product.os}</li>` : ''}
+                <ul class="space-y-1 text-xs text-[#4B5563]">
+                    ${product.screen ? `<li><strong>Pantalla:</strong> ${product.screen}</li>` : ''}
+                    ${(!hideProcessorText && product.processor) ? `<li><strong>Procesador:</strong> ${product.processor}</li>` : ''}
+                    ${product.ram ? `<li><strong>Memoria:</strong> ${product.ram}</li>` : ''}
+                    ${product.storage ? `<li><strong>Almacenamiento:</strong> ${product.storage}</li>` : ''}
+                    ${product.os ? `<li><strong>Sistema:</strong> ${product.os}</li>` : ''}
                 </ul>
+                </div>
             </div>
+            <div class="pt-1">
+                <button onclick="openProductPlp('${product.id}')" class="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold tracking-wide transition-colors">Ver producto</button>
             </div>
-            <div class="px-6 pb-6 pt-2">
-            <button onclick="openProductPlp('${product.id}')" class="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold tracking-wide transition-colors">Ver producto</button>
-            </div>
-        </article>`;
+            </article>`;
         }
 
         function renderWarrantyDriversSection() {
         return `
-        <section class="w-full bg-[#F8FAFC] py-10">
-            <div class="w-full px-6 sm:px-10 lg:px-16">
-            <div class="bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 shadow-xs border border-[#E5E7EB]/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <section class="w-full bg-[#FFFFFF] py-10 border-t border-[#E5E7EB]">
+            <div class="w-full px-6 sm:px-10 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                 <div class="space-y-1">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Respaldo Oficial</span>
                 <h3 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Garantía, RMA y Drivers por SKU</h3>
                 </div>
                 <button onclick="navigateTo('posventa')" class="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors shrink-0">Ir a Postventa</button>
             </div>
-            </div>
-        </section>`;
+            </section>`;
         }
 
+        // =========================================================
         // [BLOQUES C1-C5] CATEGORÍAS
+        // =========================================================
         function renderNotebooksView() {
         const notebooks = PRODUCTS_DATA.filter(p => p.category === 'notebooks');
         const featured = notebooks.find(p => p.featured) || notebooks[0];
         const others = notebooks.filter(p => p.id !== (featured && featured.id));
-
         return `
-        <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1800&q=80" alt="Notebooks Gfast" class="absolute inset-0 w-full h-full object-cover opacity-75" />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/88 via-[#EFF6FF]/65 to-transparent"></div>
             <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 flex flex-wrap items-end justify-between gap-4">
-            <div>
+                <div>
                 <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Móvil</span>
                 <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">Notebooks diseñadas para acompañarte</h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B]">AMD RYZEN™</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B]">INTEL® CORE™</span>
+                </div>
             </div>
-            <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">AMD RYZEN™</span>
-                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">INTEL® CORE™</span>
-            </div>
-            </div>
-        </section>
+            </section>
 
-        ${featured ? `
-        <section class="w-full bg-[#FFFFFF] py-10">
-            <div class="w-full px-6 sm:px-10 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8FAFC] rounded-3xl p-6 sm:p-8 shadow-xs border border-[#E5E7EB]/70">
-                <div onclick="openProductPlp('${featured.id}')" class="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#FFFFFF] aspect-[16/10] group cursor-pointer">
-                <img id="prod-img-${featured.id}" src="${featured.images[0]}" alt="${featured.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/900x560/F3F4F6/0B2D6B?text=${featured.sku}'"/>
-                <button onclick="event.stopPropagation(); cycleProductImage('${featured.id}', -1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] flex items-center justify-center shadow-xs">‹</button>
-                <button onclick="event.stopPropagation(); cycleProductImage('${featured.id}', 1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] flex items-center justify-center shadow-xs">›</button>
+            ${featured ? `
+            <section class="w-full bg-[#FFFFFF] py-10 border-b border-[#E5E7EB]">
+                <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div onclick="openProductPlp('${featured.id}')" class="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#F8FAFC] aspect-[16/10] group cursor-pointer">
+                    <img id="prod-img-${featured.id}" src="${featured.images[0]}" alt="${featured.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <button onclick="event.stopPropagation(); cycleProductImage('${featured.id}', -1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] flex items-center justify-center">&lt;</button>
+                    <button onclick="event.stopPropagation(); cycleProductImage('${featured.id}', 1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 text-[#0B2D6B] flex items-center justify-center">&gt;</button>
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-xs font-bold uppercase">Destacada</span>
+                        <span class="font-mono text-xs font-bold text-[#0B2D6B]">SKU: ${featured.sku}</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B]">${featured.name}</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#4B5563]">
+                        <div><strong>Pantalla:</strong> ${featured.screen || '-'}</div>
+                        <div><strong>Procesador:</strong> ${featured.processor || '-'}</div>
+                        <div><strong>Memoria:</strong> ${featured.ram || '-'}</div>
+                        <div><strong>Almacenamiento:</strong> ${featured.storage || '-'}</div>
+                    </div>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="openProductPlp('${featured.id}')" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">Ver características</button>
+                        <button onclick="navigateTo('donde-comprar')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">¿Dónde conseguirla?</button>
+                    </div>
+                    </div>
                 </div>
-                <div class="lg:col-span-6 space-y-4">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-xs font-bold uppercase">Destacada</span>
-                    <span class="px-3 py-1 rounded-full bg-[#FFFFFF] text-[#0B2D6B] font-mono text-xs font-bold border border-[#E5E7EB]">SKU: ${featured.sku}</span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B]">${featured.name}</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#4B5563]">
-                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Pantalla:</strong> ${featured.screen || '-'}</div>
-                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Procesador:</strong> ${featured.processor || '-'}</div>
-                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Memoria:</strong> ${featured.ram || '-'}</div>
-                    <div class="p-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]/70"><strong>Almacenamiento:</strong> ${featured.storage || '-'}</div>
-                </div>
-                <div class="pt-2 flex flex-wrap gap-3">
-                    <button onclick="openProductPlp('${featured.id}')" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">Ver características</button>
-                    <button onclick="navigateTo('donde-comprar')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">¿Dónde conseguirla?</button>
-                </div>
-                </div>
-            </div>
-            </div>
-        </section>` : ''}
+            </section>` : ''}
 
-        <section class="w-full bg-[#F8FAFC] py-12">
+            <section class="w-full bg-[#FFFFFF] py-12">
             <div class="w-full px-6 sm:px-10 lg:px-16 space-y-8">
-            <h3 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Todos los modelos</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <h3 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Todos los modelos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 ${others.map(nb => renderProductCard(nb)).join('')}
+                </div>
             </div>
-            </div>
-        </section>
-        ${renderYouTubeEmbedBlock('notebooks')}
-        ${renderWarrantyDriversSection()}`;
+            </section>
+
+            ${renderYouTubeEmbedBlock('notebooks')}
+            ${renderWarrantyDriversSection()}`;
         }
 
         function renderTabletView() {
         const tablets = PRODUCTS_DATA.filter(p => p.category === 'tablet');
         return `
-        <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1800&q=80" alt="Tablets Gfast" class="absolute inset-0 w-full h-full object-cover opacity-75" />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/88 via-[#EFF6FF]/65 to-transparent"></div>
             <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16">
-            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Tablet</span>
-            <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">Tablets Gfast</h1>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Tablet</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">Tablets Gfast</h1>
             </div>
-        </section>
-        <section class="w-full bg-[#FFFFFF] py-12"><div class="w-full px-6 sm:px-10 lg:px-16"><div class="grid grid-cols-1 md:grid-cols-3 gap-6">${tablets.map(tb => renderProductCard(tb)).join('')}</div></div></section>
-        ${renderYouTubeEmbedBlock('tablet')}
-        ${renderWarrantyDriversSection()}`;
+            </section>
+            <section class="w-full bg-[#FFFFFF] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">${tablets.map(tb => renderProductCard(tb)).join('')}</div>
+            </div>
+            </section>
+            ${renderYouTubeEmbedBlock('tablet')}
+            ${renderWarrantyDriversSection()}`;
         }
 
         function renderMonitoresView() {
         const monitors = PRODUCTS_DATA.filter(p => p.category === 'monitores');
         return `
-        <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1586210579191-33b45e38fa2c?auto=format&fit=crop&w=1800&q=80" alt="Monitores Gfast" class="absolute inset-0 w-full h-full object-cover opacity-75" />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/88 via-[#EFF6FF]/65 to-transparent"></div>
             <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16">
-            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Monitores Gfast</span>
-            <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">Nitidez Full HD y diseño sin bordes</h1>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Monitores Gfast</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">Nitidez Full HD y diseño sin bordes</h1>
             </div>
-        </section>
-        <section class="w-full bg-[#F8FAFC] py-12"><div class="w-full px-6 sm:px-10 lg:px-16"><div class="grid grid-cols-1 lg:grid-cols-2 gap-7 max-w-5xl">${monitors.map(mn => renderProductCard(mn)).join('')}</div></div></section>
-        ${renderYouTubeEmbedBlock('monitores')}
-        ${renderWarrantyDriversSection()}`;
+            </section>
+            <section class="w-full bg-[#FFFFFF] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl">${monitors.map(mn => renderProductCard(mn)).join('')}</div>
+            </div>
+            </section>
+            ${renderYouTubeEmbedBlock('monitores')}
+            ${renderWarrantyDriversSection()}`;
         }
 
         function renderDesktopsView() {
         const desktops = PRODUCTS_DATA.filter(p => p.category === 'desktops');
         return `
-        <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1600&q=80" alt="Desktops Slim Gfast" class="absolute inset-0 w-full h-full object-cover opacity-75" />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/85 via-[#EFF6FF]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/88 via-[#EFF6FF]/65 to-transparent"></div>
             <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16">
-            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Corporativa &amp; Hogar</span>
-            <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">Desktops Slim: potencia compacta</h1>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#1D4ED8]">Línea Corporativa &amp; Hogar</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight mt-1">Desktops Slim: potencia compacta</h1>
             </div>
-        </section>
-        <section class="w-full bg-[#F8FAFC] py-12"><div class="w-full px-6 sm:px-10 lg:px-16"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${desktops.map(ds => renderProductCard(ds, { hideProcessorText: true })).join('')}</div></div></section>
-        ${renderYouTubeEmbedBlock('desktops')}
-        ${renderWarrantyDriversSection()}`;
+            </section>
+            <section class="w-full bg-[#FFFFFF] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${desktops.map(ds => renderProductCard(ds, { hideProcessorText: true })).join('')}</div>
+            </div>
+            </section>
+            ${renderYouTubeEmbedBlock('desktops')}
+            ${renderWarrantyDriversSection()}`;
         }
 
         // =========================================================
@@ -1476,9 +1452,7 @@
         function filterRetailerProvince(prov) {
         selectedRetailerProvince = prov;
         const matches = getFilteredRetailersList();
-        if (matches.length > 0 && !matches.some(m => m.originalIdx === selectedRetailerIndex)) {
-            selectedRetailerIndex = matches[0].originalIdx;
-        }
+        if (matches.length > 0 && !matches.some(m => m.originalIdx === selectedRetailerIndex)) selectedRetailerIndex = matches[0].originalIdx;
         document.getElementById('retailerLocatorContainer').innerHTML = renderRetailerLocator();
         setTimeout(() => initRetailerLeafletMap(), 40);
         }
@@ -1486,9 +1460,7 @@
         function filterRetailerCitySearch(val) {
         retailerLocationQuery = val || '';
         const matches = getFilteredRetailersList();
-        if (matches.length > 0 && !matches.some(m => m.originalIdx === selectedRetailerIndex)) {
-            selectedRetailerIndex = matches[0].originalIdx;
-        }
+        if (matches.length > 0 && !matches.some(m => m.originalIdx === selectedRetailerIndex)) selectedRetailerIndex = matches[0].originalIdx;
         const inputEl = document.getElementById('retailerCityInput');
         const pos = inputEl ? inputEl.selectionStart : retailerLocationQuery.length;
         document.getElementById('retailerLocatorContainer').innerHTML = renderRetailerLocator();
@@ -1510,99 +1482,99 @@
         const activeStore = RETAILERS_DATA[selectedRetailerIndex] || filtered[0] || RETAILERS_DATA[0];
         const activePins = activeStore ? getFilteredPinsForStore(activeStore) : [];
         const hasFilters = selectedRetailerProvince !== 'Todas' || retailerLocationQuery.trim() !== '';
-
         return `
-        <div class="bg-[#F8FAFC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-8">
+            <div class="space-y-8">
             <div>
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-5">
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 max-w-2xl">
-                <div class="relative sm:w-56 shrink-0">
-                    <select onchange="filterRetailerProvince(this.value)" class="w-full appearance-none bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1D4ED8]/50 focus:border-[#1D4ED8] text-[#0B2D6B] text-xs font-bold rounded-xl pl-3.5 pr-9 py-2.5 outline-none transition-colors cursor-pointer">
-                    ${ARGENTINA_PROVINCES.map(p => `<option value="${p}" ${selectedRetailerProvince === p ? 'selected' : ''}>${p === 'Todas' ? 'Provincia: Todas' : p}</option>`).join('')}
+                    <div class="relative sm:w-56 shrink-0">
+                    <select onchange="filterRetailerProvince(this.value)" class="w-full appearance-none bg-[#F8FAFC] border border-[#E5E7EB] hover:border-[#1D4ED8]/50 focus:border-[#1D4ED8] text-[#0B2D6B] text-xs font-bold rounded-xl pl-3.5 pr-9 py-2.5 outline-none transition-colors cursor-pointer">
+                        ${ARGENTINA_PROVINCES.map(p => `<option value="${p}" ${selectedRetailerProvince === p ? 'selected' : ''}>${p === 'Todas' ? 'Provincia: Todas' : p}</option>`).join('')}
                     </select>
                     <svg class="w-4 h-4 text-[#0B2D6B] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                </div>
-                <div class="relative flex-1 flex items-center bg-[#FFFFFF] border border-[#E5E7EB] focus-within:border-[#1D4ED8] rounded-xl px-3.5 py-2 transition-colors">
+                    </div>
+                    <div class="relative flex-1 flex items-center bg-[#F8FAFC] border border-[#E5E7EB] focus-within:border-[#1D4ED8] rounded-xl px-3.5 py-2 transition-colors">
                     <svg class="w-4 h-4 text-[#0B2D6B] mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                     <input id="retailerCityInput" type="text" value="${retailerLocationQuery.replace(/"/g, '&quot;')}" oninput="filterRetailerCitySearch(this.value)" placeholder="Buscar por ciudad, barrio o provincia..." class="w-full text-xs font-medium text-[#0B2D6B] placeholder-[#4B5563]/65 bg-transparent outline-none" />
                     ${hasFilters ? `<button onclick="clearRetailerLocationFilters()" class="ml-2 text-[11px] font-bold text-[#1D4ED8] hover:underline shrink-0">Limpiar</button>` : ''}
+                    </div>
                 </div>
+                <span class="text-xs font-semibold text-[#4B5563]/80">${activeStore ? `${activePins.length} puntos • ${activeStore.name}` : '0 resultados'}</span>
                 </div>
-                <span class="text-xs font-semibold text-[#4B5563]/80">${activeStore ? `${activePins.length} puntos ${activeStore.name}` : '0 resultados'}</span>
-            </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <div class="lg:col-span-5 flex flex-col justify-between gap-2.5">
-                ${filtered.length === 0 ? `
-                    <div class="p-6 rounded-2xl bg-[#FFFFFF] text-center space-y-2 my-auto">
-                    <p class="text-xs font-bold text-[#0B2D6B]">No encontramos puntos de venta para esa ubicación.</p>
-                    <button onclick="clearRetailerLocationFilters()" class="px-4 py-2 rounded-xl bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold">Ver todas las ubicaciones</button>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-5 flex flex-col gap-2">
+                    ${filtered.length === 0 ? `
+                    <div class="p-6 text-center space-y-2 my-auto">
+                        <p class="text-xs font-bold text-[#0B2D6B]">No encontramos puntos de venta para esa ubicación.</p>
+                        <button onclick="clearRetailerLocationFilters()" class="px-4 py-2 rounded-xl bg-[#EFF6FF] text-[#0B2D6B] text-xs font-bold">Ver todas las ubicaciones</button>
                     </div>` : filtered.map(s => `
-                    <div onclick="selectRetailerCard(${s.originalIdx})" class="p-3.5 sm:p-4 rounded-2xl transition-all cursor-pointer flex items-center justify-between gap-3 ${s.originalIdx === selectedRetailerIndex ? 'bg-[#FFFFFF] ring-2 ring-[#0B2D6B] shadow-sm' : 'bg-[#FFFFFF]/80 hover:bg-[#FFFFFF]'}">
-                    <div class="min-w-0">
+                    <div onclick="selectRetailerCard(${s.originalIdx})" class="p-3.5 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-3 ${s.originalIdx === selectedRetailerIndex ? 'bg-[#EFF6FF] ring-2 ring-[#0B2D6B]' : 'border-b border-[#E5E7EB] hover:bg-[#F8FAFC]'}">
+                        <div class="min-w-0">
                         <div class="font-black text-sm text-[#0B2D6B] truncate">${s.name}</div>
                         <p class="text-[11px] text-[#4B5563]/80 mt-0.5 truncate">${s.branches}</p>
-                    </div>
-                    <a href="${s.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-[11px] font-bold shrink-0 transition-colors">Ver tienda</a>
+                        </div>
+                        <a href="${s.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-[11px] font-bold shrink-0 transition-colors">Ver tienda</a>
                     </div>`).join('')}
                 </div>
 
-                <div class="lg:col-span-7 flex flex-col bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-xs min-h-[420px] lg:min-h-[540px] h-full">
-                ${activeStore ? `
-                <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-between gap-3 shrink-0">
-                    <div class="min-w-0">
-                    <span class="text-[10px] uppercase tracking-widest text-[#BFDBFE] font-bold">
-                        ${selectedRetailerProvince === 'Todas' ? 'Puntos de venta oficiales' : selectedRetailerProvince}
-                    </span>
-                    <h3 class="text-base sm:text-lg font-black truncate">${activeStore.name} ${activeStore.highlight || ''}</h3>
+                <div class="lg:col-span-7 flex flex-col rounded-2xl overflow-hidden border border-[#E5E7EB] min-h-[380px] lg:min-h-[520px] h-full">
+                    ${activeStore ? `
+                    <div class="p-4 sm:p-5 bg-[#0B2D6B] text-[#FFFFFF] flex items-center justify-between gap-3 shrink-0">
+                        <div class="min-w-0">
+                        <span class="text-[10px] uppercase tracking-widest text-[#BFDBFE] font-bold">${selectedRetailerProvince === 'Todas' ? 'Puntos de venta oficiales' : selectedRetailerProvince}</span>
+                        <h3 class="text-base sm:text-lg font-black truncate">${activeStore.name} ${activeStore.highlight || ''}</h3>
+                        </div>
+                        <a href="${activeStore.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold shrink-0 transition-colors">Tienda online</a>
                     </div>
-                    <a href="${activeStore.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold shrink-0 transition-colors">
-                    Tienda online
-                    </a>
+                    <div class="w-full flex-1 bg-[#EFF6FF] relative z-10 min-h-[320px]">
+                        <div id="retailerLeafletMap" class="w-full h-full"></div>
+                    </div>` : ''}
                 </div>
-                <div class="w-full flex-1 bg-[#EFF6FF] relative z-10 min-h-[340px]">
-                    <div id="retailerLeafletMap" class="w-full h-full"></div>
-                </div>` : ''}
                 </div>
+
+                <p class="mt-4 text-[11px] text-[#4B5563]/85 leading-relaxed">
+                Aviso de stock: la información de sucursales es orientativa y no implica garantía de disponibilidad inmediata en tienda. Si en el local no cuentan con el equipo al momento de tu compra, la disponibilidad queda sujeta a cada comercio; te recomendamos consultar antes de ir.
+                </p>
             </div>
 
-            <p class="mt-4 text-[11px] text-[#4B5563]/85 leading-relaxed px-1">
-                • Aviso de stock: la información de sucursales es orientativa y no implica garantía de disponibilidad inmediata en tienda. Si en el local no cuentan con el equipo al momento de tu compra, la disponibilidad queda sujeta a cada comercio; te recomendamos consultar antes de ir.
-            </p>
-            </div>
-
-            <div class="pt-2 space-y-3">
-            <div class="flex items-center justify-between px-1">
+            <div class="pt-4 border-t border-[#E5E7EB] space-y-3">
                 <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#0B2D6B]">Marcas y Retailers Oficiales</span>
+                ${renderRetailersMarquee()}
             </div>
-            ${renderRetailersMarquee()}
-            </div>
-        </div>`;
+            </div>`;
         }
 
         function renderDondeComprarView() {
         return `
-        <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=80" alt="Puntos de venta oficiales Gfast" onerror="this.src='https://placehold.co/1800x600/EFF6FF/0B2D6B?text=Puntos+de+Venta+Gfast'" class="absolute inset-0 w-full h-full object-cover object-center opacity-75" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/90 via-[#EFF6FF]/65 to-transparent"></div>
             <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 flex flex-wrap items-end justify-between gap-4">
-            <div class="max-w-2xl space-y-2">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">Canales Autorizados</span>
+                <div class="max-w-2xl space-y-2">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em]">Canales Autorizados</span>
                 <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B] tracking-tight">¿Dónde comprar tu Gfast?</h1>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B]">RETAILERS OFICIALES</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B]">ENVÍO NACIONAL</span>
+                </div>
             </div>
-            <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">RETAILERS OFICIALES</span>
-                <span class="px-3 py-1.5 rounded-xl bg-[#FFFFFF]/95 text-xs font-black text-[#0B2D6B] shadow-xs">ENVÍO NACIONAL</span>
-            </div>
-            </div>
-        </section>
-        <section class="w-full bg-[#FFFFFF] pb-14 pt-8"><div id="retailerLocatorContainer" class="w-full px-6 sm:px-10 lg:px-16">${renderRetailerLocator()}</div></section>`;
+            </section>
+            <section class="w-full bg-[#FFFFFF] pb-14 pt-8">
+            <div id="retailerLocatorContainer" class="w-full px-6 sm:px-10 lg:px-16">${renderRetailerLocator()}</div>
+            </section>`;
         }
 
         // =========================================================
-        // [BLOQUES PV1-PV4] POSTVENTA
+        // [BLOQUES PV1-PV4] POSTVENTA (Botones visibles en móvil sin scroll lateral)
         // =========================================================
-        function setPosventaCategory(cat) { posventaCategory = cat; posventaSkdFilter = ''; document.getElementById('appContainer').innerHTML = renderPosventaView(); }
+        function setPosventaCategory(cat) {
+        posventaCategory = cat;
+        posventaSkdFilter = '';
+        document.getElementById('appContainer').innerHTML = renderPosventaView();
+        }
+
         function filterPosventaBySkd(val) {
         posventaSkdFilter = (val || '').trim().toLowerCase();
         const list = document.getElementById('posventaDriversList');
@@ -1612,8 +1584,48 @@
         function renderPosventaDriversCards() {
         let items = PRODUCTS_DATA.filter(p => p.category === posventaCategory);
         if (posventaSkdFilter) items = items.filter(p => p.sku.toLowerCase().includes(posventaSkdFilter) || p.name.toLowerCase().includes(posventaSkdFilter));
-        if (!items.length) return `<div class="p-6 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB] text-xs text-center">No hay equipos que coincidan.</div>`;
-        return `<div class="gfast-table-wrap shadow-xs"><table><thead><tr><th>SKU</th><th>Modelo</th><th>Descargas</th></tr></thead><tbody>${items.map(item => `<tr><td class="font-mono text-xs font-bold text-[#0B2D6B]">${item.sku}</td><td class="font-bold text-[#0B2D6B]">${item.name}</td><td><div class="flex gap-1.5"><button onclick="downloadProductPdf('drivers', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-[#FFFFFF] text-[11px] font-bold">Drivers PDF</button><button onclick="downloadProductPdf('manual', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] text-[#0B2D6B] text-[11px] font-bold">Manual PDF</button></div></td></tr>`).join('')}</tbody></table></div>`;
+        if (!items.length) return `<div class="py-8 text-xs text-[#4B5563] text-center">No hay equipos que coincidan.</div>`;
+
+        // Vista móvil: filas limpias con botones Drivers/Manual accesibles sin mover la pantalla
+        const mobileList = `
+            <div class="md:hidden divide-y divide-[#E5E7EB]">
+            ${items.map(item => `
+                <div class="py-4 space-y-2.5">
+                <div class="flex flex-col gap-0.5">
+                    <span class="font-mono text-[11px] font-bold text-[#1D4ED8]">SKU: ${item.sku}</span>
+                    <span class="text-sm font-black text-[#0B2D6B]">${item.name}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="downloadProductPdf('drivers', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="w-full py-2.5 px-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">Drivers PDF</button>
+                    <button onclick="downloadProductPdf('manual', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="w-full py-2.5 px-3 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">Manual PDF</button>
+                </div>
+                </div>`).join('')}
+            </div>`;
+
+        // Vista desktop: tabla limpia sin bordes flotantes
+        const desktopTable = `
+            <div class="hidden md:block gfast-table-wrap">
+            <table>
+                <thead>
+                <tr><th>SKU</th><th>Modelo</th><th>Descargas</th></tr>
+                </thead>
+                <tbody>
+                ${items.map(item => `
+                    <tr>
+                    <td class="font-mono text-xs font-bold text-[#0B2D6B]">${item.sku}</td>
+                    <td class="font-bold text-[#0B2D6B]">${item.name}</td>
+                    <td>
+                        <div class="flex gap-2">
+                        <button onclick="downloadProductPdf('drivers', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="px-3.5 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">Drivers PDF</button>
+                        <button onclick="downloadProductPdf('manual', '${item.sku}', '${item.name.replace(/'/g, "\\'")}', '${item.category}')" class="px-3.5 py-2 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">Manual PDF</button>
+                        </div>
+                    </td>
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+            </div>`;
+
+        return mobileList + desktopTable;
         }
 
         async function sendPosventaWhatsApp(e) {
@@ -1623,28 +1635,20 @@
         const serial = (document.getElementById('pvSerialInput')?.value || '').trim();
         const issue = (document.getElementById('pvIssueInput')?.value || '').trim();
         const caseNumber = (document.getElementById('pvCaseInput')?.value || '').trim() || 'No tengo numero de caso';
-
         if (!email || !sku || !serial || !issue) {
             showToast('Completá los campos obligatorios: Email, Código SKU, Número de Serie y Detalle de la consulta.');
             return;
         }
-
-        await appendEmailToEmblue(email, 'CP', {
-            sku,
-            serial,
-            categoria: POSVENTA_CATEGORIES[posventaCategory].label,
-            caso: caseNumber
-        });
+        await appendEmailToEmblue(email, 'CP', { sku, serial, categoria: POSVENTA_CATEGORIES[posventaCategory].label, caso: caseNumber });
         showToast('Se envió correctamente.');
-
         const lines = [
             'Hola Postventa Gfast!',
-            `• Categoría: ${POSVENTA_CATEGORIES[posventaCategory].label}`,
-            `• Email: ${email}`,
-            `• Código SKU: ${sku}`,
-            `• N° de Serie (S/N): ${serial}`,
-            `• N° de Caso: ${caseNumber}`,
-            `• Detalle: ${issue}`
+            `Categoría: ${POSVENTA_CATEGORIES[posventaCategory].label}`,
+            `Email: ${email}`,
+            `Código SKU: ${sku}`,
+            `N° de Serie (S/N): ${serial}`,
+            `N° de Caso: ${caseNumber}`,
+            `Detalle: ${issue}`
         ];
         window.open(`https://wa.me/5491166494327?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
         }
@@ -1652,84 +1656,87 @@
         function renderPosventaView() {
         const cfg = POSVENTA_CATEGORIES[posventaCategory];
         return `
-        <section class="relative w-full py-14 bg-[#EFF6FF] overflow-hidden">
+            <section class="relative w-full py-12 sm:py-14 bg-[#EFF6FF] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1800&q=80" alt="Soporte Técnico y Posventa Gfast" onerror="this.src='https://placehold.co/1800x600/EFF6FF/0B2D6B?text=Posventa+Gfast'" class="absolute inset-0 w-full h-full object-cover object-center opacity-75" />
-            <div class="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/80 via-[#EFF6FF]/75 to-[#FFFFFF]/85"></div>
-            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 max-w-3xl mx-auto text-center space-y-4">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">Soporte Técnico &amp; RMA Oficial</span>
-            <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B]">Postventa, Drivers y Garantía</h1>
-            <input type="text" value="${posventaSkdFilter}" oninput="filterPosventaBySkd(this.value)" placeholder="Buscar por SKU o modelo..." class="w-full max-w-lg mx-auto block rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm outline-none shadow-sm" />
-            <div class="flex flex-wrap justify-center gap-2">${Object.entries(POSVENTA_CATEGORIES).map(([k, i]) => `<button onclick="setPosventaCategory('${k}')" class="px-4 py-2 rounded-xl text-xs font-black ${posventaCategory === k ? 'bg-[#0B2D6B] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#0B2D6B]'}">${i.label}</button>`).join('')}</div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/85 via-[#EFF6FF]/78 to-[#FFFFFF]/90"></div>
+            <div class="relative z-10 w-full px-5 sm:px-10 lg:px-16 max-w-3xl mx-auto text-center space-y-4">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em]">Soporte Técnico &amp; RMA Oficial</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B]">Postventa, Drivers y Garantía</h1>
+                <input type="text" value="${posventaSkdFilter}" oninput="filterPosventaBySkd(this.value)" placeholder="Buscar por SKU o modelo..." class="w-full max-w-lg mx-auto block rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm outline-none border border-[#E5E7EB]" />
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2">
+                ${Object.entries(POSVENTA_CATEGORIES).map(([k, i]) => `<button onclick="setPosventaCategory('${k}')" class="px-4 py-2 rounded-xl text-xs font-black ${posventaCategory === k ? 'bg-[#0B2D6B] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#0B2D6B]'}">${i.label}</button>`).join('')}
+                </div>
             </div>
-        </section>
+            </section>
 
-        <section class="w-full bg-[#FFFFFF] py-10">
-            <div class="w-full px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-7" id="posventaDriversList">${renderPosventaDriversCards()}</div>
-            <div class="lg:col-span-5 rounded-3xl bg-[#F8FAFC] border border-[#E5E7EB]/80 p-6 space-y-4">
+            <section class="w-full bg-[#FFFFFF] py-10">
+            <div class="w-full px-5 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-7" id="posventaDriversList">${renderPosventaDriversCards()}</div>
+                <div class="lg:col-span-5 space-y-4">
                 <h3 class="text-xl font-black text-[#0B2D6B]">${cfg.warrantyDuration}</h3>
                 ${renderYouTubeEmbedBlock('postventa_rma', true)}
-                <ul class="space-y-2 text-xs text-[#4B5563]">${cfg.warrantyBullets.map(b => `<li>✓ ${b}</li>`).join('')}</ul>
+                <ul class="space-y-2 text-xs sm:text-sm text-[#4B5563]">
+                    ${cfg.warrantyBullets.map(b => `<li>• ${b}</li>`).join('')}
+                </ul>
+                </div>
             </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="w-full bg-[#F8FAFC] py-12">
-            <div class="max-w-4xl mx-auto px-6 space-y-3">
-            <h2 class="text-2xl font-black text-[#0B2D6B] text-center mb-4">Preguntas frecuentes</h2>
-            ${POSVENTA_FAQS.map((f, i) => `<details class="bg-[#FFFFFF] rounded-2xl border border-[#E5E7EB] p-4" ${i === 0 ? 'open' : ''}><summary class="font-black text-sm text-[#0B2D6B] cursor-pointer">${f.question}</summary><p class="text-xs text-[#4B5563] mt-2">${f.answer}</p></details>`).join('')}
+            <section class="w-full bg-[#FFFFFF] py-10 border-t border-[#E5E7EB]">
+            <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-2">
+                <h2 class="text-2xl font-black text-[#0B2D6B] text-center mb-6">Preguntas frecuentes</h2>
+                ${POSVENTA_FAQS.map((f, i) => `
+                <details class="border-b border-[#E5E7EB] py-3.5" ${i === 0 ? 'open' : ''}>
+                    <summary class="font-black text-sm text-[#0B2D6B] cursor-pointer">${f.question}</summary>
+                    <p class="text-xs sm:text-sm text-[#4B5563] mt-2 leading-relaxed">${f.answer}</p>
+                </details>`).join('')}
             </div>
-        </section>
+            </section>
 
-        <section id="preticket-section" class="relative w-full py-14 bg-[#EFF6FF] overflow-hidden border-t border-[#E5E7EB]/60">
-            <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80"
-            alt="Atención técnica Gfast"
-            onerror="this.style.display='none'"
-            class="absolute inset-0 w-full h-full object-cover object-center opacity-40"
-            />
-            <div class="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/80 via-[#EFF6FF]/70 to-[#FFFFFF]/85"></div>
-            <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 max-w-3xl mx-auto">
-            <form onsubmit="sendPosventaWhatsApp(event)" class="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E5E7EB]/90 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+            <section id="preticket-section" class="relative w-full py-14 bg-[#EFF6FF] overflow-hidden border-t border-[#E5E7EB]">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80" alt="Atención técnica Gfast" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center opacity-35" />
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/85 via-[#EFF6FF]/75 to-[#FFFFFF]/88"></div>
+            <div class="relative z-10 w-full px-5 sm:px-10 lg:px-16 max-w-3xl mx-auto">
+                <form onsubmit="sendPosventaWhatsApp(event)" class="bg-[#FFFFFF]/95 backdrop-blur-md rounded-2xl p-6 sm:p-8 space-y-5">
                 <div class="text-center space-y-1">
-                <span class="inline-block px-3 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-black uppercase tracking-wider">Atención Directa</span>
-                <h2 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Consulta técnica por WhatsApp</h2>
-                <p class="text-xs text-[#4B5563]">Completá los datos obligatorios (<span class="text-[#1D4ED8] font-bold">*</span>) para iniciar tu atención personalizada.</p>
+                    <span class="inline-block text-[11px] font-black uppercase tracking-wider text-[#1D4ED8]">Atención Directa</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-[#0B2D6B]">Consulta técnica por WhatsApp</h2>
+                    <p class="text-xs text-[#4B5563]">Completá los datos obligatorios (<span class="text-[#1D4ED8] font-bold">*</span>) para iniciar tu atención personalizada.</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-1">
+                    <div class="space-y-1">
                     <label for="pvEmailInput" class="block text-xs font-bold text-[#0B2D6B]">Correo electrónico <span class="text-[#1D4ED8]">*</span></label>
-                    <input id="pvEmailInput" type="email" required placeholder="tuemail@ejemplo.com" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]" />
-                </div>
-                <div class="space-y-1">
+                    <input id="pvEmailInput" type="email" required placeholder="tuemail@ejemplo.com" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]" />
+                    </div>
+                    <div class="space-y-1">
                     <label for="pvSkdInput" class="block text-xs font-bold text-[#0B2D6B]">Código SKU <span class="text-[#1D4ED8]">*</span></label>
-                    <input id="pvSkdInput" type="text" required placeholder="Ej: NHEC4GS114W1, D1841ICE00W101" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]" />
-                </div>
+                    <input id="pvSkdInput" type="text" required placeholder="Ej: NHEC4GS114W1, D1841ICE00W101" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]" />
+                    </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-1">
+                    <div class="space-y-1">
                     <label for="pvSerialInput" class="block text-xs font-bold text-[#0B2D6B]">Número de Serie (S/N) <span class="text-[#1D4ED8]">*</span></label>
-                    <input id="pvSerialInput" type="text" required placeholder="Ubicado en la etiqueta del equipo" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]" />
-                </div>
-                <div class="space-y-1">
-                    <div class="flex items-center justify-between">
-                    <label for="pvCaseInput" class="text-xs font-bold text-[#0B2D6B]">Número de Caso</label>
-                    <span class="text-[10px] font-semibold text-[#4B5563]/75 bg-[#F8FAFC] px-2 py-0.5 rounded-md">Opcional</span>
+                    <input id="pvSerialInput" type="text" required placeholder="Ubicado en la etiqueta del equipo" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]" />
                     </div>
-                    <input id="pvCaseInput" type="text" placeholder="Si ya tenés un trámite abierto" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]" />
-                </div>
+                    <div class="space-y-1">
+                    <div class="flex items-center justify-between">
+                        <label for="pvCaseInput" class="text-xs font-bold text-[#0B2D6B]">Número de Caso</label>
+                        <span class="text-[10px] font-semibold text-[#4B5563]/75">Opcional</span>
+                    </div>
+                    <input id="pvCaseInput" type="text" placeholder="Si ya tenés un trámite abierto" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]" />
+                    </div>
                 </div>
                 <div class="space-y-1">
-                <label for="pvIssueInput" class="block text-xs font-bold text-[#0B2D6B]">Detalle de la consulta <span class="text-[#1D4ED8]">*</span></label>
-                <textarea id="pvIssueInput" rows="3" required placeholder="Describí el inconveniente o lo que necesitás resolver..." class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] placeholder-[#4B5563]/60 outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#EFF6FF]"></textarea>
+                    <label for="pvIssueInput" class="block text-xs font-bold text-[#0B2D6B]">Detalle de la consulta <span class="text-[#1D4ED8]">*</span></label>
+                    <textarea id="pvIssueInput" rows="3" required placeholder="Describí el inconveniente o lo que necesitás resolver..." class="w-full rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] px-3.5 py-2.5 text-sm text-[#0B2D6B] outline-none focus:border-[#1D4ED8] focus:bg-[#FFFFFF]"></textarea>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <button type="submit" class="px-7 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] font-bold text-xs transition-colors shadow-xs">Enviar por WhatsApp</button>
-                <a href="tel:01140101600" class="px-6 py-3 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] font-bold text-xs transition-colors">(011) 4010-1600</a>
+                    <button type="submit" class="px-7 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] font-bold text-xs transition-colors">Enviar por WhatsApp</button>
+                    <a href="tel:01140101600" class="px-6 py-3 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] font-bold text-xs transition-colors">(011) 4010-1600</a>
                 </div>
-            </form>
+                </form>
             </div>
-        </section>`;
+            </section>`;
         }
 
         // =========================================================
@@ -1750,61 +1757,60 @@
         function renderBlogView() {
         const selectedPost = BLOG_POSTS.find(p => p.id === activeBlogPostId);
         const list = BLOG_POSTS.filter(p => blogCategoryFilter === 'TODAS' || p.category === blogCategoryFilter);
-
         return `
-        <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
+            <section class="relative w-full py-12 bg-[#EFF6FF] overflow-hidden">
             <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80" alt="Blog Gfast Argentina" onerror="this.src='https://placehold.co/1800x500/EFF6FF/0B2D6B?text=Blog+Gfast'" class="absolute inset-0 w-full h-full object-cover object-center opacity-70" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/92 via-[#EFF6FF]/75 to-transparent"></div>
             <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 space-y-4">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em] shadow-xs">Novedades &amp; Actualidad</span>
-            <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B]">Blog Gfast Argentina</h1>
-            <div class="flex flex-wrap gap-2 pt-1">
-                ${['TODAS', 'NORMATIVA', 'MARCAS', 'LANZAMIENTOS', 'OFICINA'].map(c => `<button onclick="filterBlogCategory('${c}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all ${blogCategoryFilter === c ? 'bg-[#0B2D6B] text-[#FFFFFF] shadow-xs' : 'bg-[#FFFFFF]/90 text-[#4B5563] hover:text-[#0B2D6B] border border-[#E5E7EB]'}">${c === 'TODAS' ? 'Todas' : c}</button>`).join('')}
-            </div>
-            </div>
-        </section>
-
-        <section class="w-full bg-[#F8FAFC] py-12">
-            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-8">
-            ${selectedPost ? `
-            <div id="blog-detail-box" class="bg-[#FFFFFF] border border-[#DBEAFE] rounded-3xl p-8 space-y-4 shadow-sm">
-                <div class="flex items-center justify-between gap-3">
-                <span class="text-xs font-black uppercase tracking-wider text-[#1D4ED8]">${selectedPost.category} • ${selectedPost.date}</span>
-                <button onclick="activeBlogPostId=null; navigateTo('blog')" class="px-3 py-1 rounded-lg bg-[#EFF6FF] text-xs font-bold text-[#0B2D6B]">Cerrar</button>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/95 text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em]">Novedades &amp; Actualidad</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-[#0B2D6B]">Blog Gfast Argentina</h1>
+                <div class="flex flex-wrap gap-2 pt-1">
+                ${['TODAS', 'NORMATIVA', 'MARCAS', 'LANZAMIENTOS', 'OFICINA'].map(c => `<button onclick="filterBlogCategory('${c}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all ${blogCategoryFilter === c ? 'bg-[#0B2D6B] text-[#FFFFFF]' : 'bg-[#FFFFFF]/90 text-[#0B2D6B] hover:bg-[#FFFFFF]'}">${c === 'TODAS' ? 'Todas' : c}</button>`).join('')}
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B]">${selectedPost.title}</h2>
-                <div class="space-y-2.5 text-sm text-[#4B5563] leading-relaxed">${selectedPost.body.map(p => `<p>${p}</p>`).join('')}</div>
-                <div class="pt-1"><button onclick="${selectedPost.actionHandler}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold">${selectedPost.actionLabel}</button></div>
-            </div>` : ''}
+            </div>
+            </section>
 
-            <div class="space-y-6">
+            <section class="w-full bg-[#FFFFFF] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16 space-y-10">
+                ${selectedPost ? `
+                <div id="blog-detail-box" class="pb-8 border-b border-[#E5E7EB] space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                    <span class="text-xs font-black uppercase tracking-wider text-[#1D4ED8]">${selectedPost.category} • ${selectedPost.date}</span>
+                    <button onclick="activeBlogPostId=null; navigateTo('blog')" class="px-3 py-1 rounded-lg bg-[#EFF6FF] text-xs font-bold text-[#0B2D6B]">Cerrar</button>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B]">${selectedPost.title}</h2>
+                    <div class="space-y-2.5 text-sm text-[#4B5563] leading-relaxed">${selectedPost.body.map(p => `<p>${p}</p>`).join('')}</div>
+                    <div class="pt-1"><button onclick="${selectedPost.actionHandler}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">${selectedPost.actionLabel}</button></div>
+                </div>` : ''}
+
+                <div class="divide-y divide-[#E5E7EB]">
                 ${list.map((p, idx) => {
-                const imageOnRight = idx % 2 === 0;
-                return `
-                <article class="bg-[#FFFFFF] rounded-3xl border border-[#E5E7EB]/90 overflow-hidden shadow-xs hover:shadow-md transition-all grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                    <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between gap-5 ${imageOnRight ? 'lg:order-1' : 'lg:order-2'}">
-                    <div class="space-y-3">
-                        <div class="flex flex-wrap items-center gap-2">
-                        ${p.featured ? `<span class="px-3 py-0.5 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[10px] font-black uppercase">Destacada</span>` : ''}
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-black uppercase tracking-wider">${p.category}</span>
-                        <span class="text-xs font-semibold text-[#4B5563]">${p.date}</span>
+                    const imageOnRight = idx % 2 === 0;
+                    return `
+                    <article class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 flex flex-col justify-between gap-5 ${imageOnRight ? 'lg:order-1' : 'lg:order-2'}">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                            ${p.featured ? `<span class="px-2.5 py-0.5 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[10px] font-black uppercase">Destacada</span>` : ''}
+                            <span class="text-[10px] font-black uppercase tracking-wider text-[#1D4ED8]">${p.category}</span>
+                            <span class="text-xs font-semibold text-[#4B5563]">${p.date}</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] leading-tight">${p.title}</h2>
+                            <p class="text-sm text-[#4B5563] leading-relaxed">${p.summary}</p>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-black text-[#0B2D6B] leading-tight">${p.title}</h2>
-                        <p class="text-sm text-[#4B5563] leading-relaxed">${p.summary}</p>
-                    </div>
-                    <div class="flex flex-wrap gap-3">
-                        <button onclick="openBlogArticle('${p.id}')" class="px-5 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E5E7EB] text-[#0B2D6B] text-xs font-bold transition-colors">Leer nota</button>
-                        <button onclick="${p.actionHandler}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">${p.actionLabel}</button>
-                    </div>
-                    </div>
-                    <div class="lg:col-span-5 min-h-[240px] lg:min-h-[300px] bg-[#E5E7EB] overflow-hidden ${imageOnRight ? 'lg:order-2' : 'lg:order-1'}">
-                    <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-                    </div>
-                </article>`;
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="openBlogArticle('${p.id}')" class="px-5 py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0B2D6B] text-xs font-bold transition-colors">Leer nota</button>
+                            <button onclick="${p.actionHandler}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">${p.actionLabel}</button>
+                        </div>
+                        </div>
+                        <div class="lg:col-span-5 min-h-[220px] lg:min-h-[260px] rounded-2xl bg-[#E5E7EB] overflow-hidden ${imageOnRight ? 'lg:order-2' : 'lg:order-1'}">
+                        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                        </div>
+                    </article>`;
                 }).join('')}
+                </div>
             </div>
-            </div>
-        </section>`;
+            </section>`;
         }
 
         // =========================================================
@@ -1820,29 +1826,39 @@
         const q = ramatelSearchQuery.toLowerCase();
         let items = PRODUCTS_DATA.filter(p => ['notebooks', 'desktops'].includes(p.category) && p.ramatel);
         if (q) items = items.filter(p => p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.ramatel.code.toLowerCase().includes(q));
-        if (!items.length) return `<div class="col-span-full bg-[#FFFFFF] rounded-3xl p-8 text-center font-bold text-[#0B2D6B]">Sin resultados para "${ramatelSearchQuery}".</div>`;
+        if (!items.length) return `<div class="col-span-full py-10 text-center font-bold text-[#0B2D6B]">Sin resultados para "${ramatelSearchQuery}".</div>`;
         return items.map(item => `
-        <article class="bg-[#FFFFFF] rounded-3xl p-6 shadow-xs border border-[#E5E7EB] space-y-4">
+            <article class="py-5 border-b border-[#E5E7EB] space-y-3">
             <div class="flex justify-between gap-3">
-            <div><span class="px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#0B2D6B] text-[11px] font-black">✓ ${item.ramatel.status}</span><h3 class="text-base font-black text-[#0B2D6B] mt-2">${item.name}</h3></div>
-            <div class="text-right"><span class="block text-[10px] uppercase font-bold text-[#4B5563]">ID RAMATEL</span><span class="font-mono text-base font-black text-[#1D4ED8]">${item.ramatel.code}</span></div>
+                <div>
+                <span class="text-[11px] font-black text-[#1D4ED8]">✓ ${item.ramatel.status}</span>
+                <h3 class="text-base font-black text-[#0B2D6B] mt-1">${item.name}</h3>
+                </div>
+                <div class="text-right">
+                <span class="block text-[10px] uppercase font-bold text-[#4B5563]">ID RAMATEL</span>
+                <span class="font-mono text-base font-black text-[#1D4ED8]">${item.ramatel.code}</span>
+                </div>
             </div>
-            <div class="p-4 rounded-2xl bg-[#F8FAFC] font-mono text-xs text-[#4B5563] space-y-1">
-            <div>SKU: <strong class="text-[#0B2D6B]">${item.sku}</strong></div>
-            <div>Módulo: ${item.ramatel.module}</div>
+            <div class="font-mono text-xs text-[#4B5563] space-y-1">
+                <div>SKU: <strong class="text-[#0B2D6B]">${item.sku}</strong></div>
+                <div>Módulo: ${item.ramatel.module}</div>
             </div>
             <button onclick="openProductPlp('${item.id}')" class="w-full py-2.5 rounded-xl bg-[#EFF6FF] hover:bg-[#0B2D6B] text-[#0B2D6B] hover:text-[#FFFFFF] text-xs font-bold transition-colors">Ver producto</button>
-        </article>`).join('');
+            </article>`).join('');
         }
 
         function renderRamatelView() {
         return `
-        <section class="w-full py-14 bg-[#EFF6FF] text-center px-6 space-y-4">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF] text-[#0B2D6B] text-xs font-black uppercase tracking-[0.2em]">Homologación Oficial ENACOM</span>
+            <section class="w-full py-14 bg-[#EFF6FF] text-center px-6 space-y-4">
+            <span class="inline-block text-xs font-black uppercase tracking-[0.2em] text-[#1D4ED8]">Homologación Oficial ENACOM</span>
             <h1 class="text-3xl sm:text-5xl font-black text-[#0B2D6B]">Consulta de Certificación RAMATEL</h1>
-            <input type="text" value="${ramatelSearchQuery}" oninput="filterRamatelCards(this.value)" placeholder="Buscar por SKU, modelo o N° RAMATEL..." class="w-full max-w-xl mx-auto block rounded-2xl bg-[#FFFFFF] px-5 py-3 text-sm outline-none shadow-sm" />
-        </section>
-        <section class="w-full bg-[#F8FAFC] py-12"><div class="w-full px-6 sm:px-10 lg:px-16"><div id="ramatelCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${renderRamatelCardsGrid()}</div></div></section>`;
+            <input type="text" value="${ramatelSearchQuery}" oninput="filterRamatelCards(this.value)" placeholder="Buscar por SKU, modelo o N° RAMATEL..." class="w-full max-w-xl mx-auto block rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] px-5 py-3 text-sm outline-none" />
+            </section>
+            <section class="w-full bg-[#FFFFFF] py-12">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div id="ramatelCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${renderRamatelCardsGrid()}</div>
+            </div>
+            </section>`;
         }
 
         function copySkdToClipboard(text) {
