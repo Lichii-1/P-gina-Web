@@ -160,10 +160,10 @@
             class="inline-flex items-center justify-center px-1 py-1 bg-transparent hover:bg-[#EFF6FF]/70 rounded-xl transition-all duration-200 focus:outline-none shrink-0 group"
         >
             <img
-            src="Imagenes/Inicio/Logo Gfast vacio.png"
+            src="fotos/inicio/Logo Gfast Vacio.png"
             alt="Logo Gfast Argentina"
-            onerror="this.onerror=null; this.src='Imagenes/Inicio/Logo Gfast vacio.jpg';"
-            class="h-9 sm:h-11 w-auto object-contain block group-hover:scale-[1.03] transition-transform duration-200"
+            onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='fotos/inicio/Logo Gfast Vacio.jpg';}else{this.onerror=null;this.src='fotos/inicio/Logo Gfast Vacio.webp';}"
+            class="h-8 sm:h-9 w-auto object-contain block group-hover:scale-[1.03] transition-transform duration-200"
             />
         </button>
 
@@ -286,9 +286,9 @@
                 class="inline-flex items-center focus:outline-none group"
             >
                 <img
-                src="Imagenes/Inicio/Logo Gfast vacio.png"
+                src="fotos/inicio/Logo Gfast Vacio.png"
                 alt="Logo Gfast Argentina"
-                onerror="this.onerror=null; this.src='Imagenes/Inicio/Logo Gfast vacio.jpg';"
+                onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='fotos/inicio/Logo Gfast Vacio.jpg';}else{this.onerror=null;this.src='fotos/inicio/Logo Gfast Vacio.webp';}"
                 class="h-8 sm:h-9 w-auto object-contain block group-hover:scale-[1.02] transition-transform duration-200"
                 />
             </button>
@@ -568,24 +568,34 @@
         return (match && match[1]) ? `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0` : '';
         }
 
+        // Videos de YouTube con contenedor estructurado y proporción fija 16:9
         function renderYouTubeEmbedBlock(key, compact = false) {
         const vid = YOUTUBE_VIDEOS[key];
         if (!vid) return '';
         const embedSrc = getYouTubeEmbedUrl(vid.youtubeUrl);
         if (compact) {
-            return `<div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video">${embedSrc ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}</div>`;
+            return `
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0B2D6B]/5 border border-[#E5E7EB] shadow-sm">
+                ${embedSrc
+                ? `<iframe src="${embedSrc}" title="${vid.title}" class="absolute inset-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}
+            </div>`;
         }
         return `
-            <section class="w-full bg-[#FFFFFF] py-10">
+            <section class="w-full py-12 bg-[#F8FAFC] border-t border-[#E5E7EB]">
             <div class="w-full px-6 sm:px-10 lg:px-16">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="max-w-6xl mx-auto rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-5 space-y-3">
-                    <span class="inline-block px-3 py-1 rounded-full bg-[#0B2D6B] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider">${vid.badge}</span>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#0B2D6B] text-[10px] font-black uppercase tracking-[0.2em]">${vid.badge}</span>
                     <h3 class="text-2xl font-black text-[#0B2D6B] leading-tight">${vid.title}</h3>
-                    <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">${vid.description}</p>
+                    <p class="text-sm text-[#4B5563] leading-relaxed">${vid.description}</p>
                 </div>
-                <div class="lg:col-span-7">
-                    <div class="rounded-2xl overflow-hidden bg-[#0B2D6B] aspect-video">${embedSrc ? `<iframe src="${embedSrc}" title="${vid.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}</div>
+                <div class="lg:col-span-7 w-full">
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0B2D6B]/5 border border-[#E5E7EB] shadow-sm">
+                    ${embedSrc
+                        ? `<iframe src="${embedSrc}" title="${vid.title}" class="absolute inset-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                        : `<img src="${vid.poster}" alt="${vid.title}" class="w-full h-full object-cover" />`}
+                    </div>
                 </div>
                 </div>
             </div>
@@ -830,24 +840,26 @@
         }
 
         // =========================================================
-        // VISTA 1: INICIO (Optimizada para celular + fondo liso)
+        // VISTA 1: INICIO
         // =========================================================
         function renderInicioView() {
         return `
-            <!-- [BLOQUE H1] Hero Slider (Optimizado en móvil sin apretar texto) -->
+            <!-- [BLOQUE H1] Hero Slider (Filtro gris visible en móvil y escritorio) -->
             <section class="relative w-full min-h-[440px] sm:min-h-[540px] bg-[#E5E7EB] overflow-hidden select-none">
             ${HERO_SLIDES.map((slide, idx) => `
                 <div id="hero-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
                 <img src="${slide.image}" alt="${slide.title}" onerror="this.src='https://placehold.co/1800x700/E5E7EB/0B2D6B?text=Gfast+Argentina'" class="absolute inset-0 w-full h-full object-cover object-center opacity-85" />
-                <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/92 via-[#FFFFFF]/80 to-[#FFFFFF]/30 sm:from-[#FFFFFF]/80 sm:via-[#FFFFFF]/40 sm:to-transparent"></div>
+                <!-- Filtro gris/claro visible en móvil y escritorio para garantizar lectura del texto -->
+                <div class="absolute inset-0 bg-[#4B5563]/45 sm:bg-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1F2937]/80 via-[#4B5563]/45 to-transparent sm:bg-gradient-to-r sm:from-[#FFFFFF]/90 sm:via-[#F3F4F6]/65 sm:to-transparent"></div>
                 <div class="relative z-10 h-full w-full px-5 sm:px-10 lg:px-16 py-10 pb-14 sm:py-0 flex items-center">
                     <div class="max-w-xl space-y-3 sm:space-y-4">
-                    <span class="inline-block text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#1D4ED8]">${slide.tag}</span>
-                    <h1 class="text-2xl sm:text-5xl font-black text-[#0B2D6B] tracking-tight leading-[1.15]">${slide.title}</h1>
-                    <p class="text-sm sm:text-base font-medium text-[#1F2937] leading-relaxed max-w-md sm:max-w-lg">${slide.subtitle}</p>
+                    <span class="inline-block text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#DBEAFE] sm:text-[#1D4ED8]">${slide.tag}</span>
+                    <h1 class="text-2xl sm:text-5xl font-black text-[#FFFFFF] sm:text-[#0B2D6B] tracking-tight leading-[1.15] drop-shadow-sm sm:drop-shadow-none">${slide.title}</h1>
+                    <p class="text-sm sm:text-base font-medium text-[#F3F4F6] sm:text-[#1F2937] leading-relaxed max-w-md sm:max-w-lg">${slide.subtitle}</p>
                     <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <button onclick="${slide.ctaAction}" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs sm:text-sm font-bold transition-colors">${slide.ctaText}</button>
-                        <button onclick="${slide.secondaryAction}" class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] text-xs sm:text-sm font-bold transition-colors">${slide.secondaryText}</button>
+                        <button onclick="${slide.secondaryAction}" class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] text-[#0B2D6B] text-xs sm:text-sm font-bold transition-colors">${slide.secondaryText}</button>
                     </div>
                     </div>
                 </div>
@@ -857,7 +869,7 @@
             <button onclick="changeHeroSlide(1)" aria-label="Siguiente" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center transition-colors shadow-md font-bold">&gt;</button>
 
             <div class="absolute bottom-5 left-5 sm:left-10 lg:left-16 z-20 flex items-center gap-2">
-                ${HERO_SLIDES.map((_, idx) => `<button id="hero-dot-${idx}" onclick="goToHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="${idx === 0 ? 'w-8 h-2.5 bg-[#0B2D6B]' : 'w-2.5 h-2.5 bg-[#4B5563]/45'} rounded-full transition-all"></button>`).join('')}
+                ${HERO_SLIDES.map((_, idx) => `<button id="hero-dot-${idx}" onclick="goToHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="${idx === 0 ? 'w-8 h-2.5 bg-[#FFFFFF] sm:bg-[#0B2D6B]' : 'w-2.5 h-2.5 bg-[#FFFFFF]/55 sm:bg-[#4B5563]/45'} rounded-full transition-all"></button>`).join('')}
             </div>
             </section>
 
@@ -914,11 +926,12 @@
                 ${NEWS_SLIDES.map((ns, idx) => `
                 <div id="news-slide-${idx}" class="absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}">
                     <img src="${ns.image}" alt="${ns.title}" onerror="this.src='https://placehold.co/1600x500/E5E7EB/0B2D6B?text=Novedades+Gfast'" class="absolute inset-0 w-full h-full object-cover object-center opacity-85" />
-                    <div class="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/90 via-[#FFFFFF]/55 to-transparent"></div>
+                    <div class="absolute inset-0 bg-[#4B5563]/40 sm:bg-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1F2937]/75 via-[#4B5563]/35 to-transparent sm:bg-gradient-to-r sm:from-[#FFFFFF]/90 sm:via-[#FFFFFF]/55 sm:to-transparent"></div>
                     <div class="relative z-10 h-full px-6 sm:px-14 flex items-center">
                     <div class="max-w-lg space-y-2.5 sm:space-y-3">
-                        <span class="inline-block text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#1D4ED8]">${ns.tag}</span>
-                        <h2 class="text-xl sm:text-4xl font-black text-[#0B2D6B] leading-tight">${ns.title}</h2>
+                        <span class="inline-block text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#DBEAFE] sm:text-[#1D4ED8]">${ns.tag}</span>
+                        <h2 class="text-xl sm:text-4xl font-black text-[#FFFFFF] sm:text-[#0B2D6B] leading-tight">${ns.title}</h2>
                         <button onclick="${ns.action}" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors">${ns.ctaText}</button>
                     </div>
                     </div>
@@ -928,7 +941,7 @@
                 <button onclick="changeNewsSlide(1)" aria-label="Siguiente" class="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#0B2D6B] items-center justify-center font-bold">&gt;</button>
 
                 <div class="absolute bottom-4 left-6 sm:left-14 z-20 flex items-center gap-2">
-                ${NEWS_SLIDES.map((_, idx) => `<button id="news-dot-${idx}" onclick="goToNewsSlide(${idx})" aria-label="Novedad ${idx + 1}" class="${idx === 0 ? 'w-7 h-2 bg-[#0B2D6B]' : 'w-2 h-2 bg-[#4B5563]/40'} rounded-full transition-all"></button>`).join('')}
+                ${NEWS_SLIDES.map((_, idx) => `<button id="news-dot-${idx}" onclick="goToNewsSlide(${idx})" aria-label="Novedad ${idx + 1}" class="${idx === 0 ? 'w-7 h-2 bg-[#FFFFFF] sm:bg-[#0B2D6B]' : 'w-2 h-2 bg-[#FFFFFF]/55 sm:bg-[#4B5563]/40'} rounded-full transition-all"></button>`).join('')}
                 </div>
             </div>
             </section>
@@ -1010,10 +1023,10 @@
             </div>
             </section>
 
-            <!-- [BLOQUE H7] Comunidad / Instagram (fondo liso sin caja envolvente) -->
+            <!-- [BLOQUE H7] Comunidad / Instagram (solo @gfast_ar, sin Ceven) -->
             <section class="w-full bg-[#FFFFFF] py-10">
             <div class="w-full px-6 sm:px-10 lg:px-16">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="group relative h-full min-h-[220px] sm:min-h-[260px] rounded-2xl overflow-hidden">
                     <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Oficinas Gfast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -1028,26 +1041,19 @@
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D6B]/80 to-transparent p-3.5"><span class="text-[#FFFFFF] text-xs font-bold">Laboratorio</span></div>
                     </div>
                 </div>
-                <div class="lg:col-span-4 flex flex-col justify-between py-2 space-y-6">
-                    <div class="space-y-2.5">
-                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">Comunidad Oficial</span>
+                <div class="lg:col-span-4 bg-[#F3F4F6] text-[#4B5563] rounded-2xl p-7 flex flex-col justify-between border border-[#D1D5DB]">
+                    <div class="space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#D1D5DB] text-[#4B5563] text-[11px] font-bold uppercase tracking-wider">Comunidad Oficial</span>
                     <h3 class="text-xl font-black text-[#1F2937] leading-snug">Novedades, lanzamientos y backstage</h3>
-                    <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">Enterate antes que nadie de los nuevos ingresos y conocé el día a día de nuestro equipo.</p>
+                    <p class="text-xs text-[#4B5563] leading-relaxed">Enterate antes que nadie de los nuevos ingresos y conocé el día a día de nuestro equipo.</p>
                     </div>
-                    <div class="space-y-2.5">
-                    <a href="https://www.instagram.com/gfast_ar/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#4B5563] font-bold text-xs transition-colors">
+                    <div class="pt-6">
+                    <a href="https://www.instagram.com/gfast_ar/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#E5E7EB] text-[#4B5563] font-bold text-xs border border-[#D1D5DB] transition-colors">
                         <span class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                         <span>@gfast_ar</span>
                         </span>
-                        <span class="text-[#1D4ED8]">Instagram</span>
-                    </a>
-                    <a href="https://www.instagram.com/cevenargentina/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#4B5563] font-bold text-xs transition-colors">
-                        <span class="flex items-center gap-2">
-                        <svg class="w-3.5 h-3.5 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
-                        <span>@cevenargentina</span>
-                        </span>
-                        <span class="text-[#1D4ED8]">Instagram</span>
+                        <span class="text-[#4B5563]">Instagram</span>
                     </a>
                     </div>
                 </div>
@@ -1055,26 +1061,28 @@
             </div>
             </section>
 
-            <!-- [BLOQUE H8] Suscripción de Mail (franja completa lisa) -->
-            <section id="newsletter-section" class="w-full bg-gradient-to-r from-[#0B2D6B] via-[#123D8C] to-[#1D4ED8] py-10 sm:py-12 text-[#FFFFFF]">
-            <div class="w-full px-6 sm:px-10 lg:px-16 flex flex-col xl:flex-row items-center justify-between gap-8">
+            <!-- [BLOQUE H8] Suscripción de Mail (Tarjeta azul original) -->
+            <section id="newsletter-section" class="w-full bg-[#FFFFFF] py-12 border-t border-[#E5E7EB]/80">
+            <div class="w-full px-6 sm:px-10 lg:px-16">
+                <div class="w-full rounded-3xl bg-gradient-to-r from-[#0B2D6B] via-[#123D8C] to-[#1D4ED8] px-8 sm:px-12 lg:px-14 py-9 sm:py-11 text-[#FFFFFF] shadow-lg flex flex-col xl:flex-row items-center justify-between gap-8">
                 <div class="space-y-2 text-center xl:text-left flex-1 min-w-0">
-                <span class="inline-block text-[10px] font-black uppercase tracking-[0.2em] text-[#BFDBFE]">Beneficios Exclusivos</span>
-                <h2 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight xl:whitespace-nowrap">Enterate de novedades y descuentos únicos</h2>
-                <p class="text-xs sm:text-sm text-[#DBEAFE]">Dejá tu mail y recibí lanzamientos y promociones especiales de Gfast.</p>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFFFFF]/15 text-[10px] font-black uppercase tracking-[0.2em]">Beneficios Exclusivos</span>
+                    <h2 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight xl:whitespace-nowrap">Enterate de novedades y descuentos únicos</h2>
+                    <p class="text-xs sm:text-sm text-[#DBEAFE]">Dejá tu mail y recibí lanzamientos y promociones especiales de Gfast.</p>
                 </div>
-                <form onsubmit="submitNewsletterForm(event)" class="w-full xl:w-[46%] max-w-xl flex flex-col sm:flex-row items-stretch gap-3 shrink-0">
-                <input
+                <form onsubmit="submitNewsletterForm(event)" class="w-full xl:w-[46%] max-w-xl flex flex-col sm:flex-row items-stretch gap-3 xl:pr-4 shrink-0">
+                    <input
                     id="newsletterEmailInput"
                     type="email"
                     required
                     placeholder="tuemail@ejemplo.com"
                     class="flex-1 min-w-0 rounded-xl bg-[#FFFFFF] text-[#0B2D6B] placeholder-[#4B5563]/70 px-5 py-3.5 text-sm font-medium outline-none focus:ring-4 focus:ring-[#93C5FD]/50"
-                />
-                <button type="submit" class="px-7 py-3.5 rounded-xl bg-[#0B2D6B] hover:bg-[#1E40AF] border border-[#FFFFFF]/30 text-[#FFFFFF] font-black text-sm transition-colors shrink-0 whitespace-nowrap">
+                    />
+                    <button type="submit" class="px-7 py-3.5 rounded-xl bg-[#0B2D6B] hover:bg-[#1E40AF] border border-[#FFFFFF]/30 text-[#FFFFFF] font-black text-sm transition-colors shrink-0 shadow-sm whitespace-nowrap">
                     Suscribirme
-                </button>
+                    </button>
                 </form>
+                </div>
             </div>
             </section>`;
         }
